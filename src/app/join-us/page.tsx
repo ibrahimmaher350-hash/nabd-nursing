@@ -4,7 +4,6 @@ import {
   ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
   CheckCircleIcon,
-  ClipboardDocumentCheckIcon,
   DocumentTextIcon,
   ExclamationCircleIcon,
   IdentificationIcon,
@@ -110,68 +109,22 @@ export default function JoinUsPage() {
 
         <div className="section-container -mt-6">
           <div className="max-w-4xl mx-auto flex flex-col gap-6 sm:gap-8">
-            {/* ── الرسالة الافتتاحية الرسمية للتقديم ── */}
+            {/* ── الرسالة الافتتاحية للتقديم ── */}
             <section
               className="nabd-card p-6 sm:p-8 bg-white border border-medical-border shadow-lg"
-              aria-labelledby="join-message-heading"
+              aria-label="تعليمات ونموذج التقديم للانضمام إلى فريق نبض"
             >
-              <div className="flex items-center gap-3 pb-4 mb-5 border-b border-slate-100">
-                <div className="w-11 h-11 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 shadow-sm">
-                  <ClipboardDocumentCheckIcon className="w-6 h-6" />
-                </div>
-                <div>
-                  <h2 id="join-message-heading" className="text-lg sm:text-xl font-black text-navy-800">
-                    دعوة التقديم الرسمي — نبض للتمريض المنزلي
-                  </h2>
-                  <p className="text-xs text-medical-muted font-medium">
-                    يرجى قراءة التعليمات بعناية قبل تعبئة النموذج الإلكتروني
+              <div className="space-y-5 text-slate-800 text-sm sm:text-base leading-relaxed">
+                <div className="space-y-3">
+                  <p className="text-base sm:text-lg font-medium text-navy-900">
+                    نشكركم على اهتمامكم بالانضمام إلى فريق{' '}
+                    <strong className="font-black text-navy-950">نبض للتمريض المنزلي</strong>.
                   </p>
-                </div>
-              </div>
 
-              <div className="space-y-4 text-slate-800 text-sm sm:text-base leading-relaxed">
-                <p className="text-base sm:text-lg font-medium text-navy-900">
-                  نشكركم على اهتمامكم بالانضمام إلى فريق{' '}
-                  <strong className="font-black text-navy-950">نبض للتمريض المنزلي</strong>.
-                </p>
-
-                <p>
-                  يُرجى التكرّم بتعبئة نموذج التقديم الإلكتروني الآتي بدقة، مع إرفاق المستندات المطلوبة
-                  (الصور الشخصية، كارنيه النقابة، السيرة الذاتية، الشهادات والدورات التدريبية):
-                </p>
-
-                {/* Form Link Box */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
-                  <p className="font-extrabold text-navy-900 text-sm mb-2">رابط نموذج التقديم:</p>
-                  <a
-                    href={FORM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    dir="ltr"
-                    className="block text-xs sm:text-sm font-bold text-blue-700 hover:text-blue-800 underline break-all mb-4 text-left"
-                  >
-                    {FORM_URL}
-                  </a>
-
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <a
-                      href={FORM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-black text-sm px-5 py-3.5 rounded-xl shadow-md transition-all flex-1"
-                    >
-                      <span>فتح نموذج التقديم الإلكتروني</span>
-                      <ArrowTopRightOnSquareIcon className="w-4 h-4 text-gold-400 shrink-0" />
-                    </a>
-                    <a
-                      href={WHATSAPP_CONFIRM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-whatsapp justify-center text-sm px-5 py-3.5 rounded-xl flex-1"
-                    >
-                      <span>💬 إبلاغنا عبر واتساب بإتمام التقديم</span>
-                    </a>
-                  </div>
+                  <p>
+                    يُرجى التكرّم بتعبئة نموذج التقديم الإلكتروني الآتي بدقة، مع إرفاق المستندات المطلوبة
+                    (الصور الشخصية، كارنيه النقابة، السيرة الذاتية، الشهادات والدورات التدريبية):
+                  </p>
                 </div>
 
                 {/* Notes Box */}
@@ -202,25 +155,26 @@ export default function JoinUsPage() {
                   </ul>
                 </div>
 
-                {/* Inquiry & Signature */}
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100">
-                  <div className="flex items-center gap-2 text-sm sm:text-base">
-                    <span className="font-bold text-navy-900">للاستفسار:</span>
+                {/* Action Buttons */}
+                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
+                  <div className="flex flex-col sm:flex-row gap-3">
                     <a
-                      href={WHATSAPP_INQUIRY_URL}
+                      href={FORM_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-black text-emerald-700 hover:text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl transition-colors"
+                      className="inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-black text-sm px-5 py-3.5 rounded-xl shadow-md transition-all flex-1"
                     >
-                      <span dir="ltr">01001097896</span>
-                      <span>(واتساب)</span>
+                      <span>فتح نموذج التقديم الإلكتروني</span>
+                      <ArrowTopRightOnSquareIcon className="w-4 h-4 text-gold-400 shrink-0" />
                     </a>
-                  </div>
-
-                  <div className="text-sm text-navy-900 bg-slate-50 px-4 py-3 rounded-xl border border-slate-200/70">
-                    <p className="text-slate-600 text-xs mb-0.5">وتفضلوا بقبول فائق الاحترام،</p>
-                    <p className="font-black text-navy-900">الأستاذ/ إبراهيم ماهر</p>
-                    <p className="text-xs font-bold text-gold-700">نبض للتمريض المنزلي</p>
+                    <a
+                      href={WHATSAPP_CONFIRM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-whatsapp justify-center text-sm px-5 py-3.5 rounded-xl flex-1"
+                    >
+                      <span>💬 إبلاغنا عبر واتساب بإتمام التقديم</span>
+                    </a>
                   </div>
                 </div>
               </div>
