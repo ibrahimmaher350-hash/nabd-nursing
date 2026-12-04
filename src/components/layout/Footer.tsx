@@ -12,12 +12,22 @@ import { analytics } from '@/lib/analytics'
 import { useSettings } from '@/context/SettingsContext'
 
 const footerLinks = {
+  services: [
+    { href: '/services/home-injections',        label: 'حقن منزلية (عضل ووريد)' },
+    { href: '/services/iv-fluids',               label: 'تركيب كانيولا ومحاليل' },
+    { href: '/services/wound-care',              label: 'غيار جروح وقدم سكري' },
+    { href: '/services/urinary-catheter',        label: 'تركيب قسطرة بولية معقمة' },
+    { href: '/services/feeding-tube',            label: 'تركيب أنبوبة معدة (رايل)' },
+    { href: '/services/home-sample-collection',  label: 'سحب عينات تحاليل بالمنزل' },
+    { href: '/services/elderly-care',            label: 'رعاية مسنين وشيفتات تمريض' },
+  ],
   main: [
-    { href: '/services',                        label: 'خدمات التمريض 🩺' },
-    { href: '/reviews',                         label: 'آراء عملائنا ⭐' },
-            { href: '/medical-guide',                   label: 'الإسعافات والروشتات 🚑💊' },
+    { href: '/services',                        label: 'دليل الخدمات والأسعار 🩺' },
+    { href: '/reviews',                         label: 'آراء وتقييمات عملائنا ⭐' },
+    { href: '/medical-guide',                   label: 'الدليل الطبي والإسعافات 🚑💊' },
+    { href: '/join-us',                         label: 'انضم لفريقنا 🤝' },
     { href: 'https://nabdhomenursing.blogspot.com/', label: 'المدونة الطبية ✍️', isExternal: true },
-        { href: '/contact',                         label: 'تواصل معنا' },
+    { href: '/contact',                         label: 'تواصل معنا' },
   ],
   legal: [
     { href: '/privacy',            label: 'سياسة الخصوصية' },
@@ -135,9 +145,26 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Main Links */}
+          {/* Services Direct Links */}
           <div>
-            <h3 className="font-bold text-base mb-4 text-white">روابط سريعة</h3>
+            <h3 className="font-bold text-base mb-4 text-white">خدمات التمريض بدمياط</h3>
+            <ul className="flex flex-col gap-2.5" role="list">
+              {footerLinks.services.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-white/70 hover:text-gold-300 text-sm transition-colors duration-200"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Quick & Legal Links */}
+          <div>
+            <h3 className="font-bold text-base mb-4 text-white">روابط سريعة وقانونية</h3>
             <ul className="flex flex-col gap-2.5" role="list">
               {footerLinks.main.map((link) => (
                 <li key={link.href}>
@@ -161,23 +188,17 @@ export default function Footer() {
                   )}
                 </li>
               ))}
-            </ul>
-          </div>
-
-          {/* Legal Links */}
-          <div>
-            <h3 className="font-bold text-base mb-4 text-white">قانوني</h3>
-            <ul className="flex flex-col gap-2.5" role="list">
-              {footerLinks.legal.map((link) => (
-                <li key={link.href}>
+              <li className="pt-2 border-t border-white/10 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+                {footerLinks.legal.map((link) => (
                   <Link
+                    key={link.href}
                     href={link.href}
-                    className="text-white/70 hover:text-gold-300 text-sm transition-colors duration-200"
+                    className="text-white/50 hover:text-gold-300 transition-colors"
                   >
                     {link.label}
                   </Link>
-                </li>
-              ))}
+                ))}
+              </li>
             </ul>
           </div>
 

@@ -70,6 +70,10 @@ const nextConfig = {
             key: 'X-Robots-Tag',
             value: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
           },
+          {
+            key: 'openai-business-profile',
+            value: 'openai-business-profile=UmVddSW8WPOTf6JeXU9BLRp0qu3sthheIA-a7kvL71Y',
+          },
         ],
       },
       // 2. Override for Private & Internal admin/api/app/login routes: NEVER index

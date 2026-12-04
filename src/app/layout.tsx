@@ -83,13 +83,19 @@ export const metadata: Metadata = {
   // Each page sets its own canonical via alternates.canonical.
   // A root canonical pointing to homepage was causing GSC "Duplicate without user-selected canonical" errors.
 
-  // Search Engine Verifications (Google Search Console, Bing, Yandex)
+  // Search Engine Verifications (Google Search Console, Bing, Yandex, OpenAI Business Profile)
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || siteConfig.seo.googleSiteVerification || undefined,
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
     other: {
       'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || siteConfig.seo.bingSiteVerification || '',
+      'openai-business-profile': 'openai-business-profile=UmVddSW8WPOTf6JeXU9BLRp0qu3sthheIA-a7kvL71Y',
     },
+  },
+
+  // Custom Meta Tags & Verification Tokens
+  other: {
+    'openai-business-profile': 'openai-business-profile=UmVddSW8WPOTf6JeXU9BLRp0qu3sthheIA-a7kvL71Y',
   },
 }
 

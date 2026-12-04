@@ -123,10 +123,10 @@ export default function ServiceOfferBanner({ offer }: ServiceOfferBannerProps) {
             احجز العرض الآن
           </a>
           <Link
-            href="/offers"
+            href="/services"
             className="inline-flex items-center justify-center gap-1.5 bg-[#121B42] hover:bg-navy-700 border border-navy-500/60 text-slate-200 hover:text-white font-bold rounded-2xl px-4 py-3 text-sm transition-colors"
           >
-            كل العروض
+            كل الخدمات والعروض
           </Link>
         </div>
       </div>

@@ -11,6 +11,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/admin',
           '/admin/',
+          '/app',
+          '/app/',
+          '/login',
+          '/login/',
           '/api/',
           '/dashboard',
           '/dashboard/',
@@ -41,6 +45,10 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/admin',
           '/admin/',
+          '/app',
+          '/app/',
+          '/login',
+          '/login/',
           '/api/',
           '/dashboard',
           '/dashboard/',

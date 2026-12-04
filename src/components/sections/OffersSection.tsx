@@ -185,11 +185,11 @@ export default function OffersSection({ offers }: OffersSectionProps) {
         {/* CTA footer */}
         <div className="text-center mt-8">
           <Link
-            href="/offers"
+            href="/services"
             className="btn-secondary inline-flex items-center gap-2 font-bold px-6 py-3"
           >
             <SparklesIcon className="w-4 h-4 text-gold-500" aria-hidden="true" />
-            عرض جميع العروض والخصومات
+            عرض جميع الخدمات والعروض
           </Link>
         </div>
       </div>

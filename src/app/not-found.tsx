@@ -12,8 +12,8 @@ const quickLinks = [
   { href: '/',               label: 'الرئيسية',         icon: '🏠' },
   { href: '/services',       label: 'خدماتنا',           icon: '🩺' },
   { href: '/booking',        label: 'احجز ممرض',         icon: '📅' },
-  { href: '/prescriptions',  label: 'الروشتات الطبية',   icon: '💊' },
-  { href: '/first-aid',      label: 'دليل الإسعافات',    icon: '🚑' },
+  { href: '/medical-guide',  label: 'الدليل الطبي',      icon: '🚑' },
+  { href: '/reviews',        label: 'آراء العملاء',      icon: '⭐' },
   { href: '/contact',        label: 'تواصل معنا',        icon: '📞' },
 ]
 

@@ -27,6 +27,7 @@ const navLinks: NavLinkItem[] = [
   { href: '/#services',      label: 'خدماتنا',              badge: null },
   { href: '/reviews',        label: 'آراء العملاء',          badge: '5.0' },
   { href: '/medical-guide',  label: 'الدليل الطبي',          badge: null },
+  { href: '/join-us',        label: 'انضم لفريقنا',          badge: null },
   { href: 'https://nabdhomenursing.blogspot.com/', label: 'المدونة', badge: null, isExternal: true },
   { href: '/contact',        label: 'تواصل معنا',            badge: null },
 ]
@@ -109,7 +110,7 @@ export default function Header() {
             </Link>
 
             {/* ── Desktop Navigation Links ── */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2" aria-label="القائمة الرئيسية">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="القائمة الرئيسية">
               {navLinks.map((link) =>
                 link.isExternal ? (
                   <a
@@ -117,7 +118,7 @@ export default function Header() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs xl:text-sm font-bold text-slate-700 hover:text-navy-900 hover:bg-slate-100/80 px-3 py-2 rounded-full transition-all inline-flex items-center gap-1"
+                    className="text-xs xl:text-sm font-bold text-slate-700 hover:text-navy-900 hover:bg-slate-100/80 px-2.5 xl:px-3 py-2 rounded-full transition-all inline-flex items-center gap-1 whitespace-nowrap"
                   >
                     <span>{link.label}</span>
                     <span className="text-xs text-slate-400">↗</span>
@@ -126,7 +127,7 @@ export default function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-xs xl:text-sm font-bold text-slate-700 hover:text-navy-900 hover:bg-slate-100/80 px-3 py-2 rounded-full transition-all inline-flex items-center gap-1"
+                    className="text-xs xl:text-sm font-bold text-slate-700 hover:text-navy-900 hover:bg-slate-100/80 px-2.5 xl:px-3 py-2 rounded-full transition-all inline-flex items-center gap-1 whitespace-nowrap"
                   >
                     <span>{link.label}</span>
                     {link.badge && (
