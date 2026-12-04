@@ -8,7 +8,6 @@ import Link from 'next/link'
 import { testimonialsData } from '@/data/testimonialsData'
 import {
   StarIcon,
-  ShieldCheckIcon,
   HeartIcon,
   ArrowLeftIcon,
   SparklesIcon,
@@ -48,7 +47,7 @@ export default function TestimonialsSection() {
               5.0 من 5.0
             </span>
             <span className="text-xs text-medical-muted">
-              (استناداً إلى 28+ تقييماً موثقاً)
+              (استناداً إلى {testimonialsData.length} تقييماً ورأياً)
             </span>
           </div>
         </AnimatedSection>
@@ -77,11 +76,6 @@ export default function TestimonialsSection() {
                         <h3 className="text-sm font-bold text-navy-800 truncate">
                           {item.author}
                         </h3>
-                        {item.location && (
-                          <p className="text-[11px] text-medical-muted truncate font-medium">
-                            {item.location}
-                          </p>
-                        )}
                       </div>
                     </div>
 
@@ -100,14 +94,16 @@ export default function TestimonialsSection() {
                 </div>
 
                 {/* Footer */}
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-medical-muted">
-                  <span className="bg-slate-100 text-navy-700 px-2 py-0.5 rounded text-[10px] font-semibold">
-                    {item.serviceMentioned}
-                  </span>
-                  <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
-                    <ShieldCheckIcon className="w-3.5 h-3.5" />
-                    تجربة معتمدة
-                  </span>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end text-[11px]">
+                  {item.source === 'google' ? (
+                    <span className="text-[10px] text-blue-700 font-extrabold inline-flex items-center gap-1 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200">
+                      <span>موثق على جوجل</span>
+                    </span>
+                  ) : (
+                    <span className="text-[10px] text-slate-600 font-bold inline-flex items-center gap-1 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200">
+                      <span>سوشيال ميديا</span>
+                    </span>
+                  )}
                 </div>
               </article>
             </StaggerItem>
@@ -121,7 +117,7 @@ export default function TestimonialsSection() {
             className="inline-flex items-center gap-2 bg-gradient-primary hover:opacity-90 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all border border-gold-400/50 group"
           >
             <SparklesIcon className="w-4 h-4 text-gold-400" />
-            <span>عرض جميع تقييمات المرضى ({testimonialsData.length} رأياً موثقاً)</span>
+            <span>عرض جميع تقييمات العملاء ({testimonialsData.length})</span>
             <ArrowLeftIcon className="w-4 h-4 text-gold-300 transition-transform group-hover:-translate-x-1" />
           </Link>
         </AnimatedSection>

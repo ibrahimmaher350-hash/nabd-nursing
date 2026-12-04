@@ -3,12 +3,7 @@ import Link from 'next/link'
 import {
   ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
-  CheckCircleIcon,
-  DocumentTextIcon,
   ExclamationCircleIcon,
-  IdentificationIcon,
-  PhotoIcon,
-  AcademicCapIcon,
   UserGroupIcon,
 } from '@heroicons/react/24/solid'
 import Header from '@/components/layout/Header'
@@ -40,29 +35,6 @@ export const metadata: Metadata = {
     type: 'website',
   },
 }
-
-const requiredDocs = [
-  {
-    icon: PhotoIcon,
-    title: 'الصور الشخصية',
-    desc: 'صورة شخصية حديثة وواضحة.',
-  },
-  {
-    icon: IdentificationIcon,
-    title: 'كارنيه النقابة',
-    desc: 'صورة واضحة وسارية من كارنيه نقابة التمريض.',
-  },
-  {
-    icon: DocumentTextIcon,
-    title: 'السيرة الذاتية (CV)',
-    desc: 'ملخص الخبرات السريرية والعملية السابقة.',
-  },
-  {
-    icon: AcademicCapIcon,
-    title: 'الشهادات والدورات التدريبية',
-    desc: 'شهادات التخرج والدورات الطبية أو التمريضية المعتمدة.',
-  },
-]
 
 export default function JoinUsPage() {
   return (
@@ -177,41 +149,6 @@ export default function JoinUsPage() {
                     </a>
                   </div>
                 </div>
-              </div>
-            </section>
-
-            {/* ── المستندات المطلوبة ── */}
-            <section className="nabd-card p-6 sm:p-8 bg-white border border-medical-border shadow-md">
-              <div className="flex items-center gap-2 mb-5">
-                <CheckCircleIcon className="w-6 h-6 text-emerald-600 shrink-0" />
-                <div>
-                  <h2 className="text-base sm:text-lg font-black text-navy-800">
-                    تأكد من تجهيز المستندات التالية قبل بدء النموذج
-                  </h2>
-                  <p className="text-xs text-medical-muted">
-                    يفضل تجهيز صور واضحة أو ملفات PDF لسهولة رفعها داخل نموذج Google
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {requiredDocs.map((doc) => {
-                  const Icon = doc.icon
-                  return (
-                    <div
-                      key={doc.title}
-                      className="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200/80"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-navy-900/5 text-navy-800 flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5 text-gold-600" />
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-extrabold text-navy-900">{doc.title}</h3>
-                        <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{doc.desc}</p>
-                      </div>
-                    </div>
-                  )
-                })}
               </div>
             </section>
           </div>

@@ -81,10 +81,10 @@ export default function ReviewsPage() {
 
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
                 <div className="text-xl sm:text-2xl font-black text-sky-400 flex items-center justify-center gap-1">
-                  <span>44+</span>
+                  <span>{testimonialsData.length}</span>
                   <HeartIcon className="w-5 h-5 text-sky-400" />
                 </div>
-                <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">شهادة موثقة</div>
+                <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">تقييم ورأي عملاء</div>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
@@ -111,7 +111,7 @@ export default function ReviewsPage() {
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-medical-muted">
-                تجارب حقيقية موثقة من مرضانا ومرافقيهم في مركز وبندر دمياط وعلى خرائط Google
+                تقييمات موثقة على Google وآراء عملائنا عبر منصات السوشيال ميديا
               </p>
             </div>
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -156,11 +156,6 @@ export default function ReviewsPage() {
                         <h3 className="text-sm font-bold text-navy-800 truncate">
                           {item.author}
                         </h3>
-                        {item.location && (
-                          <p className="text-[11px] text-medical-muted truncate font-medium">
-                            {item.location}
-                          </p>
-                        )}
                       </div>
                     </div>
 
@@ -178,19 +173,15 @@ export default function ReviewsPage() {
                   </p>
                 </div>
 
-                {/* Service Tag */}
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-medical-muted">
-                  <span className="bg-slate-100 text-navy-700 px-2.5 py-0.5 rounded-md font-semibold text-[10px]">
-                    {item.serviceMentioned}
-                  </span>
+                {/* Source Badge Only */}
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end text-[11px]">
                   {item.source === 'google' ? (
-                    <span className="text-[10px] text-blue-700 font-extrabold flex items-center gap-1 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
-                      <span>Google ⭐ موثق</span>
+                    <span className="text-[10px] text-blue-700 font-extrabold inline-flex items-center gap-1 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200">
+                      <span>موثق على جوجل</span>
                     </span>
                   ) : (
-                    <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
-                      <ShieldCheckIcon className="w-3.5 h-3.5" />
-                      تجربة معتمدة
+                    <span className="text-[10px] text-slate-600 font-bold inline-flex items-center gap-1 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200">
+                      <span>سوشيال ميديا</span>
                     </span>
                   )}
                 </div>
