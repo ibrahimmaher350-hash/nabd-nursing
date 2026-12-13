@@ -13,7 +13,7 @@ import { services } from '@/data/services'
 import { siteConfig } from '@/data/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'حجز خدمة تمريضية | نبض للتمريض المنزلي',
+  title: 'حجز خدمة تمريضية',
   description: 'احجز خدمتك التمريضية المنزلية مباشرة وبكل سهولة عبر محادثة واتساب الرسمية.',
   alternates: { canonical: 'https://nabd-nursing.vercel.app/booking' },
 }
@@ -32,7 +32,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
     <>
       <Header />
       <main id="main-content">
-        <section className="bg-slate-50 min-h-[80vh] py-8 sm:py-14">
+        <section className="bg-slate-50 py-8 sm:py-14">
           <div className="section-container">
             {/* Top Navigation */}
             <div className="max-w-md mx-auto mb-6 flex items-center justify-between">
@@ -102,13 +102,52 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
               <div className="mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs text-slate-500 font-medium">
                 <div className="flex items-center justify-center gap-1.5">
                   <span className="text-emerald-500">✓</span>
-                  <span>رد فوري 24 ساعة</span>
+                  <span>رد سريع على واتساب</span>
                 </div>
                 <div className="flex items-center justify-center gap-1.5">
                   <span className="text-emerald-500">✓</span>
-                  <span>طاقم تمريضي مرخص</span>
+                  <span>طاقم تمريضي مدرّب</span>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── How booking works, hours, cancellation ── */}
+        <section className="pb-10 sm:pb-16 bg-slate-50">
+          <div className="section-container">
+            <div className="max-w-2xl mx-auto grid gap-4">
+
+              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-start">
+                <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">خطوات الحجز</h2>
+                <ol className="space-y-2 text-sm text-slate-700 list-decimal list-inside marker:font-black marker:text-gold-600 leading-relaxed">
+                  <li>اختار الخدمة اللي محتاجها، أو ابعتلنا وصف الحالة.</li>
+                  <li>ابعت على واتساب: الاسم، العنوان بالتفصيل، والوقت اللي يناسبك.</li>
+                  <li>بنأكدلك الموعد والسعر النهائي قبل الزيارة.</li>
+                  <li>الممرض بيوصل في الموعد، وبنتابع معاك بعد الزيارة على نفس المحادثة.</li>
+                </ol>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-start">
+                <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">مواعيد العمل</h2>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  الزيارات الرسمية: من ٨ صباحًا حتى ١٢ منتصف الليل.
+                </p>
+                <p className="text-sm text-slate-700 leading-relaxed mt-1">
+                  خارج هذه المواعيد: الحالات الطارئة فقط — التواصل وطلب الخدمة عبر واتساب.
+                </p>
+              </div>
+
+              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-start">
+                <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">سياسة الإلغاء والتأجيل</h2>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  للتأكيد أو التأجيل أو الإلغاء، كلّمنا على واتساب في أقرب وقت قبل الموعد.
+                </p>
+                <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-3 leading-relaxed">
+                  مدة الإلغاء المجاني وأي رسوم للإلغاء المتأخر أو عدم الحضور: محتاجة تأكيدك قبل النشر.
+                </p>
+              </div>
+
             </div>
           </div>
         </section>

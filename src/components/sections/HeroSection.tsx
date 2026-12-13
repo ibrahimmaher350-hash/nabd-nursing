@@ -38,7 +38,7 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 backdrop-blur-md shadow-sm">
               <ShieldCheckIcon className="w-4 h-4 text-emerald-400 shrink-0" />
               <span className="text-white text-xs sm:text-sm font-bold">
-                تمريض منزلي متخصص على مدار 24 ساعة
+                زيارات من ٨ صباحًا حتى ١٢ منتصف الليل
               </span>
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -57,14 +57,14 @@ export default function HeroSection() {
 
             {/* Subtitle */}
             <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 max-w-xl mx-auto lg:mx-0">
-              طاقم تمريضي مرخص ومؤهل لتقديم أعلى مستويات الرعاية السريرية والمتابعة الطبية لك ولعائلتك في المنزل.
+              طاقم تمريضي مدرّب ومؤهل لتقديم أعلى مستويات الرعاية السريرية والمتابعة الطبية لك ولعائلتك في المنزل.
             </p>
 
             {/* Feature Badges */}
             <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-7">
               {[
                 'تمريض منزلي معتمد',
-                'خدمة سريعة 24/7',
+                'طوارئ على واتساب',
                 'رعاية كبار السن والعمليات',
               ].map((badge) => (
                 <span
@@ -104,8 +104,8 @@ export default function HeroSection() {
 
           </div>
 
-          {/* Right Column: Visual Card (Desktop only for reduced mobile clutter) */}
-          <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center">
+          {/* Right Column: Visual Card */}
+          <div className="flex lg:col-span-5 flex-col items-center justify-center mt-8 lg:mt-0">
             <div className="relative w-full max-w-sm rounded-3xl bg-white/10 border border-white/15 p-4 backdrop-blur-xl shadow-2xl">
               <div className="relative rounded-2xl overflow-hidden aspect-[4/4.5] shadow-lg border border-white/20">
                 <Image
@@ -126,7 +126,7 @@ export default function HeroSection() {
 
               <div className="mt-3 bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-center justify-center gap-2">
                 <CheckBadgeIcon className="w-5 h-5 text-emerald-400 shrink-0" />
-                <span className="text-xs font-bold text-white">ترخيص وتأهيل طبي كامل</span>
+                <span className="text-xs font-bold text-white">فريق مدرّب ومؤهّل مهنيًا</span>
               </div>
             </div>
           </div>

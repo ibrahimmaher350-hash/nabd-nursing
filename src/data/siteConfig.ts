@@ -70,9 +70,9 @@ export const siteConfig = {
     // 📝 مدونة نبض – Blogger
     blogger: 'https://nabdhomenursing.blogspot.com/',
     // 📍 نبض على Google
-    googleBusiness: 'https://2u.pw/AGitWm',
+    googleBusiness: 'https://www.google.com/maps?cid=5325589470711852832',
     // ⭐ آراؤكم وتقييمكم على Google
-    googleReviews: 'https://2u.pw/lgOM5v',
+    googleReviews: 'https://www.google.com/maps?cid=5325589470711852832',
     // 🛒 متجر نبض على سيزما | Cezma
     cezmaStore: 'https://cezma.com/store/nabd.nu',
     // ✈️ تليجرام

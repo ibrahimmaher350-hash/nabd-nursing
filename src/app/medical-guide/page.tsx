@@ -4,8 +4,7 @@
  * الدليل الطبي الموحد: يدمج دليل الإسعافات الأولية والروشتات الطبية في تبويب واحد بشكل منفصل وسلس
  */
 
-import { useState, useEffect, Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -20,18 +19,13 @@ import {
 import { siteConfig } from '@/data/siteConfig'
 
 function MedicalGuideContent() {
-  const searchParams = useSearchParams()
-  const initialTab = searchParams.get('tab') === 'prescriptions' ? 'prescriptions' : 'first-aid'
-  const [activeTab, setActiveTab] = useState<'first-aid' | 'prescriptions'>(initialTab)
+  const [activeTab, setActiveTab] = useState<'first-aid' | 'prescriptions'>('first-aid')
 
+  // Read ?tab= on the client only, so the page still renders (with its h1) on the server.
   useEffect(() => {
-    const tabParam = searchParams.get('tab')
-    if (tabParam === 'prescriptions') {
-      setActiveTab('prescriptions')
-    } else if (tabParam === 'first-aid') {
-      setActiveTab('first-aid')
-    }
-  }, [searchParams])
+    const tabParam = new URLSearchParams(window.location.search).get('tab')
+    if (tabParam === 'prescriptions') setActiveTab('prescriptions')
+  }, [])
 
   return (
     <>
@@ -137,9 +131,5 @@ function MedicalGuideContent() {
 }
 
 export default function MedicalGuidePage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-slate-50 flex items-center justify-center text-navy-800 font-bold">جاري تحميل الدليل الطبي...</div>}>
-      <MedicalGuideContent />
-    </Suspense>
-  )
+  return <MedicalGuideContent />
 }

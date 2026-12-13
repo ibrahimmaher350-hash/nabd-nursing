@@ -51,6 +51,17 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/google',
+        destination: 'https://www.google.com/maps?cid=5325589470711852832',
+        permanent: true,
+      },
+      {
+        source: '/review',
+        destination:
+          'https://search.google.com/local/writereview?placeid=ChIJnQQyR_vv-RQRIC9XTWhL6Ek',
+        permanent: true,
+      },
     ]
   },
   async headers() {

@@ -23,12 +23,12 @@ const WHATSAPP_INQUIRY_URL = `https://wa.me/${siteConfig.contact.whatsapp}?text=
 )}`
 
 export const metadata: Metadata = {
-  title: 'انضم لفريقنا | نبض للتمريض المنزلي',
+  title: 'انضم لفريقنا',
   description:
     'التقديم الإلكتروني للانضمام إلى فريق نبض للتمريض المنزلي بدمياط — نموذج التقديم، المستندات المطلوبة، والتواصل عبر واتساب.',
   alternates: { canonical: 'https://nabd-nursing.vercel.app/join-us' },
   openGraph: {
-    title: 'انضم لفريقنا | نبض للتمريض المنزلي',
+    title: 'انضم لفريقنا',
     description:
       'نشكركم على اهتمامكم بالانضمام إلى فريق نبض للتمريض المنزلي. قدّم الآن عبر نموذج التقديم الإلكتروني.',
     url: 'https://nabd-nursing.vercel.app/join-us',

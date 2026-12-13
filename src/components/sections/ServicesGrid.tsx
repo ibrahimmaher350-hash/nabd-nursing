@@ -158,7 +158,7 @@ function ServiceCard({ service, onClick }: { service: NabdService; onClick: () =
       {/* Bottom Section: Price & Details */}
       <div className="relative z-10 w-full flex flex-col items-center gap-1 shrink-0 pt-0.5">
         {service.priceRange && (
-          <span className="text-[10px] sm:text-[11px] font-black text-navy-950 bg-amber-50 border border-amber-300/80 px-2 py-0.5 rounded-lg shadow-2xs max-w-full truncate">
+          <span className="text-[10px] sm:text-[11px] font-black text-navy-950 bg-amber-50 border border-amber-300/80 px-2 py-0.5 rounded-lg shadow-2xs max-w-full whitespace-normal text-center leading-tight">
             {service.priceRange}
           </span>
         )}

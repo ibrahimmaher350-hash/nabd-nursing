@@ -9,7 +9,7 @@ import { siteConfig } from '@/data/siteConfig'
 import { pricingPolicy } from '@/data/services'
 
 export const metadata: Metadata = {
-  title: 'أسعار وخدمات التمريض المنزلي | نبض — مركز وبندر دمياط',
+  title: 'أسعار وخدمات التمريض المنزلي — مركز وبندر دمياط',
   description:
     'قائمة أسعار خدمات التمريض المنزلي الاسترشادية بمركز وبندر دمياط: حقن، محاليل، غيار جروح، قسطرة بولية، رايل، وسحب عينات، مع سياسة تشغيل واضحة وشفافة.',
   alternates: { canonical: 'https://nabd-nursing.vercel.app/services' },

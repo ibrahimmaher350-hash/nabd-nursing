@@ -16,7 +16,7 @@ import {
 } from '@heroicons/react/24/solid'
 
 export const metadata: Metadata = {
-  title: 'آراء وتقييمات مرضانا وعائلاتهم | نبض للتمريض المنزلي دمياط',
+  title: 'آراء وتقييمات مرضانا وعائلاتهم — دمياط',
   description:
     'شهادات حقيقية وتجارب واقعية موثقة من أهالي دمياط الكرام تعكس ثقتهم في خدمات نبض للتمريض المنزلي، رعاية كبار السن، تركيب القسطرة، والمحاليل الطبية.',
   alternates: { canonical: 'https://nabd-nursing.vercel.app/reviews' },

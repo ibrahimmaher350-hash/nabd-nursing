@@ -93,7 +93,7 @@ export default function QuickActions() {
                 <PhoneIcon className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <span className="text-[10px] sm:text-[11px] font-bold text-amber-700 bg-amber-50 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">
-                24/7
+                ٨ص–١٢م
               </span>
             </div>
             <div>

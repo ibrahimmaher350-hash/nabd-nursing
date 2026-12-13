@@ -1,0 +1,109 @@
+'use client'
+/**
+ * components/pwa/PwaInstall.tsx
+ * Registers the service worker and shows a small install button when the
+ * browser fires `beforeinstallprompt` (Android/Chrome/Edge). On iOS the
+ * banner stays hidden — Safari installs through Share → Add to Home Screen.
+ */
+
+import { useEffect, useState } from 'react'
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice?: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
+const HIDDEN_PREFIXES = ['/app', '/admin', '/login', '/dashboard', '/medical-record']
+
+export default function PwaInstall() {
+  const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
+  const [visible, setVisible] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  // 1. Register the service worker
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if (!('serviceWorker' in navigator)) return
+    if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return
+
+    const register = () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        /* registration is best-effort; the site works without it */
+      })
+    }
+
+    if (document.readyState === 'complete') register()
+    else window.addEventListener('load', register, { once: true })
+  }, [])
+
+  // 2. Capture the install prompt
+  useEffect(() => {
+    const onPrompt = (event: Event) => {
+      event.preventDefault()
+      const path = window.location.pathname
+      if (HIDDEN_PREFIXES.some((p) => path.startsWith(p))) return
+      setDeferred(event as BeforeInstallPromptEvent)
+      setVisible(true)
+    }
+    const onInstalled = () => {
+      setVisible(false)
+      setDeferred(null)
+    }
+
+    window.addEventListener('beforeinstallprompt', onPrompt)
+    window.addEventListener('appinstalled', onInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onPrompt)
+      window.removeEventListener('appinstalled', onInstalled)
+    }
+  }, [])
+
+  const install = async () => {
+    if (!deferred) return
+    setBusy(true)
+    try {
+      await deferred.prompt()
+      await deferred.userChoice
+    } catch {
+      /* the prompt can only be used once */
+    } finally {
+      setBusy(false)
+      setDeferred(null)
+      setVisible(false)
+    }
+  }
+
+  if (!visible || !deferred) return null
+
+  return (
+    <div
+      className="fixed bottom-4 inset-x-4 z-40 mx-auto flex max-w-sm items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-[0_12px_40px_rgba(11,27,61,0.18)] backdrop-blur no-print"
+      role="dialog"
+      aria-label="تثبيت تطبيق نبض"
+    >
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-950 text-lg">
+        📲
+      </div>
+      <div className="min-w-0 flex-1 text-start">
+        <p className="text-xs font-black text-navy-900">ثبّت تطبيق نبض</p>
+        <p className="text-[11px] text-slate-500">افتحه من شاشتك الرئيسية في ثانية.</p>
+      </div>
+      <button
+        type="button"
+        onClick={install}
+        disabled={busy}
+        className="shrink-0 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-black text-white transition hover:bg-emerald-700 disabled:opacity-60"
+      >
+        {busy ? '...' : 'تثبيت'}
+      </button>
+      <button
+        type="button"
+        onClick={() => setVisible(false)}
+        aria-label="إغلاق"
+        className="shrink-0 rounded-lg px-2 py-1 text-slate-400 hover:text-slate-600"
+      >
+        ✕
+      </button>
+    </div>
+  )
+}

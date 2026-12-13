@@ -264,6 +264,7 @@ const websiteSchema = {
 
 import { SettingsProvider } from '@/context/SettingsContext'
 import MetaPixel from '@/components/analytics/MetaPixel'
+import PwaInstall from '@/components/pwa/PwaInstall'
 import { AuthProvider } from '@/lib/auth/useAuthStore'
 
 // ── Root Layout ───────────────────────────────────────────────
@@ -318,15 +319,6 @@ export default function RootLayout({
           </>
         )}
 
-        {/* Google AdSense */}
-        {process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}`}
-            crossOrigin="anonymous"
-          />
-        )}
-
         {/* Geo & Location Tags for Search Engines & AI */}
         <meta name="geo.region" content="EG-DT" />
         <meta name="geo.placename" content="دمياط" />
@@ -366,6 +358,7 @@ export default function RootLayout({
       </head>
       <body className="font-cairo antialiased">
         <MetaPixel />
+        <PwaInstall />
         <SettingsProvider>
           <AuthProvider>
             {children}

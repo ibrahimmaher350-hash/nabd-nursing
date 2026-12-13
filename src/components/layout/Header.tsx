@@ -64,7 +64,7 @@ export default function Header() {
     <>
       {/* ── Floating Header ── */}
       <header
-        className="sticky top-2 z-50 w-full transition-all duration-300 px-3 sm:px-6 no-print pt-2"
+        className="sticky top-2 z-[60] w-full transition-all duration-300 px-3 sm:px-6 no-print pt-2"
         role="banner"
       >
         <div
@@ -100,7 +100,7 @@ export default function Header() {
                     نبض
                   </span>
                   <span className="badge-navy text-[10px] py-0 px-2 rounded-full font-bold">
-                    24/7
+                    ٨ص–١٢م
                   </span>
                 </div>
                 <span className="text-[11px] font-semibold text-slate-500 leading-tight">
@@ -202,26 +202,13 @@ export default function Header() {
 
           <nav
             id="mobile-menu"
-            className="fixed top-0 end-0 z-50 h-full w-80 max-w-[85vw] bg-white shadow-2xl lg:hidden flex flex-col transition-transform"
+            className="fixed top-[74px] end-0 z-50 h-[calc(100dvh-86px)] w-80 max-w-[85vw] bg-white shadow-2xl rounded-s-3xl lg:hidden flex flex-col transition-transform"
             aria-label="القائمة الرئيسية المتنقلة"
           >
-            {/* Drawer Header */}
-            <div className="flex items-center justify-between p-4 border-b border-slate-100 bg-slate-50/50">
-              <Link href="/" onClick={closeMenu} className="flex items-center gap-2.5">
-                <div className="relative w-10 h-10 rounded-full overflow-hidden border border-gold-400">
-                  <Image src="/logo.jpg" alt={siteConfig.brand.logoAlt} fill className="object-contain" sizes="40px" />
-                </div>
-                <div>
-                  <p className="text-sm font-black text-navy-900">نبض للتمريض المنزلي</p>
-                  <p className="text-xs text-slate-500">رعاية متميزة في منزلك</p>
-                </div>
-              </Link>
-              <button
-                onClick={closeMenu}
-                className="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"
-              >
-                <XMarkIcon className="w-5 h-5" />
-              </button>
+            {/* Drawer top row — the logo and close button live in the header above */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/50">
+              <span className="text-xs font-black text-navy-800">القائمة</span>
+              <span className="text-[10px] font-bold text-slate-400">إغلاق من ✕ فوق</span>
             </div>
 
             {/* Nav Links */}

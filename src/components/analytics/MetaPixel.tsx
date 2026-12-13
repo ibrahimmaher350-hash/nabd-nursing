@@ -3,8 +3,7 @@
 /**
  * components/analytics/MetaPixel.tsx — نبض للتمريض المنزلي
  * Meta (Facebook) Pixel integration with Next.js 14 App Router.
- * Primary Pixel ID: 2115922919275276
- * Secondary Pixel ID: 904182142414606
+ * Pixel ID: 2115922919275276
  */
 
 import { useEffect, Suspense } from 'react'
@@ -42,7 +41,6 @@ export default function MetaPixel() {
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '2115922919275276');
-            fbq('init', '904182142414606');
             fbq('track', 'PageView');
           `,
         }}
@@ -61,13 +59,6 @@ export default function MetaPixel() {
           style={{ display: 'none' }}
           alt="facebook pixel"
           src="https://www.facebook.com/tr?id=2115922919275276&ev=PageView&noscript=1"
-        />
-        <img
-          height="1"
-          width="1"
-          style={{ display: 'none' }}
-          alt="facebook pixel backup"
-          src="https://www.facebook.com/tr?id=904182142414606&ev=PageView&noscript=1"
         />
       </noscript>
     </>

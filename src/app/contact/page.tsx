@@ -7,7 +7,7 @@ import { PhoneIcon, ArrowRightIcon } from '@heroicons/react/24/solid'
 import { siteConfig } from '@/data/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'تواصل معنا | نبض للتمريض المنزلي',
+  title: 'تواصل معنا',
   description: 'تواصل مع نبض للتمريض المنزلي عبر الهاتف أو واتساب أو المنصات الرسمية لحجز خدمة فورية.',
   alternates: { canonical: 'https://nabd-nursing.vercel.app/contact' },
 }

@@ -8,7 +8,7 @@ import FloatingActions from '@/components/layout/FloatingActions'
 import { siteConfig, getWhatsAppUrl } from '@/data/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'من نحن | نبض للتمريض المنزلي',
+  title: 'من نحن',
   description: 'تعرف على نبض للتمريض المنزلي — خدمات التمريض والرعاية المنزلية في دمياط، مصر.',
   alternates: { canonical: 'https://nabd-nursing.vercel.app/about' },
 }

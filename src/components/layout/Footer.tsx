@@ -277,7 +277,7 @@ export default function Footer() {
 
                 {/* Google Business */}
                 <a
-                  href="https://2u.pw/AGitWm"
+                  href="https://www.google.com/maps?cid=5325589470711852832"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
@@ -289,7 +289,7 @@ export default function Footer() {
 
                 {/* Google Reviews */}
                 <a
-                  href="https://2u.pw/lgOM5v"
+                  href="https://www.google.com/maps?cid=5325589470711852832"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-gold-300 text-xs font-medium transition-colors border border-amber-500/30"

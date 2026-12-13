@@ -13,8 +13,8 @@ import { useSettings } from '@/context/SettingsContext'
 const features = [
   {
     icon: '🩺',
-    title: 'طاقم تمريضي مرخص',
-    desc: 'ممرضون مؤهلون يمتلكون تراخيص مزاولة المهنة وخبرة سريرية واسعة.',
+    title: 'طاقم تمريضي مدرّب',
+    desc: 'ممرضون مؤهلون بخبرة سريرية واسعة في الرعاية المنزلية.',
   },
   {
     icon: '🛡️',

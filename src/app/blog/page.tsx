@@ -9,7 +9,7 @@ import { ArrowRightIcon } from '@heroicons/react/24/solid'
 import { siteConfig } from '@/data/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'المدونة الصحية | نبض للتمريض المنزلي',
+  title: 'المدونة الصحية',
   description: 'مقالات ونصائح صحية من مدونة نبض للتمريض المنزلي في دمياط.',
   alternates: { canonical: 'https://nabd-nursing.vercel.app/blog' },
 }
