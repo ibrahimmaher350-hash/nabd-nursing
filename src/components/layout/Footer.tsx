@@ -20,8 +20,6 @@ const footerLinks = {
         { href: '/contact',                         label: 'تواصل معنا' },
   ],
   legal: [
-    { href: '/privacy',            label: 'سياسة الخصوصية' },
-    { href: '/terms',              label: 'الشروط والأحكام' },
     { href: '/medical-disclaimer', label: 'إخلاء المسؤولية الطبي' },
   ],
 }
