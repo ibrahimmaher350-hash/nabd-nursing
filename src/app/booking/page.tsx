@@ -144,9 +144,6 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                 <p className="text-sm text-slate-700 leading-relaxed">
                   للتأكيد أو التأجيل أو الإلغاء، كلّمنا على واتساب في أقرب وقت قبل الموعد.
                 </p>
-                <p className="text-xs text-gold-800 bg-gold-50 border border-gold-200 rounded-xl p-3 mt-3 leading-relaxed">
-                  مدة الإلغاء المجاني وأي رسوم للإلغاء المتأخر أو عدم الحضور: محتاجة تأكيدك قبل النشر.
-                </p>
               </div>
 
             </AnimatedSection>
