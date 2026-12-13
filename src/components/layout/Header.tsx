@@ -155,7 +155,7 @@ export default function Header() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-black text-white bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 px-5 py-2.5 rounded-full shadow-[0_4px_16px_rgba(16,185,129,0.35)] hover:shadow-[0_6px_20px_rgba(16,185,129,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-black text-white bg-[#25D366] hover:bg-[#1ebe5d] px-5 py-2.5 rounded-full shadow-[0_4px_16px_rgba(37,211,102,0.32)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.42)] hover:scale-[1.02] active:scale-[0.98] transition-all"
                 onClick={() => analytics.clickWhatsApp('header')}
               >
                 <span>احجز عبر واتساب</span>
@@ -195,14 +195,14 @@ export default function Header() {
       {isMenuOpen && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-navy-950/70 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-40 bg-navy-950/70 backdrop-blur-sm lg:hidden animate-[fadeIn_0.2s_ease-out_both]"
             onClick={closeMenu}
             aria-hidden="true"
           />
 
           <nav
             id="mobile-menu"
-            className="fixed top-[74px] end-0 z-50 h-[calc(100dvh-86px)] w-80 max-w-[85vw] bg-white shadow-2xl rounded-s-3xl lg:hidden flex flex-col transition-transform"
+            className="fixed top-[74px] end-0 z-50 h-[calc(100dvh-86px)] w-80 max-w-[85vw] bg-white shadow-2xl rounded-s-3xl lg:hidden flex flex-col animate-[slideInFromRight_0.28s_cubic-bezier(0.22,1,0.36,1)_both]"
             aria-label="القائمة الرئيسية المتنقلة"
           >
             {/* Drawer top row — the logo and close button live in the header above */}

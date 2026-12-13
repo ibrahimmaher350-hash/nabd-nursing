@@ -5,7 +5,7 @@
  */
 
 import { useRef } from 'react'
-import { motion, useInView, type Variants } from 'framer-motion'
+import { motion, useInView, useReducedMotion, type Variants } from 'framer-motion'
 
 type Direction = 'up' | 'down' | 'left' | 'right' | 'none'
 
@@ -47,14 +47,15 @@ export default function AnimatedSection({
 }: AnimatedSectionProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once, amount })
+  const reduce = useReducedMotion()
   const variants = getVariants(direction, duration)
 
   return (
     <motion.div
       ref={ref}
       variants={variants}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
+      initial={reduce ? false : 'hidden'}
+      animate={reduce || isInView ? 'visible' : 'hidden'}
       transition={{ delay }}
       className={className}
     >
@@ -117,12 +118,13 @@ interface StaggerProps {
 export function StaggerContainer({ children, className, delay = 0, amount = 0.1 }: StaggerProps) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, amount })
+  const reduce = useReducedMotion()
   return (
     <motion.div
       ref={ref}
-      variants={staggerContainer}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
+      variants={reduce ? { hidden: {}, visible: {} } : staggerContainer}
+      initial={reduce ? false : 'hidden'}
+      animate={reduce || isInView ? 'visible' : 'hidden'}
       transition={{ delayChildren: delay }}
       className={className}
     >

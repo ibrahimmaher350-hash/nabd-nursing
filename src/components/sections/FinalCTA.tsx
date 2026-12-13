@@ -19,7 +19,7 @@ export default function FinalCTA() {
       <div className="section-container">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 shadow-xs">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" aria-hidden="true" />
+          <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" aria-hidden="true" />
           <span className="text-white text-xs sm:text-sm font-bold">
             {settings.businessName || 'نبض للتمريض المنزلي'} · متاحون على مدار الساعة
           </span>

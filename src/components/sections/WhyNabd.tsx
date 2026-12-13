@@ -20,58 +20,68 @@ const features = [
     emoji: '🩺',
     title: 'رعاية تمريضية متكاملة',
     description: 'من الحقن وتركيب الكانيولا إلى رعاية الجروح المعقدة والقرح السريرية.',
-    color: 'from-navy-50 to-blue-50 border-navy-100',
+    color: 'from-navy-50 to-gold-50 border-navy-100',
     iconBg: 'bg-navy-100',
   },
   {
     emoji: '🛡️',
     title: 'أعلى معايير الأمان',
     description: 'تطبيق أدق معايير مكافحة العدوى والتعقيم الطبي لكل زيارة منزلية.',
-    color: 'from-emerald-50 to-teal-50 border-emerald-100',
-    iconBg: 'bg-emerald-100',
+    color: 'from-gold-50 to-gold-50 border-gold-100',
+    iconBg: 'bg-gold-100',
   },
   {
     emoji: '⚡',
     title: 'سرعة في التنسيق والوصول',
     description: 'فريق متنقل جاهز للوصول إلى منزلك وتلبية الرعاية التمريضية في أسرع وقت.',
-    color: 'from-gold-50 to-amber-50 border-gold-100',
+    color: 'from-gold-50 to-gold-50 border-gold-100',
     iconBg: 'bg-gold-100',
   },
   {
     emoji: '🤝',
     title: 'اهتمام إنساني فائق',
     description: 'تعامل راقٍ وصبور مع كبار السن والمرضى لتخفيف آلامهم وإراحتهم.',
-    color: 'from-sky-50 to-indigo-50 border-sky-100',
-    iconBg: 'bg-sky-100',
+    color: 'from-gold-50 to-gold-50 border-gold-100',
+    iconBg: 'bg-gold-100',
   },
   {
     emoji: '📋',
     title: 'متابعة طبية دقيقة',
     description: 'قياس العلامات الحيوية وتسجيل تطور الحالة ومشاركتها مع الطبيب المعالج.',
-    color: 'from-purple-50 to-violet-50 border-purple-100',
-    iconBg: 'bg-purple-100',
+    color: 'from-gold-50 to-gold-50 border-gold-100',
+    iconBg: 'bg-gold-100',
   },
   {
     emoji: '💬',
     title: 'حجز مباشر وسهل',
     description: 'تواصل فوري وحجز مباشر عبر واتساب دون الحاجة لملء نماذج معقدة.',
-    color: 'from-rose-50 to-pink-50 border-rose-100',
-    iconBg: 'bg-rose-100',
+    color: 'from-gold-50 to-gold-50 border-gold-100',
+    iconBg: 'bg-gold-100',
   },
 ]
 
-function useCounter(target: number, duration = 1200, start = false) {
+function useCounter(target: number, duration = 1600, start = false) {
   const [count, setCount] = useState(0)
   useEffect(() => {
     if (!start) return
+    const reduce =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setCount(target)
+      return
+    }
+    let raf = 0
     let startTime: number | null = null
     const step = (timestamp: number) => {
-      if (!startTime) startTime = timestamp
+      if (startTime === null) startTime = timestamp
       const progress = Math.min((timestamp - startTime) / duration, 1)
-      setCount(Math.floor(progress * target))
-      if (progress < 1) requestAnimationFrame(step)
+      const eased = 1 - Math.pow(1 - progress, 3) // easeOutCubic
+      setCount(Math.round(eased * target))
+      if (progress < 1) raf = requestAnimationFrame(step)
     }
-    requestAnimationFrame(step)
+    raf = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(raf)
   }, [start, target, duration])
   return count
 }
@@ -93,7 +103,7 @@ function StatCounter({ value, suffix, label, delay = 0, active }: {
   }, [active, delay])
   return (
     <div className="text-center group">
-      <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-gold-300 leading-none">
+      <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-gold-300 leading-none tabular-nums">
         {count}{suffix}
       </p>
       <p className="text-white/80 text-xs sm:text-sm mt-1.5 font-medium">{label}</p>
@@ -135,7 +145,7 @@ export default function WhyNabd() {
           {features.map((feature) => (
             <StaggerItem key={feature.title} variants={fadeInUp}>
               <div
-                className={`rounded-2xl bg-white border border-slate-200/90 p-5 flex items-start gap-3.5 hover:shadow-card-md transition-all duration-300 hover:-translate-y-0.5 h-full`}
+                className={`rounded-2xl bg-white border border-slate-200/90 p-5 flex items-start gap-3.5 hover:shadow-card-lg transition-all duration-300 hover:-translate-y-1 hover:border-gold-200 h-full`}
               >
                 <div
                   className={`w-11 h-11 rounded-2xl ${feature.iconBg} flex items-center justify-center text-xl shrink-0 shadow-xs`}
@@ -153,7 +163,7 @@ export default function WhyNabd() {
         </StaggerContainer>
 
         {/* Stats strip */}
-        <div className="rounded-3xl bg-gradient-primary p-6 sm:p-8 text-white shadow-xl">
+        <AnimatedSection className="rounded-3xl bg-gradient-primary p-6 sm:p-8 text-white shadow-xl" amount={0.3}>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
             {stats.map((stat, i) => (
               <StatCounter
@@ -166,7 +176,7 @@ export default function WhyNabd() {
               />
             ))}
           </div>
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   )

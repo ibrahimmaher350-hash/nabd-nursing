@@ -25,7 +25,7 @@ export default function HeroSection() {
       {/* Ambient Glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
         <div className="absolute top-1/4 start-1/4 w-[400px] h-[400px] rounded-full bg-gold-500/10 blur-[130px]" />
-        <div className="absolute bottom-10 end-10 w-[350px] h-[350px] rounded-full bg-blue-500/10 blur-[120px]" />
+        <div className="absolute bottom-10 end-10 w-[350px] h-[350px] rounded-full bg-gold-500/10 blur-[120px]" />
       </div>
 
       <div className="section-container relative z-10">
@@ -36,13 +36,13 @@ export default function HeroSection() {
 
             {/* Live Status Pill */}
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 backdrop-blur-md shadow-sm">
-              <ShieldCheckIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+              <ShieldCheckIcon className="w-4 h-4 text-gold-400 shrink-0" />
               <span className="text-white text-xs sm:text-sm font-bold">
                 زيارات من ٨ صباحًا حتى ١٢ منتصف الليل
               </span>
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
               </span>
             </div>
 
@@ -50,7 +50,7 @@ export default function HeroSection() {
             <h1 className="!text-3xl sm:!text-4xl lg:!text-5xl font-black text-white leading-[1.3] mb-4 tracking-tight">
               نبض للتمريض المنزلي{' '}
               <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-amber-200 to-gold-400">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-200 to-gold-400">
                 رعاية طبية في راحة بيتك
               </span>
             </h1>
@@ -71,7 +71,7 @@ export default function HeroSection() {
                   key={badge}
                   className="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-xs text-white/90 font-medium"
                 >
-                  <span className="text-emerald-400 text-xs">✓</span>
+                  <span className="text-gold-400 text-xs">✓</span>
                   <span>{badge}</span>
                 </span>
               ))}
@@ -125,7 +125,7 @@ export default function HeroSection() {
               </div>
 
               <div className="mt-3 bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-center justify-center gap-2">
-                <CheckBadgeIcon className="w-5 h-5 text-emerald-400 shrink-0" />
+                <CheckBadgeIcon className="w-5 h-5 text-gold-400 shrink-0" />
                 <span className="text-xs font-bold text-white">فريق مدرّب ومؤهّل مهنيًا</span>
               </div>
             </div>

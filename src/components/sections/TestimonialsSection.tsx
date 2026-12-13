@@ -23,8 +23,8 @@ export default function TestimonialsSection() {
       <div className="section-container">
         {/* Header */}
         <AnimatedSection direction="up" className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-900 rounded-full px-4 py-1 text-xs font-bold mb-3 shadow-sm">
-            <HeartIcon className="w-3.5 h-3.5 text-rose-500" />
+          <div className="inline-flex items-center gap-1.5 bg-gold-50 border border-gold-200 text-gold-900 rounded-full px-4 py-1 text-xs font-bold mb-3 shadow-sm">
+            <HeartIcon className="w-3.5 h-3.5 text-gold-500" />
             <span>ثقة نعتز بها من أهالي دمياط الكرام</span>
           </div>
 
@@ -38,9 +38,9 @@ export default function TestimonialsSection() {
 
           {/* Aggregate Rating Badge */}
           <div className="mt-4 inline-flex items-center gap-2 bg-white border border-slate-200 rounded-2xl px-4 py-2 shadow-sm">
-            <div className="flex items-center gap-0.5 text-amber-400">
+            <div className="flex items-center gap-0.5 text-gold-400">
               {[...Array(5)].map((_, i) => (
-                <StarIcon key={i} className="w-4 h-4 fill-amber-400" />
+                <StarIcon key={i} className="w-4 h-4 fill-gold-400" />
               ))}
             </div>
             <span className="text-xs sm:text-sm font-extrabold text-navy-800">
@@ -59,7 +59,7 @@ export default function TestimonialsSection() {
         >
           {featuredReviews.map((item) => (
             <StaggerItem key={item.id} variants={fadeInUp}>
-              <article className="nabd-card p-5 sm:p-6 bg-white border border-medical-border hover:border-gold-400/60 transition-all flex flex-col justify-between shadow-sm hover:shadow-card-md relative overflow-hidden group h-full">
+              <article className="nabd-card p-5 sm:p-6 bg-white border border-medical-border hover:border-gold-400/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between shadow-sm hover:shadow-card-lg relative overflow-hidden group h-full">
                 {/* Quotation watermark */}
                 <div className="absolute top-2 start-4 text-5xl font-serif text-gold-500/10 select-none pointer-events-none group-hover:text-gold-500/20 transition-colors">
                   &ldquo;
@@ -80,9 +80,9 @@ export default function TestimonialsSection() {
                     </div>
 
                     {/* 5 Stars */}
-                    <div className="flex items-center gap-0.5 text-amber-400 shrink-0">
+                    <div className="flex items-center gap-0.5 text-gold-400 shrink-0">
                       {[...Array(item.rating)].map((_, i) => (
-                        <StarIcon key={i} className="w-3.5 h-3.5 fill-amber-400" />
+                        <StarIcon key={i} className="w-3.5 h-3.5 fill-gold-400" />
                       ))}
                     </div>
                   </div>
@@ -96,7 +96,7 @@ export default function TestimonialsSection() {
                 {/* Footer */}
                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end text-[11px]">
                   {item.source === 'google' ? (
-                    <span className="text-[10px] text-blue-700 font-extrabold inline-flex items-center gap-1 bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-200">
+                    <span className="text-[10px] text-gold-700 font-extrabold inline-flex items-center gap-1 bg-gold-50 px-2.5 py-0.5 rounded-md border border-gold-200">
                       <span>موثق على جوجل</span>
                     </span>
                   ) : (

@@ -59,7 +59,7 @@ export default function NursePromo() {
               />
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-950/90 to-transparent p-4">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-gold-400 animate-ping" />
                   <p className="text-white font-bold text-sm">طاقم تمريضي متاح الآن</p>
                 </div>
               </div>

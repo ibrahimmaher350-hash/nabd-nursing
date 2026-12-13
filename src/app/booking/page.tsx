@@ -10,6 +10,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import { services } from '@/data/services'
+import AnimatedSection from '@/components/ui/AnimatedSection'
 import { siteConfig } from '@/data/siteConfig'
 
 export const metadata: Metadata = {
@@ -54,7 +55,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
             {/* Direct Booking Card */}
             <div className="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 text-center">
               {/* Badge */}
-              <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm">
+              <div className="w-16 h-16 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm">
                 💬
               </div>
 
@@ -101,11 +102,11 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
               {/* Trust Features */}
               <div className="mt-6 pt-5 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs text-slate-500 font-medium">
                 <div className="flex items-center justify-center gap-1.5">
-                  <span className="text-emerald-500">✓</span>
+                  <span className="text-gold-500">✓</span>
                   <span>رد سريع على واتساب</span>
                 </div>
                 <div className="flex items-center justify-center gap-1.5">
-                  <span className="text-emerald-500">✓</span>
+                  <span className="text-gold-500">✓</span>
                   <span>طاقم تمريضي مدرّب</span>
                 </div>
               </div>
@@ -116,7 +117,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
         {/* ── How booking works, hours, cancellation ── */}
         <section className="pb-10 sm:pb-16 bg-slate-50">
           <div className="section-container">
-            <div className="max-w-2xl mx-auto grid gap-4">
+            <AnimatedSection className="max-w-2xl mx-auto grid gap-4" amount={0.15}>
 
               <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-start">
                 <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">خطوات الحجز</h2>
@@ -143,12 +144,12 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                 <p className="text-sm text-slate-700 leading-relaxed">
                   للتأكيد أو التأجيل أو الإلغاء، كلّمنا على واتساب في أقرب وقت قبل الموعد.
                 </p>
-                <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 mt-3 leading-relaxed">
+                <p className="text-xs text-gold-800 bg-gold-50 border border-gold-200 rounded-xl p-3 mt-3 leading-relaxed">
                   مدة الإلغاء المجاني وأي رسوم للإلغاء المتأخر أو عدم الحضور: محتاجة تأكيدك قبل النشر.
                 </p>
               </div>
 
-            </div>
+            </AnimatedSection>
           </div>
         </section>
       </main>

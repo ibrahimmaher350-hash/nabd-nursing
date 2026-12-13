@@ -22,7 +22,7 @@ export default function FacebookPostSection() {
             id="facebook-section-heading"
             className="text-lg sm:text-xl font-extrabold text-navy-700"
           >
-            تابعنا على <span className="text-blue-600">فيسبوك</span>
+            تابعنا على <span className="text-gold-600">فيسبوك</span>
           </h2>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

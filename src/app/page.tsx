@@ -14,6 +14,7 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 import FacebookPostSection from '@/components/sections/FacebookPostSection'
 import FAQ from '@/components/sections/FAQ'
 import FinalCTA from '@/components/sections/FinalCTA'
+import AnimatedSection from '@/components/ui/AnimatedSection'
 import { siteConfig } from '@/data/siteConfig'
 
 export const metadata: Metadata = {
@@ -47,13 +48,19 @@ export default async function HomePage() {
         <TestimonialsSection />
 
         {/* 6. Facebook Post Section */}
-        <FacebookPostSection />
+        <AnimatedSection direction="up">
+          <FacebookPostSection />
+        </AnimatedSection>
 
         {/* 7. FAQ */}
-        <FAQ />
+        <AnimatedSection direction="up">
+          <FAQ />
+        </AnimatedSection>
 
         {/* 8. Final CTA */}
-        <FinalCTA />
+        <AnimatedSection direction="up" amount={0.2}>
+          <FinalCTA />
+        </AnimatedSection>
       </main>
 
       <Footer />

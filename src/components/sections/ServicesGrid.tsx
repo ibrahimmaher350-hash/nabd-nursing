@@ -65,10 +65,10 @@ function ServiceModal({ service, onClose }: { service: NabdService; onClose: () 
           </p>
 
           {/* Pricing & Execution Card */}
-          <div className="bg-gradient-to-br from-amber-50/80 via-slate-50 to-emerald-50/60 rounded-2xl p-4 border border-amber-200/70 flex flex-col gap-2.5">
+          <div className="bg-gradient-to-br from-gold-50/80 via-slate-50 to-gold-50/60 rounded-2xl p-4 border border-gold-200/70 flex flex-col gap-2.5">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <span className="text-xs font-bold text-navy-900">متوسط السعر العادل (الخدمة المهنية):</span>
-              <span className="text-sm font-black text-navy-950 bg-white px-2.5 py-1 rounded-xl shadow-xs border border-amber-200">
+              <span className="text-sm font-black text-navy-950 bg-white px-2.5 py-1 rounded-xl shadow-xs border border-gold-200">
                 {service.priceRange}
               </span>
             </div>
@@ -94,7 +94,7 @@ function ServiceModal({ service, onClose }: { service: NabdService; onClose: () 
               <ul className="flex flex-col gap-1.5">
                 {service.whatWeOffer.map((item, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-slate-700">
-                    <span className="text-emerald-500 mt-0.5 shrink-0">✓</span>
+                    <span className="text-gold-500 mt-0.5 shrink-0">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -137,7 +137,7 @@ function ServiceCard({ service, onClick }: { service: NabdService; onClick: () =
     <button
       type="button"
       onClick={onClick}
-      className="group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_12px_rgba(11,27,61,0.06)] hover:shadow-[0_8px_24px_rgba(11,27,61,0.12)] hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-200 flex flex-col items-center justify-between p-3.5 sm:p-4 min-h-[175px] sm:min-h-[190px] h-full text-center cursor-pointer overflow-hidden"
+      className="group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_2px_12px_rgba(11,27,61,0.06)] hover:shadow-[0_14px_34px_rgba(11,27,61,0.16)] hover:-translate-y-1 active:scale-[0.97] transition-all duration-300 flex flex-col items-center justify-between p-3.5 sm:p-4 min-h-[175px] sm:min-h-[190px] h-full text-center cursor-pointer overflow-hidden"
       aria-label={`${service.name} — اضغط لعرض التفاصيل`}
     >
       {/* Gradient blob */}
@@ -158,11 +158,11 @@ function ServiceCard({ service, onClick }: { service: NabdService; onClick: () =
       {/* Bottom Section: Price & Details */}
       <div className="relative z-10 w-full flex flex-col items-center gap-1 shrink-0 pt-0.5">
         {service.priceRange && (
-          <span className="text-[10px] sm:text-[11px] font-black text-navy-950 bg-amber-50 border border-amber-300/80 px-2 py-0.5 rounded-lg shadow-2xs max-w-full whitespace-normal text-center leading-tight">
+          <span className="text-[10px] sm:text-[11px] font-black text-navy-950 bg-gold-50 border border-gold-300/80 px-2 py-0.5 rounded-lg shadow-2xs max-w-full whitespace-normal text-center leading-tight">
             {service.priceRange}
           </span>
         )}
-        <span className="text-[9.5px] sm:text-[10px] text-slate-500 font-bold group-hover:text-emerald-700 transition-colors">
+        <span className="text-[9.5px] sm:text-[10px] text-slate-500 font-bold group-hover:text-gold-700 transition-colors">
           مركز وبندر دمياط • تفاصيل
         </span>
       </div>

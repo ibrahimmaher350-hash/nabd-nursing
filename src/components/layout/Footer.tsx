@@ -66,7 +66,7 @@ const TelegramIcon = () => (
 
 // Star / Review icon
 const StarIcon = () => (
-  <svg className="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+  <svg className="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path fillRule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clipRule="evenodd" />
   </svg>
 )
@@ -202,7 +202,7 @@ export default function Footer() {
                 href="https://wa.me/201001097896"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 text-xs sm:text-sm font-semibold transition-colors"
+                className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-xs sm:text-sm font-semibold transition-colors"
                 onClick={() => analytics.clickWhatsApp('footer')}
               >
                 <WhatsAppIcon />
@@ -214,7 +214,7 @@ export default function Footer() {
                 href="https://t.me/Ibrahim5k"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-sky-400 hover:text-sky-300 text-xs sm:text-sm font-semibold transition-colors"
+                className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-xs sm:text-sm font-semibold transition-colors"
               >
                 <TelegramIcon />
                 <span>تليجرام: t.me/Ibrahim5k</span>
@@ -292,7 +292,7 @@ export default function Footer() {
                   href="https://www.google.com/maps?cid=5325589470711852832"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-gold-300 text-xs font-medium transition-colors border border-amber-500/30"
+                  className="flex items-center gap-1.5 p-2 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30"
                   aria-label="آراؤكم وتقييمكم على Google"
                 >
                   <StarIcon />
@@ -304,7 +304,7 @@ export default function Footer() {
                   href="https://cezma.com/store/nabd.nu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-medium transition-colors border border-emerald-500/30 col-span-2"
+                  className="flex items-center gap-1.5 p-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30 col-span-2"
                   aria-label="متجر نبض على سيزما | Cezma"
                 >
                   <StoreIcon />
