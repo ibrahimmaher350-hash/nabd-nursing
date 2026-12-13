@@ -58,6 +58,16 @@ export default function PwaInstall() {
     }
   }, [])
 
+  // Keep the floating install banner from covering the end of the page content
+  useEffect(() => {
+    if (!visible) return
+    const previous = document.body.style.paddingBottom
+    document.body.style.paddingBottom = '104px'
+    return () => {
+      document.body.style.paddingBottom = previous
+    }
+  }, [visible])
+
   const install = async () => {
     if (!deferred) return
     setBusy(true)

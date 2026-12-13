@@ -374,7 +374,7 @@ export default async function ServicePage({ params }: Props) {
                 ))}
 
                 {/* Booking card */}
-                <div className="nabd-card p-5 sticky top-20">
+                <div className="nabd-card p-5 lg:sticky lg:top-24">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-bold text-navy-700 text-base">احجز هذه الخدمة</h3>
                     <span className="text-xs font-black text-navy-950 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-300">

@@ -4,12 +4,7 @@
  * تصميم احترافي مركز على الموبايل بدون ازدحام مع حجز مباشر عبر واتساب
  */
 
-import Image from 'next/image'
-import {
-  CheckBadgeIcon,
-  ShieldCheckIcon,
-  PhoneIcon,
-} from '@heroicons/react/24/solid'
+import { ShieldCheckIcon, PhoneIcon } from '@heroicons/react/24/solid'
 import { analytics } from '@/lib/analytics'
 import { useSettings } from '@/context/SettingsContext'
 
@@ -29,10 +24,7 @@ export default function HeroSection() {
       </div>
 
       <div className="section-container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-          {/* Left Column (Content) */}
-          <div className="lg:col-span-7 text-center lg:text-start">
+        <div className="mx-auto max-w-3xl text-center">
 
             {/* Live Status Pill */}
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 backdrop-blur-md shadow-sm">
@@ -56,12 +48,12 @@ export default function HeroSection() {
             </h1>
 
             {/* Subtitle */}
-            <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 max-w-xl mx-auto lg:mx-0">
+            <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 max-w-xl mx-auto">
               طاقم تمريضي مدرّب ومؤهل لتقديم أعلى مستويات الرعاية السريرية والمتابعة الطبية لك ولعائلتك في المنزل.
             </p>
 
             {/* Feature Badges */}
-            <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-7">
+            <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-7 justify-center">
               {[
                 'تمريض منزلي معتمد',
                 'طوارئ على واتساب',
@@ -78,7 +70,7 @@ export default function HeroSection() {
             </div>
 
             {/* Action Buttons — Direct WhatsApp + Call */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
@@ -101,35 +93,6 @@ export default function HeroSection() {
                 <span dir="ltr">{settings.phone}</span>
               </a>
             </div>
-
-          </div>
-
-          {/* Right Column: Visual Card */}
-          <div className="flex lg:col-span-5 flex-col items-center justify-center mt-8 lg:mt-0">
-            <div className="relative w-full max-w-sm rounded-3xl bg-white/10 border border-white/15 p-4 backdrop-blur-xl shadow-2xl">
-              <div className="relative rounded-2xl overflow-hidden aspect-[4/4.5] shadow-lg border border-white/20">
-                <Image
-                  src="/nabd-hero.jpg"
-                  alt="ممرض نبض للتمريض المنزلي"
-                  fill
-                  className="object-cover object-center"
-                  priority
-                  quality={90}
-                  sizes="400px"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07132B] via-transparent to-transparent opacity-80" />
-                <div className="absolute bottom-3 inset-x-3 bg-navy-950/80 backdrop-blur-md border border-white/15 rounded-xl p-3 text-center">
-                  <p className="text-white font-extrabold text-sm">طاقم تمريض متمرس</p>
-                  <p className="text-gold-300 text-xs">رعاية دقيقة وأمان تام لمنزلك</p>
-                </div>
-              </div>
-
-              <div className="mt-3 bg-white/10 border border-white/15 rounded-xl p-2.5 flex items-center justify-center gap-2">
-                <CheckBadgeIcon className="w-5 h-5 text-gold-400 shrink-0" />
-                <span className="text-xs font-bold text-white">فريق مدرّب ومؤهّل مهنيًا</span>
-              </div>
-            </div>
-          </div>
 
         </div>
       </div>

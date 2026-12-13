@@ -64,7 +64,11 @@ export default function Header() {
     <>
       {/* ── Floating Header ── */}
       <header
-        className="sticky top-2 z-[60] w-full transition-all duration-300 px-3 sm:px-6 no-print pt-2"
+        className={`sticky top-0 z-[60] w-full transition-all duration-300 px-3 sm:px-6 no-print pt-2 ${
+          isScrolled
+            ? 'pb-2 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_6px_20px_rgba(11,27,61,0.06)]'
+            : 'pb-0 bg-transparent'
+        }`}
         role="banner"
       >
         <div
