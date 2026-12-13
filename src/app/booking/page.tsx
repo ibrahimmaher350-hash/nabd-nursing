@@ -139,13 +139,6 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                 </p>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-start">
-                <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">سياسة الإلغاء والتأجيل</h2>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  للتأكيد أو التأجيل أو الإلغاء، كلّمنا على واتساب في أقرب وقت قبل الموعد.
-                </p>
-              </div>
-
             </AnimatedSection>
           </div>
         </section>
