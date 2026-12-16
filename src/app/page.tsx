@@ -4,6 +4,7 @@
  */
 
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import HeroSection from '@/components/sections/HeroSection'
@@ -37,6 +38,24 @@ export default async function HomePage() {
 
         {/* 2. Featured Services (Square cards) */}
         <ServicesGrid featured />
+
+        {/* 2b. بوستر دمياط */}
+        <section
+          className="section-container section-padding"
+          aria-label="نبض للتمريض المنزلي في دمياط"
+        >
+          <div className="mx-auto max-w-4xl">
+            <Image
+              src="/poster-damietta.jpg"
+              alt="بوستر نبض للتمريض المنزلي في دمياط: ممرض يعتني بمريض مسن في بيته، وعليه خدمات الحقن وغيار الجروح والقسطرة ورعاية كبار السن ورقم التواصل"
+              width={2048}
+              height={2036}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 896px"
+              loading="lazy"
+              className="w-full h-auto rounded-2xl sm:rounded-3xl shadow-card-lg border border-medical-border"
+            />
+          </div>
+        </section>
 
         {/* 3. Nurse Promo */}
         <NursePromo />
