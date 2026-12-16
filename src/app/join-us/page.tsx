@@ -14,6 +14,20 @@ import { siteConfig } from '@/data/siteConfig'
 const FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdyT3OVdZzQlmh79HGhGx3XcSXTv8tsPFcvVWVEla_VRlcYEA/viewform'
 
+const jobPoints = [
+  '• المحافظات: كل محافظات مصر.',
+  '• المواعيد: بالاتفاق حسب المتاح ليك.',
+  '• المرتب: بالزيارة.',
+]
+
+const benefits = [
+  '• إنت اللي تختار مواعيدك والحالات اللي تناسبك.',
+  '• شغل في محافظتك والمنطقة الأقرب ليك — مفيش سفر.',
+  '• بنجهزلك تفاصيل الحالة قبل الزيارة (التشخيص، المطلوب، عنوان المريض).',
+  '• متابعة وتوجيه من الفريق في أي حالة صعبة.',
+  '• الحجز والتواصل مع المريض علينا — إنت بتروح تعمل شغلك بس.',
+]
+
 const WHATSAPP_CONFIRM_URL = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
   'السلام عليكم أستاذ إبراهيم، تم تعبئة نموذج التقديم الإلكتروني للانضمام إلى فريق نبض للتمريض المنزلي بنجاح.'
 )}`
@@ -81,6 +95,69 @@ export default function JoinUsPage() {
 
         <div className="section-container -mt-6">
           <div className="max-w-4xl mx-auto flex flex-col gap-6 sm:gap-8">
+            {/* ── نص وظيفة التمريض ── */}
+            <section
+              className="nabd-card p-6 sm:p-8 bg-white border border-medical-border shadow-lg"
+              aria-label="وظيفة التمريض — زيارات منزلية"
+            >
+              <h2 className="text-lg sm:text-xl font-black text-navy-900 leading-relaxed mb-4">
+                🩺 بنبحث عن ممرضين وممرضات ينضموا لفريق نبض للتمريض المنزلي — «زيارات منزلية» في كل محافظات مصر.
+              </h2>
+
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-4">
+                لو إنت خريج معهد أو مدرسة أو كلية تمريض حكومي، وبتحب تشتغل مع المريض في بيته — سجّل بياناتك من هنا:
+              </p>
+
+              <a
+                href={FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="block w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold text-[11px] sm:text-xs leading-relaxed px-4 py-3 rounded-xl shadow-md transition-all mb-6 break-all"
+              >
+                {FORM_URL}
+              </a>
+
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-3">
+                شغل الزيارة بيتضمن: حقن، غيار جروح، قسطرة، أنابيب تغذية، ورعاية مسنين.
+              </p>
+
+              <ul className="space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed list-none mb-6">
+                {jobPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+
+              <h3 className="text-base sm:text-lg font-black text-navy-900 mb-3">
+                ✅ مميزات العمل معانا:
+              </h3>
+
+              <ul className="space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed list-none mb-6">
+                {benefits.map((benefit) => (
+                  <li key={benefit}>{benefit}</li>
+                ))}
+              </ul>
+
+              <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-6">
+                🔹 المطلوب: كارنيه النقابة وصورة المؤهل.
+                <br />
+                📩 املا الفورم وهنكلمك.
+              </p>
+
+              <p className="text-sm text-slate-600 leading-relaxed pt-4 border-t border-slate-100">
+                📤 ولو تعرف حد تمريض حكومي معتمد بيدور على فرصة زي دي، ابعتله{' '}
+                <a
+                  href={FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-navy-700 font-bold underline hover:text-navy-900"
+                >
+                  اللينك ده
+                </a>
+                .
+              </p>
+            </section>
+
             {/* ── الرسالة الافتتاحية للتقديم ── */}
             <section
               className="nabd-card p-6 sm:p-8 bg-white border border-medical-border shadow-lg"
