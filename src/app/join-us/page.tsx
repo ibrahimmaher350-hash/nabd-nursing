@@ -113,9 +113,9 @@ export default function JoinUsPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 dir="ltr"
-                className="block w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold text-[11px] sm:text-xs leading-relaxed px-4 py-3 rounded-xl shadow-md transition-all mb-6 break-all"
+                className="block w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm sm:text-base px-4 py-3.5 rounded-xl shadow-md transition-all mb-6"
               >
-                {FORM_URL}
+                املا الفورم
               </a>
 
               <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-3">
