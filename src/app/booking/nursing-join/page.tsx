@@ -15,10 +15,9 @@ export const metadata: Metadata = {
 }
 
 const jobPoints = [
-  '🔹 الشغل: زيارات منزلية (حقن، غيار جروح، قسطرة، أنابيب تغذية، رعاية مسنين).',
-  '🔹 المحافظات: كل محافظات مصر.',
-  '🔹 المواعيد: بالاتفاق على حسب المتاح ليك.',
-  '🔹 المرتب: بالزيارة.',
+  '• المحافظات: كل محافظات مصر.',
+  '• المواعيد: بالاتفاق حسب المتاح ليك.',
+  '• المرتب: بالزيارة.',
 ]
 
 const benefits = [
@@ -38,11 +37,11 @@ export default function NursingJoinPage() {
           <div className="section-container">
             <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 text-start">
               <h1 className="text-xl sm:text-2xl font-black text-navy-900 mb-4 leading-relaxed">
-                🩺 بندوّر على ممرضين وممرضات ينضموا لفريق نبض للتمريض المنزلي «زيارات منزلية» — في كل محافظات مصر.
+                🩺 بنبحث عن ممرضين وممرضات ينضموا لفريق نبض للتمريض المنزلي — «زيارات منزلية» في كل محافظات مصر.
               </h1>
 
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-                لو إنت خريج معهد أو مدرسة أو كلية تمريض حكومي، وبتحب الشغل مع المريض في بيته — سجّل بياناتك من هنا:
+                لو إنت خريج معهد أو مدرسة أو كلية تمريض حكومي، وبتحب تشتغل مع المريض في بيته — سجّل بياناتك من هنا:
               </p>
 
               <a
@@ -51,6 +50,10 @@ export default function NursingJoinPage() {
               >
                 <span dir="ltr">https://nabd-nursing.vercel.app/join-us</span>
               </a>
+
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-3">
+                شغل الزيارة بيتضمن: حقن، غيار جروح، قسطرة، أنابيب تغذية، ورعاية مسنين.
+              </p>
 
               <ul className="space-y-2 text-sm sm:text-base text-slate-700 leading-relaxed list-none mb-6">
                 {jobPoints.map((point) => (
@@ -68,16 +71,14 @@ export default function NursingJoinPage() {
                 ))}
               </ul>
 
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-2">
-                🔹 المطلوب: كارنيه النقابة وصورة المؤهل.
-              </p>
-
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                🔹 المطلوب: كارنيه النقابة وصورة المؤهل.
+                <br />
                 📩 املا الفورم وهنكلمك.
               </p>
 
               <p className="text-sm text-slate-600 leading-relaxed pt-4 border-t border-slate-100">
-                ضيف كمان لو تعرف حد تمريض حكومي معتمد بيدور علي فرصة زي دي ابعتله البوست
+                ولو تعرف حد تمريض حكومي معتمد بيدور على فرصة زي دي، ابعتله البوست.
               </p>
             </div>
           </div>
