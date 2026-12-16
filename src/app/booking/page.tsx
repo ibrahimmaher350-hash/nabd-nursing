@@ -52,11 +52,8 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
               </Link>
             </div>
 
-            {/* Booking cards */}
-            <div className="max-w-4xl mx-auto grid gap-5 md:grid-cols-2 items-start">
-
             {/* Direct Booking Card */}
-            <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 text-center">
+            <div className="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 text-center">
               {/* Badge */}
               <div className="w-16 h-16 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm">
                 💬
@@ -113,30 +110,6 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                   <span>طاقم تمريضي مدرّب</span>
                 </div>
               </div>
-            </div>
-
-            {/* Nursing Join Card */}
-            <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-navy-50 text-navy-700 flex items-center justify-center mx-auto mb-4 text-3xl shadow-sm">
-                🩺
-              </div>
-
-              <h2 className="text-xl sm:text-2xl font-black text-navy-900 mb-2">
-                انضمام التمريض
-              </h2>
-
-              <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                بندوّر على ممرضين وممرضات ينضموا لفريق نبض للتمريض المنزلي «زيارات منزلية» — في كل محافظات مصر.
-              </p>
-
-              <Link
-                href="/booking/nursing-join"
-                className="btn-secondary w-full justify-center py-3 text-sm font-bold"
-              >
-                <span>التفاصيل والتسجيل</span>
-              </Link>
-            </div>
-
             </div>
           </div>
         </section>
