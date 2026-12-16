@@ -9,7 +9,7 @@ import { tickerItems } from '@/data/ticker'
 const TICKER_CSS = `
 .ticker-bar {
   --ticker-gap: 1.5rem;
-  --ticker-speed: 26s;
+  --ticker-speed: 28s;
   position: relative;
   display: flex;
   align-items: center;
@@ -69,15 +69,18 @@ const TICKER_CSS = `
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
 }
 
-.ticker-bar:hover .ticker-track,
-.ticker-bar:focus-within .ticker-track {
-  animation-play-state: paused;
+/* الوقوف عند المرور بالماوس على الديسكتوب فقط.
+   على اللمس مفيش hover حقيقي، فالشريط بيكمل حركته بعد أي لمس. */
+@media (hover: hover) and (pointer: fine) {
+  .ticker-bar:hover .ticker-track {
+    animation-play-state: paused;
+  }
 }
 
 @media (min-width: 640px) {
   .ticker-bar {
     --ticker-gap: 2.25rem;
-    --ticker-speed: 34s;
+    --ticker-speed: 36s;
     height: 2.25rem;
   }
   .ticker-item {
