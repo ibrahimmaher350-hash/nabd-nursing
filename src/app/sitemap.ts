@@ -3,8 +3,12 @@ import { services } from '@/data/services'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nabd-nursing.vercel.app'
 
+// تاريخ آخر تحديث فعلي للمحتوى (يُحدَّث مع كل دفعة تعديلات على المحتوى).
+// استخدام تاريخ ثابت أدق من new Date() لأن lastmod اللي بيتغير كل طلب بيتجاهله جوجل.
+const CONTENT_UPDATED = new Date('2026-12-17T00:00:00.000Z')
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date()
+  const currentDate = CONTENT_UPDATED
 
   // 1. Static Canonical Main Routes (Only 200 OK indexable pages, no redirects)
   const mainRoutes: MetadataRoute.Sitemap = [
@@ -43,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/faq`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.85,
     },
     {
       url: `${BASE_URL}/about`,
