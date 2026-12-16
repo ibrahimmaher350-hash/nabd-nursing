@@ -6,7 +6,6 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import {
   Bars3Icon,
   XMarkIcon,
@@ -81,37 +80,20 @@ export default function Header() {
         >
           <div className="flex items-center justify-between">
 
-            {/* ── Logo ── */}
+            {/* ── اسم الموقع نص بدل صورة اللوجو ── */}
             <Link
               href="/"
-              className="flex items-center gap-2.5 shrink-0 group"
+              className="flex items-center gap-2 shrink-0 group"
               aria-label={`${siteConfig.brand.name} — الصفحة الرئيسية`}
               title="نبض للتمريض المنزلي"
               onClick={closeMenu}
             >
-              <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden shadow-md shrink-0 border-2 border-gold-400/80 group-hover:scale-105 transition-transform">
-                <Image
-                  src="/logo.jpg"
-                  alt={siteConfig.brand.logoAlt}
-                  fill
-                  className="object-contain"
-                  priority
-                  sizes="44px"
-                />
-              </div>
-              <div className="hidden sm:flex flex-col min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-base sm:text-lg font-black text-navy-900 leading-none group-hover:text-gold-600 transition-colors">
-                    نبض
-                  </span>
-                  <span className="badge-navy text-[10px] py-0 px-2 rounded-full font-bold">
-                    ٨ص–١٢م
-                  </span>
-                </div>
-                <span className="text-[11px] font-semibold text-slate-500 leading-tight">
-                  التمريض المنزلي
-                </span>
-              </div>
+              <span className="flex items-center h-10 sm:h-11 text-[15px] sm:text-lg font-black text-navy-900 leading-none whitespace-nowrap group-hover:text-gold-600 transition-colors">
+                نبض للتمريض المنزلي
+              </span>
+              <span className="hidden sm:inline-flex badge-navy text-[10px] py-0 px-2 font-bold whitespace-nowrap">
+                ٨ص–١٢م
+              </span>
             </Link>
 
             {/* ── Desktop Navigation Links ── */}
