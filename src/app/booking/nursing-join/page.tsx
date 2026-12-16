@@ -4,8 +4,6 @@
  */
 
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowRightIcon } from '@heroicons/react/24/solid'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
@@ -38,22 +36,6 @@ export default function NursingJoinPage() {
       <main id="main-content">
         <section className="bg-slate-50 py-8 sm:py-14">
           <div className="section-container">
-            <div className="max-w-2xl mx-auto mb-6 flex items-center justify-between">
-              <Link
-                href="/booking"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-xl transition-all shadow-xs group"
-              >
-                <ArrowRightIcon className="w-4 h-4 text-navy-600 transition-transform group-hover:translate-x-1" />
-                <span>الحجز</span>
-              </Link>
-              <Link
-                href="/join-us"
-                className="text-xs font-bold text-navy-600 hover:text-navy-800 hover:underline"
-              >
-                صفحة التسجيل
-              </Link>
-            </div>
-
             <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 text-start">
               <h1 className="text-xl sm:text-2xl font-black text-navy-900 mb-4 leading-relaxed">
                 🩺 بندوّر على ممرضين وممرضات ينضموا لفريق نبض للتمريض المنزلي «زيارات منزلية» — في كل محافظات مصر.
