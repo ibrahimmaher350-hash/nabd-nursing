@@ -1,11 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import {
-  ArrowRightIcon,
-  ArrowTopRightOnSquareIcon,
-  ExclamationCircleIcon,
-  UserGroupIcon,
-} from '@heroicons/react/24/solid'
+import { ArrowRightIcon, UserGroupIcon } from '@heroicons/react/24/solid'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
@@ -87,7 +82,7 @@ export default function JoinUsPage() {
                 انضم لفريقنا
               </h1>
               <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
-                فرصة للعمل ضمن نخبة فريق نبض للتمريض المنزلي في مركز وبندر دمياط ومحيطها
+                فرصة للعمل ضمن نخبة فريق نبض للتمريض المنزلي في محافظتك وجنب بيتك «جميع محافظات مصر»
               </p>
             </div>
           </div>
@@ -100,10 +95,6 @@ export default function JoinUsPage() {
               className="nabd-card p-6 sm:p-8 bg-white border border-medical-border shadow-lg"
               aria-label="وظيفة التمريض — زيارات منزلية"
             >
-              <h2 className="text-lg sm:text-xl font-black text-navy-900 leading-relaxed mb-4">
-                🩺 بنبحث عن ممرضين وممرضات ينضموا لفريق نبض للتمريض المنزلي — «زيارات منزلية» في كل محافظات مصر.
-              </h2>
-
               <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-4">
                 لو إنت خريج معهد أو مدرسة أو كلية تمريض حكومي، وبتحب تشتغل مع المريض في بيته — سجّل بياناتك من هنا:
               </p>
@@ -156,78 +147,17 @@ export default function JoinUsPage() {
                 </a>
                 .
               </p>
+
+              <a
+                href={WHATSAPP_CONFIRM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-whatsapp w-full justify-center text-sm sm:text-base px-5 py-3.5 mt-6"
+              >
+                <span>💬 إبلاغنا عبر واتساب بإتمام التقديم</span>
+              </a>
             </section>
 
-            {/* ── الرسالة الافتتاحية للتقديم ── */}
-            <section
-              className="nabd-card p-6 sm:p-8 bg-white border border-medical-border shadow-lg"
-              aria-label="تعليمات ونموذج التقديم للانضمام إلى فريق نبض"
-            >
-              <div className="space-y-5 text-slate-800 text-sm sm:text-base leading-relaxed">
-                <div className="space-y-3">
-                  <p className="text-base sm:text-lg font-medium text-navy-900">
-                    نشكركم على اهتمامكم بالانضمام إلى فريق{' '}
-                    <strong className="font-black text-navy-950">نبض للتمريض المنزلي</strong>.
-                  </p>
-
-                  <p>
-                    يُرجى التكرّم بتعبئة نموذج التقديم الإلكتروني الآتي بدقة، مع إرفاق المستندات المطلوبة
-                    (الصور الشخصية، كارنيه النقابة، السيرة الذاتية، الشهادات والدورات التدريبية):
-                  </p>
-                </div>
-
-                {/* Notes Box */}
-                <div className="bg-amber-50/70 border border-amber-200/90 rounded-2xl p-4 sm:p-5">
-                  <div className="flex items-center gap-2 font-black text-navy-900 text-sm sm:text-base mb-3">
-                    <ExclamationCircleIcon className="w-5 h-5 text-amber-600 shrink-0" />
-                    <span>ملاحظات:</span>
-                  </div>
-                  <ul className="space-y-2.5 text-slate-800 text-sm">
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-700 font-black mt-0.5">•</span>
-                      <span>يتطلب النموذج تسجيل الدخول بحساب Google لتمكين رفع الملفات.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-700 font-black mt-0.5">•</span>
-                      <span>
-                        الحقول المعلّمة بعلامة (<span className="text-red-600 font-black">*</span>) إلزامية.
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-700 font-black mt-0.5">•</span>
-                      <span>بعد الانتهاء من تعبئة النموذج وإدخال البيانات، يُرجى إبلاغنا عبر واتساب بإتمام التقديم.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-700 font-black mt-0.5">•</span>
-                      <span>سيتم مراجعة الطلبات والتواصل مع المرشحين المناسبين عبر واتساب.</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <a
-                      href={FORM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-black text-sm px-5 py-3.5 rounded-xl shadow-md transition-all flex-1"
-                    >
-                      <span>فتح نموذج التقديم الإلكتروني</span>
-                      <ArrowTopRightOnSquareIcon className="w-4 h-4 text-gold-400 shrink-0" />
-                    </a>
-                    <a
-                      href={WHATSAPP_CONFIRM_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-whatsapp justify-center text-sm px-5 py-3.5 rounded-xl flex-1"
-                    >
-                      <span>💬 إبلاغنا عبر واتساب بإتمام التقديم</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </section>
           </div>
         </div>
       </main>
