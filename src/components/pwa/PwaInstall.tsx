@@ -20,20 +20,90 @@ export default function PwaInstall() {
   const [visible, setVisible] = useState(false)
   const [busy, setBusy] = useState(false)
 
-  // 1. Register the service worker
+  // 1. Register the service worker, then take every new deploy silently
   useEffect(() => {
     if (typeof window === 'undefined') return
     if (!('serviceWorker' in navigator)) return
     if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return
 
-    const register = () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {
-        /* registration is best-effort; the site works without it */
-      })
+    let registration: ServiceWorkerRegistration | null = null
+    let reloading = false
+    let reloadWhenHidden = false
+    let lastCheck = 0
+    const hadController = Boolean(navigator.serviceWorker.controller)
+
+    // Never reload out from under someone typing in a form; wait until they leave the page.
+    const isEditing = () => {
+      const el = document.activeElement
+      if (!el) return false
+      const tag = el.tagName
+      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
     }
+
+    const reload = () => {
+      if (reloading) return
+      reloading = true
+      window.location.reload()
+    }
+
+    // A new worker took control: refresh so the running page is the new build.
+    const onControllerChange = () => {
+      if (!hadController || reloading) return
+      if (isEditing()) {
+        reloadWhenHidden = true
+        return
+      }
+      reload()
+    }
+
+    // The build id inside /sw.js changes on every deploy, so re-checking it is
+    // what moves an already-installed copy onto the new build.
+    const checkForUpdate = (force = false) => {
+      if (!registration) return
+      if (document.visibilityState !== 'visible') return
+      const now = Date.now()
+      if (!force && now - lastCheck < 60 * 1000) return
+      lastCheck = now
+      registration.update().catch(() => {})
+    }
+
+    const onFocus = () => checkForUpdate()
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') {
+        if (reloadWhenHidden) reload()
+        return
+      }
+      checkForUpdate()
+    }
+
+    const register = () => {
+      navigator.serviceWorker
+        .register('/sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          registration = reg
+          checkForUpdate(true)
+        })
+        .catch(() => {
+          /* registration is best-effort; the site works without it */
+        })
+    }
+
+    navigator.serviceWorker.addEventListener('controllerchange', onControllerChange)
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('focus', onFocus)
 
     if (document.readyState === 'complete') register()
     else window.addEventListener('load', register, { once: true })
+
+    const interval = window.setInterval(() => checkForUpdate(), 30 * 60 * 1000)
+
+    return () => {
+      navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange)
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('focus', onFocus)
+      window.clearInterval(interval)
+    }
   }, [])
 
   // 2. Capture the install prompt
