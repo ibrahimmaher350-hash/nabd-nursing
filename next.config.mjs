@@ -66,6 +66,14 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // 0. Service worker: never cache it, so a deploy is noticed on the next check
+      {
+        source: '/sw.js',
+        headers: [
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Service-Worker-Allowed', value: '/' },
+        ],
+      },
       // 1. General SEO & Security headers for all public routes
       {
         source: '/(.*)',
