@@ -38,10 +38,10 @@ export const metadata: Metadata = {
     description: siteConfig.seo.defaultDescription,
     images: [
       {
-        url: '/og-image.jpg',
+        url: '/og-image-1200x630.jpg',
         width: 1200,
         height: 630,
-        alt: siteConfig.brand.name,
+        alt: 'نبض للتمريض المنزلي في دمياط — تمريض منزلي وحقن ومحاليل وغيار جروح',
       },
     ],
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteConfig.seo.defaultTitle,
     description: siteConfig.seo.defaultDescription,
-    images: ['/og-image.jpg'],
+    images: ['/og-image-1200x630.jpg'],
   },
 
   // Robots
@@ -158,17 +158,26 @@ const organizationSchema = {
       name: 'محافظة دمياط',
     },
   ],
+  // الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل (توقيت القاهرة).
+  // الطوارئ خارج المواعيد عبر واتساب فقط — من غير أي ادعاء بتغطية 24/7.
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
+      opens: '08:00',
       closes: '23:59',
     },
   ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: siteConfig.contact.phoneE164,
+    contactType: 'customer service',
+    areaServed: 'EG',
+    availableLanguage: ['ar', 'en'],
+  },
+  slogan: siteConfig.brand.tagline,
   medicalSpecialty: [
     'Nursing',
-    'Emergency',
     'PrimaryCare',
     'Geriatric',
   ],
@@ -204,28 +213,9 @@ const organizationSchema = {
       procedureType: 'NoninvasiveProcedure',
     },
   ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    ratingCount: '28',
-    bestRating: '5',
-    worstRating: '1',
-    reviewCount: '28',
-  },
-  review: [
-    {
-      '@type': 'Review',
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      author: { '@type': 'Person', name: 'أم عبدالرحمن' },
-      reviewBody: 'خدمة ممتازة وأخ إبراهيم محترف جداً في شغله.',
-    },
-    {
-      '@type': 'Review',
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      author: { '@type': 'Person', name: 'أحمد السيد' },
-      reviewBody: 'الاستجابة فورية والخدمة بجودة عالية داخل دمياط.',
-    },
-  ],
+  // ملاحظة: تقييمات النشاط بتظهر من بطاقة جوجل الرسمية (sameAs/hasMap)،
+  // ومفيش AggregateRating مكتوب يدوي في الكود لأنه مخالف لسياسة جوجل للتقييمات الذاتية.
+  // شهادات المرضى المنشورة على صفحة /reviews محتوى عادي وليست Review schema.
   founder: {
     '@type': 'Person',
     name: 'إبراهيم ماهر',
@@ -251,13 +241,8 @@ const websiteSchema = {
   name: siteConfig.brand.name,
   url: SITE_URL,
   inLanguage: 'ar-EG',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: {
-      '@type': 'EntryPoint',
-      urlTemplate: `${SITE_URL}/services?q={search_term_string}`,
-    },
-    'query-input': 'required name=search_term_string',
+  publisher: {
+    '@id': `${SITE_URL}/#organization`,
   },
 }
 
