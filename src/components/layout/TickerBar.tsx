@@ -16,12 +16,12 @@ const TICKER_CSS = `
   height: 2rem;
   max-width: 100%;
   overflow: hidden;
+  /* LTR عشان المسار يبدأ من الشمال ويخرج من اليمين؛ كل عنصر جواه راجع RTL */
+  direction: ltr;
   border-radius: 999px;
   background: linear-gradient(90deg, #060917 0%, #0B122E 55%, #101A42 100%);
   border: 1px solid rgba(245, 158, 11, 0.28);
   box-shadow: 0 4px 14px rgba(6, 9, 23, 0.16);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
 }
 
 .ticker-track {
