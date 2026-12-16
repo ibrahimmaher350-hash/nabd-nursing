@@ -15,6 +15,7 @@ import {
 import { siteConfig } from '@/data/siteConfig'
 import { analytics } from '@/lib/analytics'
 import { useSettings } from '@/context/SettingsContext'
+import TickerBar from '@/components/layout/TickerBar'
 
 interface NavLinkItem {
   href: string
@@ -193,6 +194,13 @@ export default function Header() {
 
           </div>
         </div>
+
+        {/* ── Ticker Bar — شريط متحرك رفيع تحت الهيدر (النصوص من src/data/ticker.ts) ── */}
+        {!isMenuOpen && (
+          <div className="max-w-7xl mx-auto mt-1.5 sm:mt-2">
+            <TickerBar />
+          </div>
+        )}
       </header>
 
       {/* ── Mobile Menu Drawer ── */}
