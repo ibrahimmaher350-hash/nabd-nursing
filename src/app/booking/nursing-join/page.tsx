@@ -78,7 +78,7 @@ export default function NursingJoinPage() {
               </p>
 
               <p className="text-sm text-slate-600 leading-relaxed pt-4 border-t border-slate-100">
-                ولو تعرف حد تمريض حكومي معتمد بيدور على فرصة زي دي، ابعتله البوست.
+                📤 ولو تعرف حد تمريض حكومي معتمد بيدور على فرصة زي دي، ابعتله البوست.
               </p>
             </div>
           </div>
