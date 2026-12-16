@@ -34,12 +34,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return {}
 
   const isMedicalSupplies = slug === 'medical-supplies'
-  const ogImageUrl = isMedicalSupplies ? '/vivachek.png' : '/og-image.jpg'
+  const ogImageUrl = isMedicalSupplies ? '/vivachek.png' : '/og-image-1200x630.jpg'
   const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nabd-nursing.vercel.app'
   const pageUrl = `${BASE_URL}/services/${slug}`
 
   return {
-    title: service.seoTitle,
+    // absolute: عناوين الخدمات جاهزة ومكتوب فيها اسم البراند،
+    // فالـtemplate بتاع الروت بيضيفه تاني ويطلع عنوان مكرر.
+    title: { absolute: service.seoTitle },
     description: service.seoDescription,
     keywords: service.keywords,
     alternates: { canonical: pageUrl },
