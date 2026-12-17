@@ -66,36 +66,6 @@ export const offers: NabdOffer[] = [
     whatsappMessage: 'مرحبًا، أريد الاستفسار عن عروض تركيب محاليل الحديد الخاصة من نبض للتمريض المنزلي.',
   },
   {
-    id: 'vivachek-glucose-meter-2026',
-    title: 'عرض خاص: جهاز قياس السكر فيفا تشيك (VivaChek Ino)',
-    subtitle: 'سهولة في الاستخدام بدون ألم وبنتيجة فورية خلال 5 ثوانٍ مع 10 شرائط هدية مجانية!',
-    serviceSlug: 'medical-supplies',
-    serviceName: 'توفير المستلزمات والأجهزة الطبية',
-    emoji: '🩸',
-    packages: [
-      {
-        label: 'جهاز فيفا تشيك + 10 شرائط هدية',
-        highlight: '450 ج.م فقط (بدلاً من 650 ج.م)',
-        gift: '10 شرائط اختبار + قلم شكاكة وإبر مجاناً 🎁',
-        badge: 'الأكثر طلباً',
-        badgeColor: 'emerald',
-      },
-      {
-        label: 'الجهاز + علبة 50 شريط إضافية',
-        gift: 'توصيل منزلي وشرح عملي بدمياط 🚚',
-        badge: 'توفير كامل',
-        badgeColor: 'gold',
-      },
-    ],
-    validFrom: '2026-08-27',
-    validUntil: '2026-11-30',
-    active: true,
-    featured: true,
-    bgGradient: 'from-emerald-950 via-teal-900 to-navy-950',
-    whatsappMessage:
-      'السلام عليكم، محتاج أطلب عرض جهاز قياس السكر فيفا تشيك بسعر 450ج (بدلاً من 650ج) مع الـ 10 شرايط من نبض بدمياط.',
-  },
-  {
     id: 'chronic-care-bundle-2026',
     title: 'باقات الحالات المزمنة وقرح الفراش المخفضة',
     subtitle: 'خصم خاص 10% إلى 15% على الباقات الأسبوعية والشهرية لرعاية أهالينا بمركز وبندر دمياط',
@@ -105,14 +75,14 @@ export const offers: NabdOffer[] = [
     packages: [
       {
         label: 'باقة الغيار الأسبوعية لقرح الفراش',
-        highlight: 'خصم 10%',
+        highlight: 'خصم ١٠٪',
         gift: 'فحص العلامات الحيوية والسكر مجاناً في كل زيارة 🩺',
         badge: 'باقة أسبوعية',
         badgeColor: 'gold',
       },
       {
         label: 'باقة المتابعة الشهرية أو الشيفتات المتصلة',
-        highlight: 'خصم 15%',
+        highlight: 'خصم ١٥٪',
         gift: 'متابعة دورية وإشراف تمريضي متكامل 📋',
         badge: 'أعلى توفير',
         badgeColor: 'emerald',
@@ -127,6 +97,18 @@ export const offers: NabdOffer[] = [
       'السلام عليكم، أود الاستفسار عن باقات الحالات المزمنة وقرح الفراش المخفضة بخصم 10-15% من نبض للتمريض المنزلي بدمياط.',
   },
 ]
+
+/** A deadline is only shown when the offer really ends soon; long-running offers carry no far date. */
+export const OFFER_DEADLINE_HORIZON_DAYS = 60
+
+/** Returns «حتى <date>» for an offer ending within the horizon, otherwise null. */
+export function getOfferDeadlineLabel(offer: NabdOffer, now: Date = new Date()): string | null {
+  const until = new Date(offer.validUntil)
+  until.setHours(23, 59, 59, 999)
+  const daysLeft = (until.getTime() - now.getTime()) / 86_400_000
+  if (daysLeft < 0 || daysLeft > OFFER_DEADLINE_HORIZON_DAYS) return null
+  return `حتى ${until.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })}`
+}
 
 /** Returns only currently active offers */
 export function getActiveOffers(): NabdOffer[] {
