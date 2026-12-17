@@ -822,7 +822,6 @@ export interface PricingStrategy {
   zonePricing: {
     baseZone: string
     baseAreas: string[]
-    extendedZones: string[]
     additionalFee: string
     note: string
   }
@@ -855,14 +854,6 @@ export const pricingPolicy: PricingStrategy = {
       'المنيا',
       'عزب النهضة',
       'حارة البرج',
-    ],
-    extendedZones: [
-      'دمياط الجديدة',
-      'رأس البر',
-      'فارسكور',
-      'الروضة',
-      'الزرقا',
-      'كفر سعد',
     ],
     additionalFee: '50 - 100 جنيه',
     note: 'الأسعار الاسترشادية الأساسية مخصصة لمركز وبندر دمياط والمناطق القريبة، وتضاف رسوم انتقال إضافية (50 - 100 جنيه) للزيارات في المناطق الأبعد جغرافياً.',
