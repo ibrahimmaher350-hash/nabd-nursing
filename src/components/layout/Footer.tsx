@@ -93,16 +93,9 @@ export default function Footer() {
       role="contentinfo"
       aria-label="تذييل الصفحة"
     >
-      {/* CareHub-style subtle giant background watermark */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden opacity-[0.03] flex items-center justify-center" aria-hidden="true">
-        <span className="text-[14vw] font-black tracking-widest text-white uppercase whitespace-nowrap">
-          NABD CARE
-        </span>
-      </div>
-
       {/* ── Main Footer ── */}
       <div className="section-container py-12 sm:py-16 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
 
           {/* Brand Column */}
           <div className="sm:col-span-2 lg:col-span-1">
@@ -157,23 +150,6 @@ export default function Footer() {
                       {link.label}
                     </Link>
                   )}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal Links */}
-          <div>
-            <h3 className="font-bold text-base mb-4 text-white">قانوني</h3>
-            <ul className="flex flex-col gap-2.5" role="list">
-              {footerLinks.legal.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/70 hover:text-gold-300 text-sm transition-colors duration-200"
-                  >
-                    {link.label}
-                  </Link>
                 </li>
               ))}
             </ul>
@@ -323,12 +299,23 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* ── Copyright ── */}
+      {/* ── Copyright + legal ── */}
       <div className="border-t border-white/10">
         <div className="section-container py-4">
-          <p className="text-center text-white/40 text-xs">
-            © {currentYear} {siteConfig.brand.name} — جميع الحقوق محفوظة
-          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1.5 text-xs text-white/40">
+            <p>© {currentYear} {siteConfig.brand.name} — جميع الحقوق محفوظة</p>
+            {footerLinks.legal.map((link) => (
+              <span key={link.href} className="flex items-center gap-3">
+                <span className="hidden sm:inline text-white/20" aria-hidden="true">|</span>
+                <Link
+                  href={link.href}
+                  className="text-white/50 hover:text-gold-300 transition-colors duration-200"
+                >
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </footer>
