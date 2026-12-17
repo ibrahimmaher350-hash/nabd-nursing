@@ -6,6 +6,7 @@
 
 import Link from 'next/link'
 import { testimonialsData } from '@/data/testimonialsData'
+import { siteConfig } from '@/data/siteConfig'
 import {
   StarIcon,
   HeartIcon,
@@ -44,10 +45,10 @@ export default function TestimonialsSection() {
               ))}
             </div>
             <span className="text-xs sm:text-sm font-extrabold text-navy-800">
-              5.0 من 5.0
+              {siteConfig.reviews.googleRating} من {siteConfig.reviews.googleRatingMax} على Google
             </span>
             <span className="text-xs text-medical-muted">
-              (استناداً إلى {testimonialsData.length} تقييماً ورأياً)
+              ({siteConfig.reviews.googleReviewCount} تقييم على Google)
             </span>
           </div>
         </AnimatedSection>

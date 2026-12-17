@@ -48,7 +48,7 @@ export default function ContactPage() {
                 تواصل معنا
               </h1>
               <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
-                فريقنا التمريضي جاهز لخدمتكم وتلبية استفساراتكم على مدار الساعة.
+                بنرد على واتساب من ٨ الصبح لـ١٢ بالليل، وبعد كده الطوارئ بس على نفس الرقم.
               </p>
             </div>
           </div>

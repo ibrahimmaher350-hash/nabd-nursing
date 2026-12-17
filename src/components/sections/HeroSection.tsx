@@ -94,6 +94,11 @@ export default function HeroSection() {
               </a>
             </div>
 
+            {/* رعاية السيدات: ممرضة متاحة عند الطلب */}
+            <p className="mt-4 text-xs sm:text-sm text-white/75 font-medium">
+              <span aria-hidden="true">👩‍⚕️</span> لو الحالة سيدة، تقدر تطلب ممرضة لرعايتها.
+            </p>
+
         </div>
       </div>
     </section>

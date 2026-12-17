@@ -5,7 +5,7 @@
  */
 
 import Link from 'next/link'
-import { type NabdOffer } from '@/data/offers'
+import { type NabdOffer, getOfferDeadlineLabel } from '@/data/offers'
 import { siteConfig } from '@/data/siteConfig'
 import { CalendarDaysIcon, SparklesIcon } from '@heroicons/react/24/solid'
 
@@ -13,11 +13,6 @@ const BADGE_COLORS = {
   gold: 'bg-gold-500 text-white shadow-gold',
   emerald: 'bg-emerald-500 text-white',
   red: 'bg-red-500 text-white',
-}
-
-function formatDate(dateStr: string) {
-  const d = new Date(dateStr)
-  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'numeric', year: 'numeric' })
 }
 
 function OfferCard({ offer }: { offer: NabdOffer }) {
@@ -58,11 +53,13 @@ function OfferCard({ offer }: { offer: NabdOffer }) {
             </div>
           </div>
 
-          {/* Validity badge */}
-          <div className="flex items-center gap-1.5 bg-[#121B42] border border-navy-500/50 rounded-xl px-3 py-1.5 shrink-0 self-start sm:self-auto text-gold-300 text-xs font-semibold">
-            <CalendarDaysIcon className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
-            <span>حتى {formatDate(offer.validUntil)}</span>
-          </div>
+          {/* Validity badge — only when the offer really ends soon */}
+          {getOfferDeadlineLabel(offer) && (
+            <div className="flex items-center gap-1.5 bg-[#121B42] border border-navy-500/50 rounded-xl px-3 py-1.5 shrink-0 self-start sm:self-auto text-gold-300 text-xs font-semibold">
+              <CalendarDaysIcon className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
+              <span>{getOfferDeadlineLabel(offer)}</span>
+            </div>
+          )}
         </div>
 
         {/* Subtitle */}

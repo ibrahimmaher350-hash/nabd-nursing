@@ -65,10 +65,12 @@ export default function ReviewsPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
                 <div className="text-xl sm:text-2xl font-black text-gold-400 flex items-center justify-center gap-1">
-                  <span>5.0</span>
+                  <span>{siteConfig.reviews.googleRating}</span>
                   <StarIcon className="w-5 h-5 text-amber-400" />
                 </div>
-                <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">تقييم عام استثنائي</div>
+                <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">
+                  تقييم Google من {siteConfig.reviews.googleRatingMax}
+                </div>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
@@ -81,10 +83,10 @@ export default function ReviewsPage() {
 
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
                 <div className="text-xl sm:text-2xl font-black text-sky-400 flex items-center justify-center gap-1">
-                  <span>{testimonialsData.length}</span>
+                  <span>{siteConfig.reviews.googleReviewCount}</span>
                   <HeartIcon className="w-5 h-5 text-sky-400" />
                 </div>
-                <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">تقييم ورأي عملاء</div>
+                <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">تقييم على Google</div>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
@@ -95,6 +97,16 @@ export default function ReviewsPage() {
                 <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">تغطية منزلية فورية</div>
               </div>
             </div>
+
+            <a
+              href={siteConfig.reviews.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center justify-center gap-2 bg-white text-navy-900 hover:bg-slate-100 font-extrabold text-sm sm:text-base px-6 py-3 rounded-2xl shadow-lg transition-all"
+            >
+              <StarIcon className="w-5 h-5 text-amber-400" />
+              <span>قيّمنا على جوجل</span>
+            </a>
           </div>
         </section>
 
@@ -107,7 +119,7 @@ export default function ReviewsPage() {
                   جميع التقييمات والشهادات ({testimonialsData.length})
                 </h2>
                 <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                  <span>Google ⭐ 5.0</span>
+                  <span>Google ⭐ {siteConfig.reviews.googleRating}</span>
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-medical-muted">
@@ -134,11 +146,11 @@ export default function ReviewsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
             {testimonialsData.map((item) => (
               <article
                 key={item.id}
-                className="nabd-card p-5 sm:p-6 bg-white border border-medical-border hover:border-gold-400/60 transition-all flex flex-col justify-between shadow-sm hover:shadow-md relative overflow-hidden group"
+                className="nabd-card p-5 sm:p-6 bg-white border border-medical-border hover:border-gold-400/60 transition-all flex flex-col justify-between gap-4 shadow-sm hover:shadow-md relative overflow-hidden group"
               >
                 {/* Quotation watermark */}
                 <div className="absolute top-2 start-4 text-6xl font-serif text-gold-500/10 select-none pointer-events-none group-hover:text-gold-500/20 transition-colors">
@@ -207,19 +219,20 @@ export default function ReviewsPage() {
                 💬 احجز عبر واتساب الآن
               </a>
               <a
-                href={siteConfig.contact.whatsappUrl}
+                href={siteConfig.reviews.googleReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-whatsapp text-xs sm:text-sm px-6 py-3 font-bold"
+                className="inline-flex items-center gap-2 bg-white text-navy-900 hover:bg-slate-100 text-xs sm:text-sm font-extrabold px-5 py-3 rounded-2xl transition-colors"
               >
-                <span>تواصل عبر واتساب</span>
+                <StarIcon className="w-4 h-4 text-amber-400" />
+                <span>قيّمنا على جوجل</span>
               </a>
               <a
                 href={siteConfig.contact.callUrl}
                 className="btn-call text-xs sm:text-sm px-5 py-3"
               >
                 <PhoneIcon className="w-4 h-4" />
-                <span>01001097896</span>
+                <span dir="ltr">{siteConfig.contact.phone}</span>
               </a>
             </div>
           </div>

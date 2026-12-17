@@ -25,7 +25,7 @@ export const testimonialsData: Testimonial[] = [
   {
     id: 118,
     author: 'رقيه فتوح',
-    text: 'ماشاء الله دكتور محمد إبراهيم دكتور كويس و شاطر في عمله و انسان محترم اللهم بارك',
+    text: 'ماشاء الله دكتور إبراهيم دكتور كويس و شاطر في عمله و انسان محترم اللهم بارك',
     rating: 5,
     isFeatured: true,
     source: 'google',

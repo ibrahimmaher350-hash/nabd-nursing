@@ -11,7 +11,6 @@ export async function GET() {
     `${BASE_URL}/booking`,
     `${BASE_URL}/medical-guide`,
     `${BASE_URL}/reviews`,
-    `${BASE_URL}/about`,
     `${BASE_URL}/contact`,
     ...services.filter((s) => s.active).map((s) => `${BASE_URL}/services/${s.slug}`),
   ]

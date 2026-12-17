@@ -25,7 +25,7 @@ interface NavLinkItem {
 
 const navLinks: NavLinkItem[] = [
   { href: '/#services',      label: 'خدماتنا',              badge: null },
-  { href: '/reviews',        label: 'آراء العملاء',          badge: '5.0' },
+  { href: '/reviews',        label: 'آراء العملاء',          badge: siteConfig.reviews.googleRating },
   { href: '/medical-guide',  label: 'الدليل الطبي',          badge: null },
   { href: '/join-us',        label: 'انضم لفريقنا',          badge: null },
   { href: 'https://nabdhomenursing.blogspot.com/', label: 'المدونة', badge: null, isExternal: true },
@@ -179,7 +179,7 @@ export default function Header() {
 
         {/* ── Ticker Bar — شريط متحرك رفيع تحت الهيدر (النصوص من src/data/ticker.ts) ── */}
         {!isMenuOpen && (
-          <div className="max-w-7xl mx-auto mt-1.5 sm:mt-2">
+          <div className="section-container mt-1.5 sm:mt-2">
             <TickerBar />
           </div>
         )}

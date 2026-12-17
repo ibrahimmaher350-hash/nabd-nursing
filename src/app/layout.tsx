@@ -206,26 +206,12 @@ const organizationSchema = {
   ],
   aggregateRating: {
     '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    ratingCount: '28',
-    bestRating: '5',
+    ratingValue: siteConfig.reviews.googleRating,
+    ratingCount: String(siteConfig.reviews.googleReviewCount),
+    bestRating: siteConfig.reviews.googleRatingMax,
     worstRating: '1',
-    reviewCount: '28',
+    reviewCount: String(siteConfig.reviews.googleReviewCount),
   },
-  review: [
-    {
-      '@type': 'Review',
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      author: { '@type': 'Person', name: 'أم عبدالرحمن' },
-      reviewBody: 'خدمة ممتازة وأخ إبراهيم محترف جداً في شغله.',
-    },
-    {
-      '@type': 'Review',
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-      author: { '@type': 'Person', name: 'أحمد السيد' },
-      reviewBody: 'الاستجابة فورية والخدمة بجودة عالية داخل دمياط.',
-    },
-  ],
   founder: {
     '@type': 'Person',
     name: 'إبراهيم ماهر',

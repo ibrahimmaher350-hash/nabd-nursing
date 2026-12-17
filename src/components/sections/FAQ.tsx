@@ -5,11 +5,16 @@
  */
 import { useState } from 'react'
 import { ChevronDownIcon, QuestionMarkCircleIcon } from '@heroicons/react/24/outline'
+import { siteConfig } from '@/data/siteConfig'
 
 const faqs = [
   {
     q: 'هل الخدمة متاحة في كل مناطق دمياط؟',
-    a: 'نقدم خدماتنا داخل دمياط والمناطق التي يغطيها فريق نبض. تواصل معنا للتأكيد من منطقتك.',
+    a: siteConfig.location.coverage.summary,
+  },
+  {
+    q: 'هل فيه ممرضة لرعاية السيدات؟',
+    a: 'أيوه، تقدر تطلب ممرضة لرعاية حالة سيدة، وبنرتبها حسب المتاح.',
   },
   {
     q: 'هل يمكن حجز خدمة لأكثر من مرة في الأسبوع؟',
