@@ -67,7 +67,7 @@ export default function ServicesPage() {
               {/* Zone Highlight Badge */}
               <div className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm text-gold-300 font-semibold">
                 <MapPinIcon className="w-4 h-4 text-gold-400 shrink-0" />
-                <span>مناطق التغطية: {siteConfig.location.coverage.coreAreas}</span>
+                <span>{siteConfig.location.coverage.summary}</span>
               </div>
             </div>
           </div>
