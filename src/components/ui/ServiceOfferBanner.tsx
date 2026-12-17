@@ -5,7 +5,7 @@
 
 import Link from 'next/link'
 import { SparklesIcon, CalendarDaysIcon } from '@heroicons/react/24/solid'
-import { type NabdOffer } from '@/data/offers'
+import { type NabdOffer, getOfferDeadlineLabel } from '@/data/offers'
 import { siteConfig } from '@/data/siteConfig'
 
 interface ServiceOfferBannerProps {
@@ -18,13 +18,9 @@ const BADGE_COLORS = {
   red: 'bg-red-500 text-white',
 }
 
-function formatDate(dateStr: string) {
-  const d = new Date(dateStr)
-  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })
-}
-
 export default function ServiceOfferBanner({ offer }: ServiceOfferBannerProps) {
   const whatsappUrl = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(offer.whatsappMessage)}`
+  const deadlineLabel = getOfferDeadlineLabel(offer)
 
   return (
     <div
@@ -49,10 +45,12 @@ export default function ServiceOfferBanner({ offer }: ServiceOfferBannerProps) {
             <SparklesIcon className="w-3.5 h-3.5" aria-hidden="true" />
             عرض حصري
           </span>
-          <span className="flex items-center gap-1 text-gold-300 text-xs font-semibold">
-            <CalendarDaysIcon className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
-            حتى {formatDate(offer.validUntil)}
-          </span>
+          {deadlineLabel && (
+            <span className="flex items-center gap-1 text-gold-300 text-xs font-semibold">
+              <CalendarDaysIcon className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
+              {deadlineLabel}
+            </span>
+          )}
         </div>
 
         {/* Title */}
@@ -88,7 +86,7 @@ export default function ServiceOfferBanner({ offer }: ServiceOfferBannerProps) {
                   <p className="font-extrabold text-sm text-white">
                     {pkg.highlight && (
                       <span className="text-gold-400 font-black">
-                        {pkg.highlight} خصم —{' '}
+                        {pkg.highlight} على{' '}
                       </span>
                     )}
                     {pkg.label}
