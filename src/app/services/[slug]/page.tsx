@@ -253,9 +253,9 @@ export default async function ServicePage({ params }: Props) {
               {/* Main content */}
               <div className="lg:col-span-2 flex flex-col gap-8">
 
-                {/* ── Offer Banner in main content (mobile + tablet visible) ── */}
+                {/* ── Offer Banner (single instance, every breakpoint) ── */}
                 {serviceOffers.length > 0 && (
-                  <div className="lg:hidden flex flex-col gap-4">
+                  <div className="flex flex-col gap-4">
                     {serviceOffers.map((offer) => (
                       <ServiceOfferBanner key={offer.id} offer={offer} />
                     ))}
@@ -288,7 +288,7 @@ export default async function ServicePage({ params }: Props) {
                       </div>
                       <div className="bg-white/70 p-3 rounded-xl border border-slate-200/70">
                         <span className="font-bold text-navy-900 block mb-1">🚗 رسوم الانتقال للمناطق الأبعد:</span>
-                        <p className="text-slate-600">تضاف رسوم (50 - 100 ج) للزيارات الأبعد جغرافياً كدمياط الجديدة ورأس البر وكفر البطيخ.</p>
+                        <p className="text-slate-600">تضاف رسوم انتقال (50 - 100 ج) للزيارات في {siteConfig.location.coverage.transferAreas}.</p>
                       </div>
                     </div>
                   </div>
@@ -368,11 +368,6 @@ export default async function ServicePage({ params }: Props) {
 
               {/* Sidebar */}
               <div className="flex flex-col gap-4">
-                {/* ── Offer Banner (if active offer exists) ── */}
-                {serviceOffers.map((offer) => (
-                  <ServiceOfferBanner key={offer.id} offer={offer} />
-                ))}
-
                 {/* Booking card */}
                 <div className="nabd-card p-5 lg:sticky lg:top-24">
                   <div className="flex items-center justify-between mb-3">
