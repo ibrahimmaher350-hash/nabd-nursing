@@ -859,8 +859,6 @@ export const pricingPolicy: PricingStrategy = {
     extendedZones: [
       'دمياط الجديدة',
       'رأس البر',
-      'عزبة البرج',
-      'كفر البطيخ',
       'فارسكور',
       'الروضة',
       'الزرقا',
