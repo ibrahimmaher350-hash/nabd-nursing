@@ -7,12 +7,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { StaggerContainer, StaggerItem, fadeInUp } from '@/components/ui/AnimatedSection'
 import AnimatedSection from '@/components/ui/AnimatedSection'
+import { siteConfig } from '@/data/siteConfig'
 
 const stats = [
   { value: 15, suffix: '+', label: 'خدمة تمريضية متخصصة' },
   { value: 100, suffix: '%', label: 'أدوات معقمة مخصصة لكل مريض' },
   { value: 24, suffix: '/7', label: 'طوارئ على واتساب على مدار الساعة' },
-  { value: 5, suffix: '★', label: 'تقييم رضا المرضى' },
+  { value: 4.7, suffix: '★', label: 'تقييم Google', display: `${siteConfig.reviews.googleRating}★` },
 ]
 
 const features = [
@@ -86,12 +87,13 @@ function useCounter(target: number, duration = 1600, start = false) {
   return count
 }
 
-function StatCounter({ value, suffix, label, delay = 0, active }: {
+function StatCounter({ value, suffix, label, delay = 0, active, display }: {
   value: number
   suffix: string
   label: string
   delay?: number
   active: boolean
+  display?: string
 }) {
   const [started, setStarted] = useState(false)
   const count = useCounter(value, 1000, started)
@@ -104,7 +106,7 @@ function StatCounter({ value, suffix, label, delay = 0, active }: {
   return (
     <div className="text-center group">
       <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-gold-300 leading-none tabular-nums">
-        {count}{suffix}
+        {display ?? `${count}${suffix}`}
       </p>
       <p className="text-white/80 text-xs sm:text-sm mt-1.5 font-medium">{label}</p>
     </div>
@@ -173,6 +175,7 @@ export default function WhyNabd() {
                 label={stat.label}
                 delay={i * 120}
                 active={statsVisible}
+                display={stat.display}
               />
             ))}
           </div>

@@ -57,6 +57,13 @@ export const siteConfig = {
       'كفر سعد',
     ],
     addressDisplay: 'مركز وبندر دمياط، مصر',
+    // مناطق التغطية كما يريدها إبراهيم: أسماء حقيقية + رسوم انتقال للمناطق الأبعد
+    coverage: {
+      coreAreas: 'وسط البلد، السنانية، السيالة، الشعراء، الأعصر، شطا، المنيا، حارة البرج',
+      transferAreas: 'رأس البر ودمياط الجديدة وعزبة البرج وكفر البطيخ',
+      summary:
+        'بنغطي وسط البلد، السنانية، السيالة، الشعراء، الأعصر، شطا، المنيا، حارة البرج. ورأس البر ودمياط الجديدة وعزبة البرج وكفر البطيخ بزيارة برسوم انتقال.',
+    },
   },
 
   // ─── Social & Official Links ──────────────────────────────
@@ -105,6 +112,15 @@ export const siteConfig = {
     googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'l78dxVeVWkvs_Lbx7Fyfxr-NXXjDRCzt37lx_OGSSnU',
     bingSiteVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || null,
     adsenseId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || null, // e.g. ca-pub-XXXXXXXXXXXXXXXX
+  },
+
+  // ─── Reviews (Google Business Profile — the only rating numbers shown) ──
+  reviews: {
+    googleRating: '4.7',
+    googleRatingMax: '5',
+    googleReviewCount: 23,
+    googleProfileUrl: 'https://www.google.com/maps?cid=5325589470711852832',
+    googleReviewUrl: 'https://maps.google.com/?cid=5325589470711852832',
   },
 
   // ─── Booking ─────────────────────────────────────────────
