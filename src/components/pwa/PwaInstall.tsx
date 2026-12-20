@@ -19,6 +19,7 @@ export default function PwaInstall() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
   const [visible, setVisible] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [heroInView, setHeroInView] = useState(false)
 
   // 1. Register the service worker, then take every new deploy silently
   useEffect(() => {
@@ -138,6 +139,18 @@ export default function PwaInstall() {
     }
   }, [visible])
 
+  // Keep the banner off the hero on the home page so it never covers the hero buttons
+  useEffect(() => {
+    const hero = document.getElementById('hero')
+    if (!hero || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      { rootMargin: '0px 0px -40% 0px' }
+    )
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [])
+
   const install = async () => {
     if (!deferred) return
     setBusy(true)
@@ -153,7 +166,7 @@ export default function PwaInstall() {
     }
   }
 
-  if (!visible || !deferred) return null
+  if (!visible || !deferred || heroInView) return null
 
   return (
     <div
