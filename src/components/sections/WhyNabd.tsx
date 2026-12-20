@@ -11,7 +11,7 @@ import AnimatedSection from '@/components/ui/AnimatedSection'
 const stats = [
   { value: 15, suffix: '+', label: 'خدمة تمريضية متخصصة' },
   { value: 100, suffix: '%', label: 'أدوات معقمة مخصصة لكل مريض' },
-  { value: 24, suffix: '/7', label: 'طوارئ على واتساب على مدار الساعة' },
+  { value: 8, suffix: 'ص–١٢م', label: 'مواعيد الزيارات اليومية' },
   { value: 5, suffix: '★', label: 'تقييم رضا المرضى' },
 ]
 

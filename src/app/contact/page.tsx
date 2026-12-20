@@ -42,13 +42,13 @@ export default function ContactPage() {
 
             <div className="text-center">
               <span className="inline-block bg-white/10 border border-white/20 text-gold-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-3">
-                خدمة تمريضية منزلية 24 ساعة
+                خدمة تمريضية منزلية في دمياط
               </span>
               <h1 className="!text-2xl sm:!text-3xl lg:!text-4xl font-extrabold text-white mb-2">
                 تواصل معنا
               </h1>
               <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
-                فريقنا التمريضي جاهز لخدمتكم وتلبية استفساراتكم على مدار الساعة.
+                زياراتنا من ٨ صباحًا حتى ١٢ منتصف الليل، والطوارئ على واتساب.
               </p>
             </div>
           </div>

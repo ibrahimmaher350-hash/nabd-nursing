@@ -7,8 +7,10 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
-import HeroSection from '@/components/sections/HeroSection'
+import HeroSlider from '@/components/sections/HeroSlider'
+import ConditionsGrid, { HomeCareBlock } from '@/components/sections/ConditionsGrid'
 import ServicesGrid from '@/components/sections/ServicesGrid'
+import HowItWorks from '@/components/sections/HowItWorks'
 import NursePromo from '@/components/sections/NursePromo'
 import WhyNabd from '@/components/sections/WhyNabd'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
@@ -33,13 +35,19 @@ export default async function HomePage() {
       <Header />
 
       <main id="main-content">
-        {/* 1. Hero Section */}
-        <HeroSection />
+        {/* 1. الواجهة — سلايدر بكارت صورة وشريط أرقام */}
+        <HeroSlider />
 
-        {/* 2. Featured Services (Square cards) */}
+        {/* 2. لماذا نبض + شريط الإحصائيات */}
+        <WhyNabd />
+
+        {/* 3. كل حالة… ليها الخدمة المناسبة */}
+        <ConditionsGrid />
+
+        {/* 4. أبرز الخدمات */}
         <ServicesGrid featured />
 
-        {/* 2b. بوستر دمياط */}
+        {/* 4b. بوستر دمياط */}
         <section
           className="section-container section-padding"
           aria-label="نبض للتمريض المنزلي في دمياط"
@@ -57,26 +65,29 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* 3. Nurse Promo */}
+        {/* 5. رعاية كبار السن وطريحي الفراش في البيت */}
+        <HomeCareBlock />
+
+        {/* 6. خطوات الحجز */}
+        <HowItWorks />
+
+        {/* 7. نبذة عن مقدم الخدمة */}
         <NursePromo />
 
-        {/* 4. Why Nabd */}
-        <WhyNabd />
-
-        {/* 5. Patient Testimonials */}
+        {/* 8. آراء المرضى */}
         <TestimonialsSection />
 
-        {/* 6. Facebook Post Section */}
+        {/* 9. منشورات فيسبوك */}
         <AnimatedSection direction="up">
           <FacebookPostSection />
         </AnimatedSection>
 
-        {/* 7. FAQ */}
+        {/* 10. الأسئلة الشائعة */}
         <AnimatedSection direction="up">
           <FAQ />
         </AnimatedSection>
 
-        {/* 8. Final CTA */}
+        {/* 11. الدعوة النهائية */}
         <AnimatedSection direction="up" amount={0.2}>
           <FinalCTA />
         </AnimatedSection>
