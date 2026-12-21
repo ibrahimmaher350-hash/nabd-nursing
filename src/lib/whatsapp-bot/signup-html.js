@@ -117,7 +117,8 @@ export function signupPage() {
         code: authCode,
         waba_id: session.waba_id || null,
         phone_number_id: session.phone_number_id || null,
-        page_url: (window.__signupPageUrl || window.location.href.split('#')[0])
+        page_url: (window.__signupPageUrl || window.location.href.split('#')[0]),
+        mode: Number((new URLSearchParams(location.search).get('m') || '0'))
       })
     }).then(function (r) {
       return r.text().then(function (t) {
