@@ -9,3 +9,5 @@
 الكود كله في `src/lib/whatsapp-bot/`.
 
 المتغيرات المطلوبة على Vercel: `WA_APP_ID`, `WA_APP_SECRET`, `WA_VERIFY_TOKEN`.
+
+> ملاحظة: صفحة الربط بتبعت الكود على /api/whatsapp/exchange مع page_url، والسيرفر بيجرب كل redirect_uri محتمل على نفس الكود.
