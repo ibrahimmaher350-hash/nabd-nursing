@@ -73,7 +73,7 @@ export default function TestimonialsSection() {
                         {item.author.charAt(0)}
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-navy-800 truncate">
+                        <h3 className="text-sm font-bold text-navy-800 leading-snug break-words">
                           {item.author}
                         </h3>
                       </div>

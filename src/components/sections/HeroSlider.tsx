@@ -212,7 +212,7 @@ export default function HeroSlider() {
             >
               <ChevronLeftIcon className="h-4 w-4" />
             </button>
-            <div className="ms-1 flex items-center gap-1.5">
+            <div className="ms-0.5 flex items-center">
               {slides.map((slide, i) => (
                 <button
                   key={slide.badge}
@@ -220,10 +220,14 @@ export default function HeroSlider() {
                   onClick={() => go(i)}
                   aria-label={`الشريحة ${i + 1}`}
                   aria-current={i === index}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === index ? 'w-6 bg-gold-400' : 'w-1.5 bg-white/40'
-                  }`}
-                />
+                  className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-white/10"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all ${
+                      i === index ? 'w-6 bg-gold-400' : 'w-1.5 bg-white/40'
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>

@@ -519,7 +519,7 @@ export default function PrescriptionsSection() {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => copyPrescriptionText(prescription)}
-                          className={`px-3.5 py-1.5 rounded-xl text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 ${
+                          className={`px-3.5 py-2.5 rounded-xl text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 ${
                             isCopied
                               ? 'bg-emerald-600 text-white shadow'
                               : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300'
@@ -540,7 +540,7 @@ export default function PrescriptionsSection() {
 
                         <button
                           onClick={() => sharePrescriptionWhatsApp(prescription)}
-                          className="px-3.5 py-1.5 rounded-xl text-xs font-black inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all active:scale-95"
+                          className="px-3.5 py-2.5 rounded-xl text-xs font-black inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all active:scale-95"
                         >
                           <ShareIcon className="w-3.5 h-3.5 text-emerald-700" />
                           <span>إرسال عبر واتساب 💬</span>

@@ -193,7 +193,7 @@ export default function PwaInstall() {
         type="button"
         onClick={() => setVisible(false)}
         aria-label="إغلاق"
-        className="shrink-0 rounded-lg px-2 py-1 text-slate-400 hover:text-slate-600"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base text-slate-400 hover:text-slate-600"
       >
         ✕
       </button>

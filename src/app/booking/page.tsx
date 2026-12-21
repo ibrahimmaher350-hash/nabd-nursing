@@ -39,7 +39,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
             <div className="max-w-md mx-auto mb-6 flex items-center justify-between">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-xl transition-all shadow-xs group"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-900 bg-white hover:bg-slate-100 border border-slate-200 px-3.5 py-2.5 rounded-xl transition-all shadow-xs group"
               >
                 <ArrowRightIcon className="w-4 h-4 text-navy-600 transition-transform group-hover:translate-x-1" />
                 <span>الرئيسية</span>
