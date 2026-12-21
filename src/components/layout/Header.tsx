@@ -233,8 +233,8 @@ export default function Header() {
                   onClick={closeMenu}
                   className="flex items-center gap-2.5 border-b border-slate-100 px-1 py-4 text-sm font-bold text-slate-800 transition-colors active:bg-slate-50"
                 >
-                  <span className="flex-1">{link.label}</span>
-                  <span className="text-xs text-slate-400">↗</span>
+                  <span>{link.label}</span>
+                  <span className="ms-auto text-xs text-slate-400">↗</span>
                 </a>
               ) : (
                 <Link
@@ -243,7 +243,7 @@ export default function Header() {
                   onClick={closeMenu}
                   className="flex items-center gap-2.5 border-b border-slate-100 px-1 py-4 text-sm font-bold text-slate-800 transition-colors active:bg-slate-50"
                 >
-                  <span className="flex-1">{link.label}</span>
+                  <span>{link.label}</span>
                   {link.badge && (
                     <span className="rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-bold text-white">
                       {link.badge}
