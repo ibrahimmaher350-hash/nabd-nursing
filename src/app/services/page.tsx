@@ -177,7 +177,7 @@ export default function ServicesPage() {
                         )}
                       </td>
                       <td className="py-4 px-5 font-black text-emerald-700 whitespace-nowrap">
-                        {item.price}
+                        <span dir="ltr" className="inline-block">{item.price}</span>
                       </td>
                       <td className="py-4 px-5 text-slate-600 text-xs sm:text-sm leading-relaxed">
                         {item.notes}
@@ -211,7 +211,7 @@ export default function ServicesPage() {
                         </span>
                       )}
                     </div>
-                    <span className="font-black text-emerald-700 text-sm bg-white px-2.5 py-1 rounded-xl border border-emerald-200 shrink-0">
+                    <span dir="ltr" className="inline-block font-black text-emerald-700 text-sm bg-white px-2.5 py-1 rounded-xl border border-emerald-200 shrink-0">
                       {item.price}
                     </span>
                   </div>
