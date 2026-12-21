@@ -296,7 +296,7 @@ export default function Footer() {
 
                 {/* Google Reviews */}
                 <a
-                  href="https://www.google.com/maps?cid=5325589470711852832"
+                  href={siteConfig.social.googleReviews}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30"

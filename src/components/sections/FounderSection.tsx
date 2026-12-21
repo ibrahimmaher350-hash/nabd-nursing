@@ -6,7 +6,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { AcademicCapIcon, CheckBadgeIcon, ArrowLeftIcon } from '@heroicons/react/24/solid'
+import { AcademicCapIcon, CheckBadgeIcon } from '@heroicons/react/24/solid'
 import { founderCertificates, founderCertificateGroups } from '@/data/founderCertificates'
 
 export default function FounderSection() {
@@ -56,13 +56,6 @@ export default function FounderSection() {
                   className="rounded-xl bg-navy-900 px-4 py-2.5 text-xs font-bold text-white transition-all hover:bg-navy-800 active:scale-95"
                 >
                   احجز زيارة تمريضية
-                </Link>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-xs font-bold text-navy-800 transition-all hover:border-gold-300 hover:bg-gold-50"
-                >
-                  عن نبض
-                  <ArrowLeftIcon className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>

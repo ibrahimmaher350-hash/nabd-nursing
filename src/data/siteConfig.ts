@@ -72,7 +72,7 @@ export const siteConfig = {
     // 📍 نبض على Google
     googleBusiness: 'https://www.google.com/maps?cid=5325589470711852832',
     // ⭐ آراؤكم وتقييمكم على Google
-    googleReviews: 'https://www.google.com/maps?cid=5325589470711852832',
+    googleReviews: 'https://g.page/r/CSAvV01oS-hJEAE/review',
     // 🛒 متجر نبض على سيزما | Cezma
     cezmaStore: 'https://cezma.com/store/nabd.nu',
     // 💼 لينكدإن — إبراهيم ماهر (مؤسس نبض)
