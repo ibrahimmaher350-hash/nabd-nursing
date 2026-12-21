@@ -139,7 +139,7 @@ export default function NursingDamiettaPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold backdrop-blur-md sm:text-xs">
               <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-gold-400" />
-              مركز وبندر دمياط والمناطق المحيطة
+              تغطية مركز وبندر دمياط والمناطق المحيطة
             </span>
 
             <h1 className="mt-4 text-[1.85rem] font-black leading-[1.35] tracking-tight sm:text-4xl lg:text-[3rem]">
@@ -150,8 +150,8 @@ export default function NursingDamiettaPage() {
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-              فريق نبض بيوصل لبيتك في دمياط للحقن والمحاليل وغيار الجروح والقسطرة وسحب العينات ورعاية
-              كبار السن — بمواعيد من ٨ ص إلى ١٢ م، وسعر بيتأكد قبل الزيارة.
+              فريق نبض بيوصل لبيتك: حقن، محاليل، غيار جروح، قسطرة، وسحب عينات، ورعاية كبار السن — بمواعيد
+              من 8:00 ص حتى 12:00 م، وسعر بيتأكد قبل الزيارة.
             </p>
 
             <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">

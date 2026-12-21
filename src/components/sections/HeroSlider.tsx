@@ -24,7 +24,7 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    badge: 'تمريض منزلي في دمياط',
+    badge: 'خدمة موثوقة في دمياط',
     title: 'رعاية طبية',
     highlight: 'في راحة بيتك',
     subtitle:
