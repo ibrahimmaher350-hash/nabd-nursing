@@ -20,7 +20,33 @@ export async function requestNotificationPermission(): Promise<string | null> {
     const messaging = await getMessagingInstance()
     if (!messaging) return null
 
-    const token = await getToken(messaging, { vapidKey: VAPID_KEY })
+    // استخدم service worker الإشعارات المخصص بدل الافتراضي
+    let registration: ServiceWorkerRegistration | undefined
+    try {
+      registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js')
+      await navigator.serviceWorker.ready
+    } catch (err) {
+      console.error('[FCM] SW register failed:', err)
+    }
+
+    const token = await getToken(
+      messaging,
+      registration ? { vapidKey: VAPID_KEY, serviceWorkerRegistration: registration } : { vapidKey: VAPID_KEY }
+    )
+
+    if (token) {
+      // سجّل التوكن على الخادم واشترك في موضوع الإشعارات
+      try {
+        await fetch('/api/push/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token }),
+        })
+      } catch (err) {
+        console.error('[FCM] register token failed:', err)
+      }
+    }
+
     return token || null
   } catch (err) {
     console.error('[FCM] Error getting token:', err)
