@@ -12,6 +12,9 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ success: false, error: 'توكن غير صالح' }, { status: 400 })
     }
 
+    // سجل مؤقت للتشخيص أثناء التفعيل (يُقرأ من سجلات Vercel)
+    console.log('[Push] token:', token)
+
     const projectId = process.env.FIREBASE_ADMIN_PROJECT_ID
     if (!projectId) {
       // لم تُضبط مفاتيح الخادم بعد — نكتفي بالنجاح الصامت حتى لا يتعطل العميل
