@@ -193,6 +193,13 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-base mb-3 text-white">الاتصال والحجز</h3>
 
+            <ul className="mb-4 space-y-1 text-[12px] leading-relaxed text-white/75">
+              <li>زيارات رسمية من ٨ صباحًا إلى ١٢ منتصف الليل</li>
+              <li>زيارات طوارئ من ١٢ منتصف الليل حتى ٧ صباحًا</li>
+              <li>تواصل واتساب متاح ٢٤ ساعة</li>
+              <li>طوارئ تصلك في خلال ٥ دقايق</li>
+            </ul>
+
             <div className="flex flex-col gap-2.5 mb-5">
               {/* Phone */}
               <a
