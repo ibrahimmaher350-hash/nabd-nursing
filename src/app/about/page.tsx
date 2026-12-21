@@ -117,14 +117,6 @@ export default function AboutPage() {
                   >
                     ⭐ آراؤكم وتقييمكم على Google
                   </a>
-                  <a
-                    href={siteConfig.social.cezmaStore}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 px-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-emerald-100 transition-colors"
-                  >
-                    🛒 متجر نبض على سيزما
-                  </a>
                 </div>
               </div>
 
