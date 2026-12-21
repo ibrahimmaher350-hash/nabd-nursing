@@ -101,7 +101,7 @@ const defaultSettings: SiteSettings = {
       price: '450 ج.م',
       oldPrice: '650 ج.م',
       priceNumber: 450,
-      badge: 'الأكثر مبيعاً 🏆 | عرض خاص 450ج',
+      badge: 'الأكثر مبيعاً 🏆',
       inStock: true,
       giftStrips: '10 شرائط هدية مجانية',
     },

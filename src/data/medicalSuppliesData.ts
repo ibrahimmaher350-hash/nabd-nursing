@@ -34,7 +34,7 @@ export const FEATURED_GLUCOSE_METER: MedicalProduct = {
   price: '',
   priceNumber: 0,
   oldPrice: '',
-  badge: 'الأكثر مبيعاً 🏆 | عرض خاص 450ج',
+  badge: 'الأكثر مبيعاً 🏆',
   isFeatured: true,
   image: '/vivachek.png',
   shortDesc:
