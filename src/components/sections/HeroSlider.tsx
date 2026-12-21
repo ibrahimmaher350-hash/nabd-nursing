@@ -216,22 +216,6 @@ export default function HeroSlider() {
 
           {/* أزرار التنقل */}
           <div className="absolute bottom-5 start-5 z-20 flex items-center gap-2 sm:bottom-8 sm:start-8">
-            <button
-              type="button"
-              onClick={() => go(index + 1)}
-              aria-label="الشريحة التالية"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25"
-            >
-              <ChevronRightIcon className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => go(index - 1)}
-              aria-label="الشريحة السابقة"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/25"
-            >
-              <ChevronLeftIcon className="h-4 w-4" />
-            </button>
             <div className="ms-0.5 flex items-center">
               {slides.map((slide, i) => (
                 <button

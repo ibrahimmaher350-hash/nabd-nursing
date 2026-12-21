@@ -33,7 +33,8 @@ export default function NotificationPrompt() {
 
     if (enabled === 'true') setDone(true)
     if (status === 'denied') setDenied(true)
-    if ((status === 'default' || status === 'denied') && !dismissed) setVisible(true)
+    // الزر يظهر دائمًا ما دام الإذن غير ممنوح — بدون الاعتماد على الإغلاق السابق
+    if (status === 'default' || status === 'denied') setVisible(true)
   }, [])
 
   const handleAllow = async () => {
