@@ -9,9 +9,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import HeroSlider from '@/components/sections/HeroSlider'
 import ConditionsGrid, { HomeCareBlock } from '@/components/sections/ConditionsGrid'
-import ServicesGrid from '@/components/sections/ServicesGrid'
 import HowItWorks from '@/components/sections/HowItWorks'
-import NursePromo from '@/components/sections/NursePromo'
 import WhyNabd from '@/components/sections/WhyNabd'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
 import FacebookPostSection from '@/components/sections/FacebookPostSection'
@@ -44,9 +42,6 @@ export default async function HomePage() {
         {/* 3. كل حالة… ليها الخدمة المناسبة */}
         <ConditionsGrid />
 
-        {/* 4. أبرز الخدمات */}
-        <ServicesGrid featured />
-
         {/* 4b. بوستر دمياط */}
         <section
           className="section-container section-padding"
@@ -70,9 +65,6 @@ export default async function HomePage() {
 
         {/* 6. خطوات الحجز */}
         <HowItWorks />
-
-        {/* 7. نبذة عن مقدم الخدمة */}
-        <NursePromo />
 
         {/* 8. آراء المرضى */}
         <TestimonialsSection />

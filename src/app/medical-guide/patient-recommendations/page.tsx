@@ -96,6 +96,23 @@ export default function PatientRecommendationsPage() {
       <Header />
 
       <main id="main-content" className="min-h-screen bg-slate-50 text-slate-900 pb-28 sm:pb-20">
+        {/* شريط الطوارئ الثابت — نفس نص الملف، ظاهر مع السكرول */}
+        <div className="sticky top-0 z-40 border-b border-gold-400/50 bg-navy-950/95 px-3 py-2 backdrop-blur supports-[backdrop-filter]:bg-navy-950/80">
+          <p className="mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-center text-[10.5px] font-bold leading-tight text-gold-200 sm:text-[12.5px]">
+            <span aria-hidden="true">⚠</span>
+            <span>في أي طوارئ: اتصل بممرضك المفضل</span>
+            <span className="text-white">{guideMeta.nurseName}</span>
+            <span aria-hidden="true" className="text-gold-400">—</span>
+            <a href={`tel:+2${guideMeta.nursePhone}`} className="tabular-nums text-gold-300 underline decoration-gold-500/40 underline-offset-2 hover:text-gold-200" dir="ltr">
+              {guideMeta.nursePhone}
+            </a>
+            <span aria-hidden="true" className="text-gold-400">—</span>
+            <span>أو بالإسعاف</span>
+            <a href={`tel:${guideMeta.ambulance}`} className="tabular-nums text-red-300 underline decoration-red-400/40 underline-offset-2 hover:text-red-200" dir="ltr">
+              {guideMeta.ambulance}
+            </a>
+          </p>
+        </div>
         {/* ── Hero ── */}
         <section className="bg-gradient-to-b from-navy-950 via-navy-900 to-navy-800 text-white pt-6 pb-12 sm:pt-10 sm:pb-16 px-4">
           <div className="section-container max-w-4xl text-center">
@@ -275,7 +292,9 @@ export default function PatientRecommendationsPage() {
                           <span>{box.heading}</span>
                         </p>
                         <ul className="mt-2 space-y-2">
-                          {box.items.map((item, itemIndex) => {
+                          {box.items
+                            .filter((item) => !/^\s*⚠\s*في أي طوارئ/.test(item))
+                            .map((item, itemIndex) => {
                             const numbered = item.match(/^(\d{1,2})\s*\.\s*/)
                             const symboled = /^[✖★⚠•▶◆●]/.test(item)
                             return (

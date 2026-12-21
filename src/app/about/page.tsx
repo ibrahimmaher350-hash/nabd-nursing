@@ -52,9 +52,6 @@ export default function AboutPage() {
                 {siteConfig.brand.name}
               </h1>
               <p className="text-gold-300 text-lg font-semibold mb-2">{siteConfig.brand.tagline}</p>
-              <p className="text-white/70 text-base max-w-lg mx-auto">
-                {siteConfig.brand.description}
-              </p>
             </div>
           </div>
         </section>
