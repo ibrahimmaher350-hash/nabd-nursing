@@ -56,7 +56,7 @@ export default function HeroSection() {
             <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-7 justify-center">
               {[
                 'تمريض منزلي معتمد',
-                'طوارئ على واتساب',
+                'تواصل واتساب متاح ٢٤ ساعة',
                 'رعاية كبار السن والعمليات',
               ].map((badge) => (
                 <span

@@ -29,7 +29,7 @@ const slides: Slide[] = [
     highlight: 'في راحة بيتك',
     subtitle:
       'طاقم تمريضي مدرّب ومؤهل لتقديم الرعاية السريرية والمتابعة الطبية لك ولعائلتك داخل المنزل.',
-    chips: ['زيارات من ٨ ص حتى ١٢ م', 'طوارئ على واتساب', 'رعاية كبار السن والعمليات'],
+    chips: ['رعاية كبار السن والعمليات', 'تمريض منزلي داخل البيت'],
   },
   {
     badge: 'كل حالة… ليها الخدمة المناسبة',
@@ -166,6 +166,26 @@ export default function HeroSlider() {
                   </ul>
                 </div>
               ))}
+
+              {/* ساعات العمل — بصيغة المؤسس */}
+              <ul className="mt-6 space-y-1.5 rounded-2xl border border-white/15 bg-white/5 px-3.5 py-3 text-[12px] leading-relaxed text-white/90 sm:text-[13px]">
+                <li className="flex items-start gap-2">
+                  <span className="mt-0.5 text-gold-400">•</span>
+                  <span>زيارات رسمية من ٨ صباحًا إلى ١٢ منتصف الليل</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-0.5 text-gold-400">•</span>
+                  <span>زيارات طوارئ من ١٢ منتصف الليل حتى ٧ صباحًا</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-0.5 text-gold-400">•</span>
+                  <span>تواصل واتساب متاح ٢٤ ساعة</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="mt-0.5 text-gold-400">•</span>
+                  <span>طوارئ تصلك في خلال ٥ دقايق</span>
+                </li>
+              </ul>
 
               {/* الأزرار */}
               <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
