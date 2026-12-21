@@ -275,7 +275,6 @@ const websiteSchema = {
 import { SettingsProvider } from '@/context/SettingsContext'
 import MetaPixel from '@/components/analytics/MetaPixel'
 import PwaInstall from '@/components/pwa/PwaInstall'
-import NotificationPrompt from '@/components/ui/NotificationPrompt'
 import { AuthProvider } from '@/lib/auth/useAuthStore'
 
 // ── Root Layout ───────────────────────────────────────────────
@@ -370,7 +369,6 @@ export default function RootLayout({
       <body className="font-cairo antialiased">
         <MetaPixel />
         <PwaInstall />
-        <NotificationPrompt />
         <SettingsProvider>
           <AuthProvider>
             {children}
