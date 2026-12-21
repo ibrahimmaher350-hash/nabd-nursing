@@ -5,7 +5,10 @@
  */
 
 import Image from 'next/image'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { services as allServices } from '@/data/services'
 import { PhoneIcon, ShieldCheckIcon } from '@heroicons/react/24/solid'
 import { ChevronRightIcon, ChevronLeftIcon } from '@heroicons/react/24/outline'
 import { analytics } from '@/lib/analytics'
@@ -46,12 +49,6 @@ const slides: Slide[] = [
   },
 ]
 
-const stats = [
-  { value: '٨ص – ١٢م', label: 'مواعيد الزيارات اليومية' },
-  { value: '١٥+', label: 'خدمة تمريضية منزلية' },
-  { value: 'دمياط', label: 'بندر دمياط والمناطق المحيطة' },
-  { value: 'واتساب', label: 'حجز وتواصل مباشر' },
-]
 
 export default function HeroSlider() {
   const { getWhatsAppUrl, getCallUrl, settings } = useSettings()
@@ -232,20 +229,120 @@ export default function HeroSlider() {
           </div>
         </div>
 
-        {/* شريط الأرقام */}
-        <div className="relative z-20 mt-4 rounded-2xl border border-slate-100 bg-white px-3 py-4 shadow-[0_12px_40px_rgba(5,13,36,0.14)] sm:-mt-10 sm:px-6 sm:py-5">
-          <dl className="grid grid-cols-2 gap-y-4 sm:grid-cols-4 sm:gap-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <dt className="text-base font-black text-navy-700 sm:text-xl">{stat.value}</dt>
-                <dd className="mt-1 text-[10.5px] font-medium leading-tight text-slate-500 sm:text-xs">
-                  {stat.label}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        {/* كروت الخدمات المتحركة */}
+        <RotatingServices />
       </div>
     </section>
+  )
+}
+
+/**
+ * أربع كروت خدمات بتتبدل واحدة ورا التانية كل ٣.٥ ثانية، وبتلف على كل الخدمات
+ */
+const CARD_COUNT = 4
+
+function RotatingServices() {
+  const { isServiceActive } = useSettings()
+  const pool = useMemo(
+    () => allServices.filter((service) => isServiceActive(service.id, service.active)),
+    [isServiceActive]
+  )
+
+  const [state, setState] = useState(() => ({
+    slots: pool.slice(0, CARD_COUNT),
+    cursor: CARD_COUNT,
+    swapAt: 0,
+  }))
+  const [paused, setPaused] = useState(false)
+  const [reduced, setReduced] = useState(false)
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  // احترام إعداد تقليل الحركة في الجهاز
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const apply = () => setReduced(query.matches)
+    apply()
+    query.addEventListener('change', apply)
+    return () => query.removeEventListener('change', apply)
+  }, [])
+
+  // تبديل كارت واحد كل ٣.٥ ثانية بترتيب متتابع، ولفة على كل الخدمات
+  useEffect(() => {
+    if (reduced || paused || pool.length <= CARD_COUNT) return
+    const timer = setInterval(() => {
+      setState((prev) => {
+        let index = prev.cursor
+        let candidate = pool[index % pool.length]
+        let guard = 0
+        while (
+          prev.slots.some((shown, i) => i !== prev.swapAt && shown?.id === candidate.id) &&
+          guard < pool.length
+        ) {
+          index += 1
+          candidate = pool[index % pool.length]
+          guard += 1
+        }
+        const slots = [...prev.slots]
+        slots[prev.swapAt] = candidate
+        return { slots, cursor: index + 1, swapAt: (prev.swapAt + 1) % CARD_COUNT }
+      })
+    }, 3500)
+    return () => clearInterval(timer)
+  }, [paused, reduced, pool])
+
+  // إيقاف مؤقت عند اللمس أو المرور بالماوس
+  const pause = () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current)
+    setPaused(true)
+  }
+  const resume = () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current)
+    resumeTimer.current = setTimeout(() => setPaused(false), 1200)
+  }
+
+  if (pool.length === 0) return null
+
+  return (
+    <div
+      className="relative z-20 mt-4 grid grid-cols-2 gap-2.5 sm:-mt-10 sm:grid-cols-4 sm:gap-3"
+      onMouseEnter={pause}
+      onMouseLeave={resume}
+      onTouchStart={pause}
+      onTouchEnd={resume}
+      aria-label="خدمات تمريضية منزلية"
+    >
+      {state.slots.map((service, slot) => (
+        <div key={slot} className="min-h-[112px]">
+          <AnimatePresence mode="wait" initial={false}>
+            {service && (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: 'easeOut' }}
+                className="h-full"
+              >
+                <Link
+                  href={`/services/${service.slug}`}
+                  onClick={() => analytics.viewService(service.id, service.name)}
+                  className="flex h-full flex-col items-center justify-center gap-1.5 rounded-2xl border border-slate-200/90 bg-white px-2 py-3 text-center shadow-[0_4px_16px_rgba(11,27,61,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-200 hover:shadow-[0_12px_28px_rgba(11,27,61,0.14)]"
+                >
+                  <span className="text-xl" aria-hidden="true">
+                    {service.iconEmoji}
+                  </span>
+                  <span className="line-clamp-2 text-[11px] font-black leading-tight text-navy-900">
+                    {service.name}
+                  </span>
+                  {service.priceRange && (
+                    <span className="text-[10px] font-bold text-gold-700">{service.priceRange}</span>
+                  )}
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
   )
 }
