@@ -37,8 +37,6 @@ export default function MedicalSuppliesView() {
   const { settings, getSupplyPrice, getSupplyOldPrice, getSupplyBadge, isSupplyInStock } = useSettings()
 
   const featured = FEATURED_GLUCOSE_METER
-  const featuredPrice = getSupplyPrice('vivachek-ino', featured.price)
-  const featuredOldPrice = getSupplyOldPrice('vivachek-ino', featured.oldPrice)
   const featuredBadge = getSupplyBadge('vivachek-ino', featured.badge)
   const featuredInStock = isSupplyInStock('vivachek-ino', true)
 
@@ -96,7 +94,7 @@ export default function MedicalSuppliesView() {
               توصيل لجميع مناطق دمياط 🚚
             </span>
             <span className="bg-gold-400 text-navy-950 px-2.5 py-0.5 rounded-full text-xs font-black">
-              {featuredPrice} فقط
+              مع 10 شرائط هدية 🎁
             </span>
           </div>
         </div>
@@ -131,26 +129,11 @@ export default function MedicalSuppliesView() {
                   </div>
                 </div>
 
-                {/* Price Display Strip */}
-                <div className="mt-4 pt-3 border-t border-slate-150 flex items-center justify-between">
-                  <div>
-                    <span className="text-xs text-medical-muted block font-medium">سعر العرض الحصري:</span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-2xl sm:text-3xl font-black text-emerald-700">
-                        {featuredPrice}
-                      </span>
-                      {featuredOldPrice && (
-                        <span className="text-sm text-slate-400 line-through">
-                          {featuredOldPrice}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                  <div className="text-end">
-                    <span className="text-xs text-emerald-800 font-bold bg-emerald-100 px-3 py-1 rounded-full inline-block">
-                      مع 10 شرايط هدية 🎁
-                    </span>
-                  </div>
+                {/* Gift note */}
+                <div className="mt-4 pt-3 border-t border-slate-150 flex items-center justify-end">
+                  <span className="text-xs text-emerald-800 font-bold bg-emerald-100 px-3 py-1 rounded-full inline-block">
+                    مع 10 شرايط هدية 🎁
+                  </span>
                 </div>
               </div>
 
@@ -279,7 +262,7 @@ export default function MedicalSuppliesView() {
               <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-700 to-teal-800 text-white flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-md">
                 <div>
                   <p className="text-sm font-black text-gold-300">
-                    اطلب الجهاز الآن بسعر {featuredPrice} {featuredOldPrice ? `(بدلاً من ${featuredOldPrice})` : ''} مع 10 شرائط هدية
+                    اطلب الجهاز الآن مع 10 شرائط هدية
                   </p>
                   <p className="text-xs text-emerald-100 mt-0.5">
                     الدفع عند الاستلام مع إمكانية تجربة وتشغيل الجهاز أمامك فوراً بدمياط.
@@ -288,7 +271,7 @@ export default function MedicalSuppliesView() {
 
                 <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
                   <a
-                    href={getWhatsAppOrderUrl(`السلام عليكم، محتاج أطلب جهاز قياس السكر فيفا تشيك بسعر ${featuredPrice} مع الـ 10 شرايط من نبض بدمياط.`)}
+                    href={getWhatsAppOrderUrl('السلام عليكم، محتاج أطلب جهاز قياس السكر فيفا تشيك مع الـ 10 شرايط من نبض بدمياط.')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-whatsapp text-xs sm:text-sm py-2.5 px-4 flex-1 sm:flex-none justify-center shadow-lg"
@@ -379,8 +362,6 @@ export default function MedicalSuppliesView() {
         {/* Products Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredSupplies.map((item) => {
-            const itemPrice = getSupplyPrice(item.id, item.price)
-            const itemOldPrice = getSupplyOldPrice(item.id, item.oldPrice)
             const itemBadge = getSupplyBadge(item.id, item.badge)
             const inStock = isSupplyInStock(item.id, true)
 
@@ -432,13 +413,7 @@ export default function MedicalSuppliesView() {
                 {/* Card Footer: Price + Order & Share Buttons */}
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                   <div>
-                    <span className="text-[10px] text-medical-muted block">السعر:</span>
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-sm font-black text-navy-800">{itemPrice}</span>
-                      {itemOldPrice && (
-                        <span className="text-[10px] text-slate-400 line-through">{itemOldPrice}</span>
-                      )}
-                    </div>
+                    <span className="text-[10px] text-medical-muted block">متوفر للطلب</span>
                   </div>
 
                   <div className="flex items-center gap-1.5">

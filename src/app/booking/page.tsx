@@ -120,12 +120,12 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
 
               <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-start">
                 <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">مواعيد العمل</h2>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  المواعيد الرسمية: من 8:00 صباحًا حتى 12:00 منتصف الليل.
-                </p>
-                <p className="text-sm text-slate-700 leading-relaxed mt-1">
-                  ومن 12:00 منتصف الليل حتى 7:00 صباحًا: الزيارة لحالات الطوارئ فقط.
-                </p>
+                <ul className="text-sm text-slate-700 leading-relaxed space-y-1">
+                  <li>زيارات رسمية من ٨ صباحًا إلى ١٢ منتصف الليل</li>
+                  <li>زيارات طوارئ من ١٢ منتصف الليل حتى ٧ صباحًا</li>
+                  <li>تواصل واتساب متاح ٢٤ ساعة</li>
+                  <li>طوارئ تصلك في خلال ٥ دقايق</li>
+                </ul>
               </div>
 
             </AnimatedSection>
