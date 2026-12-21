@@ -196,79 +196,80 @@ export default function Header() {
         )}
       </header>
 
-      {/* ── Mobile Menu Drawer ── */}
+      {/* ── Mobile Menu — شيت كامل الشاشة فوق الهيدر (مفيش تداخل ولا تكرار فتح/قفل) ── */}
       {isMenuOpen && (
-        <>
-          <div
-            className="fixed inset-0 z-40 bg-navy-950/70 backdrop-blur-sm lg:hidden animate-[fadeIn_0.2s_ease-out_both]"
-            onClick={closeMenu}
-            aria-hidden="true"
-          />
+        <div
+          className="fixed inset-0 z-[70] flex flex-col bg-white lg:hidden animate-[fadeIn_0.18s_ease-out_both]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="قائمة الموقع"
+        >
+          {/* صف علوي فيه اسم الموقع وزرار الإغلاق */}
+          <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3">
+            <span className="text-sm font-black text-navy-900">نبض للتمريض المنزلي</span>
+            <button
+              type="button"
+              onClick={closeMenu}
+              aria-label="إغلاق القائمة"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-100 text-navy-800 transition active:scale-95"
+            >
+              <XMarkIcon className="h-5 w-5" />
+            </button>
+          </div>
 
+          {/* روابط القائمة */}
           <nav
             id="mobile-menu"
-            className="fixed top-[74px] end-0 z-50 h-[calc(100dvh-86px)] w-80 max-w-[85vw] bg-white shadow-2xl rounded-s-3xl lg:hidden flex flex-col animate-[slideInFromRight_0.28s_cubic-bezier(0.22,1,0.36,1)_both]"
+            className="flex flex-1 flex-col gap-1 overflow-y-auto overscroll-contain px-4 py-4"
             aria-label="القائمة الرئيسية المتنقلة"
           >
-            {/* Drawer top row — the logo and close button live in the header above */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/50">
-              <span className="text-xs font-black text-navy-800">القائمة</span>
-              <span className="text-[10px] font-bold text-slate-400">إغلاق من ✕ فوق</span>
-            </div>
-
-            {/* Nav Links */}
-            <div className="p-4 flex flex-col gap-1 overflow-y-auto flex-1">
-              {navLinks.map((link) =>
-                link.isExternal ? (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={closeMenu}
-                    className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors"
-                  >
-                    <span>{link.label}</span>
-                    <span className="text-xs text-slate-400">↗</span>
-                  </a>
-                ) : (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={closeMenu}
-                    className="flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors"
-                  >
-                    <span>{link.label}</span>
-                    {link.badge && (
-                      <span className="bg-gold-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                        {link.badge}
-                      </span>
-                    )}
-                  </Link>
-                )
-              )}
-            </div>
-
-            {/* Bottom Actions in Drawer */}
-            <div className="p-4 border-t border-slate-100 bg-slate-50 flex flex-col gap-2">
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={closeMenu}
-                className="btn-whatsapp w-full justify-center text-sm py-3"
-              >
-                💬 احجز عبر واتساب الآن
-              </a>
-              <a
-                href={getCallUrl()}
-                className="btn-call w-full justify-center text-sm py-3"
-              >
-                📞 اتصل بنا مباشرةً
-              </a>
-            </div>
+            {navLinks.map((link) =>
+              link.isExternal ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMenu}
+                  className="flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-100"
+                >
+                  <span>{link.label}</span>
+                  <span className="text-xs text-slate-400">↗</span>
+                </a>
+              ) : (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={closeMenu}
+                  className="flex items-center justify-between rounded-xl px-4 py-3.5 text-sm font-bold text-slate-800 transition-colors hover:bg-slate-100"
+                >
+                  <span>{link.label}</span>
+                  {link.badge && (
+                    <span className="rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                      {link.badge}
+                    </span>
+                  )}
+                </Link>
+              )
+            )}
           </nav>
-        </>
+
+          {/* أزرار الحجز في آخر القائمة */}
+          <div className="flex flex-col gap-2 border-t border-slate-200 bg-slate-50 px-4 py-4">
+            <a
+              href={getWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+              className="btn-whatsapp w-full justify-center py-3 text-sm"
+            >
+              💬 احجز عبر واتساب الآن
+            </a>
+            <a href={getCallUrl()} className="btn-call w-full justify-center py-3 text-sm">
+              📞 اتصل بنا مباشرةً
+            </a>
+          </div>
+        </div>
       )}
     </>
   )

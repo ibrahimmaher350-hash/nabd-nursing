@@ -10,6 +10,7 @@ import Footer from '@/components/layout/Footer'
 import HeroSlider from '@/components/sections/HeroSlider'
 import ConditionsGrid, { HomeCareBlock } from '@/components/sections/ConditionsGrid'
 import HowItWorks from '@/components/sections/HowItWorks'
+import ExploreNabd from '@/components/sections/ExploreNabd'
 import WhyNabd from '@/components/sections/WhyNabd'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
 import FacebookPostSection from '@/components/sections/FacebookPostSection'
@@ -65,6 +66,9 @@ export default async function HomePage() {
 
         {/* 6. خطوات الحجز */}
         <HowItWorks />
+
+        {/* 7. تعرّف على نبض: الدليل الطبي / من نحن / انضم لفريقنا */}
+        <ExploreNabd />
 
         {/* 8. آراء المرضى */}
         <TestimonialsSection />

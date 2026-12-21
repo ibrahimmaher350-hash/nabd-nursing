@@ -52,63 +52,51 @@ export default function TestimonialsSection() {
           </div>
         </AnimatedSection>
 
-        {/* Cards Grid with Stagger */}
-        <StaggerContainer
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10"
-          amount={0.06}
-        >
+        {/* كروت الآراء — سحب أفقي على الموبايل وشبكة على الشاشات الكبيرة */}
+        <div className="-mx-4 mb-3 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {featuredReviews.map((item) => (
-            <StaggerItem key={item.id} variants={fadeInUp}>
-              <article className="nabd-card p-5 sm:p-6 bg-white border border-medical-border hover:border-gold-400/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between shadow-sm hover:shadow-card-lg relative overflow-hidden group h-full">
-                {/* Quotation watermark */}
-                <div className="absolute top-2 start-4 text-5xl font-serif text-gold-500/10 select-none pointer-events-none group-hover:text-gold-500/20 transition-colors">
-                  &ldquo;
+            <article
+              key={item.id}
+              className="group relative flex w-[86%] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-2xl border border-medical-border bg-white p-5 shadow-sm transition-all hover:border-gold-400/60 hover:shadow-card-lg md:w-auto"
+            >
+              <span className="pointer-events-none absolute -top-2 start-4 select-none font-serif text-6xl leading-none text-gold-500/15">
+                &ldquo;
+              </span>
+
+              <div className="relative">
+                <div className="mb-2.5 flex items-center gap-0.5 text-gold-400">
+                  {[...Array(item.rating)].map((_, i) => (
+                    <StarIcon key={i} className="h-3.5 w-3.5 fill-gold-400" />
+                  ))}
                 </div>
+                <p className="text-[15px] leading-[1.9] text-slate-700">{item.text}</p>
+              </div>
 
-                <div>
-                  {/* Header */}
-                  <div className="flex items-center justify-between gap-3 mb-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-navy-700 to-navy-900 text-white font-extrabold flex items-center justify-center shrink-0 border-2 border-gold-400 text-sm shadow">
-                        {item.author.charAt(0)}
-                      </div>
-                      <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-navy-800 leading-snug break-words">
-                          {item.author}
-                        </h3>
-                      </div>
-                    </div>
-
-                    {/* 5 Stars */}
-                    <div className="flex items-center gap-0.5 text-gold-400 shrink-0">
-                      {[...Array(item.rating)].map((_, i) => (
-                        <StarIcon key={i} className="w-3.5 h-3.5 fill-gold-400" />
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Body */}
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal relative z-10">
-                    {item.text}
-                  </p>
-                </div>
-
-                {/* Footer */}
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end text-[11px]">
-                  {item.source === 'google' ? (
-                    <span className="text-[10px] text-gold-700 font-extrabold inline-flex items-center gap-1 bg-gold-50 px-2.5 py-0.5 rounded-md border border-gold-200">
-                      <span>موثق على جوجل</span>
+              <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-navy-700 to-navy-900 text-xs font-extrabold text-white ring-2 ring-gold-300">
+                    {item.author.charAt(0)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[13px] font-bold text-navy-800">
+                      {item.author}
                     </span>
-                  ) : (
-                    <span className="text-[10px] text-slate-600 font-bold inline-flex items-center gap-1 bg-slate-100 px-2.5 py-0.5 rounded-md border border-slate-200">
-                      <span>سوشيال ميديا</span>
+                    <span className="block text-[10px] text-slate-500">
+                      {item.source === 'google' ? 'تقييم موثق على جوجل' : 'من السوشيال ميديا'}
                     </span>
-                  )}
+                  </span>
                 </div>
-              </article>
-            </StaggerItem>
+                <span className="shrink-0 text-[10px] font-extrabold text-gold-700">
+                  5.0 ★
+                </span>
+              </div>
+            </article>
           ))}
-        </StaggerContainer>
+        </div>
+
+        <p className="mb-8 text-center text-[11px] font-bold text-slate-500 md:hidden">
+          اسحب لليسار تشوف باقي الآراء ←
+        </p>
 
         {/* View All Reviews Button */}
         <AnimatedSection direction="up" delay={0.05} className="text-center">
