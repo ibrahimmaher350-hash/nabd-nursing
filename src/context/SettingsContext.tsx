@@ -161,7 +161,6 @@ function isValidSettings(s: Partial<SiteSettings>): boolean {
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<SiteSettings>(defaultSettings)
   const [loading, setLoading] = useState(true)
-  // كود الترشيح (?ref=) — بيتقرأ من المتصفح وبيتحدّث لو اتغيّر
 
   // Load from localStorage on mount, then sync with API
   useEffect(() => {
