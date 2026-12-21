@@ -56,15 +56,21 @@ export async function POST(request: NextRequest) {
     const db = getFirestore()
     const messaging = getMessaging()
 
-    // Store in notifications log
-    await db.collection('notifications').add({
-      target,
-      title,
-      body: notifBody,
-      bookingId: bookingId || null,
-      scheduledTime: scheduledTime || null,
-      sentAt: FieldValue.serverTimestamp(),
-    })
+    // Store in notifications log — لو Firestore مش متاح، الإرسال يكمّل عادي
+    let logSkipped = false
+    try {
+      await db.collection('notifications').add({
+        target,
+        title,
+        body: notifBody,
+        bookingId: bookingId || null,
+        scheduledTime: scheduledTime || null,
+        sentAt: FieldValue.serverTimestamp(),
+      })
+    } catch (logErr) {
+      logSkipped = true
+      console.error('[Notification API] log skipped:', (logErr as { code?: string })?.code || logErr)
+    }
 
     // إرسال لجهاز واحد بتوكن FCM محدد
     if (target === 'single') {
@@ -98,11 +104,16 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message: 'تم إرسال الإشعار بنجاح',
+      ...(logSkipped ? { note: 'log_skipped' } : {}),
     })
   } catch (err) {
-    console.error('[Notification API] Error:', err)
+    const code =
+      (err as { errorInfo?: { code?: string }; code?: string })?.errorInfo?.code ||
+      (err as { code?: string })?.code ||
+      'unknown'
+    console.error('[Notification API] Error:', code, err)
     return NextResponse.json(
-      { success: false, error: 'تعذر إرسال الإشعار عبر الخادم' },
+      { success: false, error: 'تعذر إرسال الإشعار عبر الخادم', code },
       { status: 500 }
     )
   }
