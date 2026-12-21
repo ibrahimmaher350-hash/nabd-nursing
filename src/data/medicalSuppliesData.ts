@@ -31,14 +31,14 @@ export const FEATURED_GLUCOSE_METER: MedicalProduct = {
   slug: 'vivachek-ino',
   category: 'glucose',
   categoryName: 'أجهزة قياس السكر',
-  price: '450 ج.م',
-  priceNumber: 450,
-  oldPrice: '650 ج.م',
+  price: '',
+  priceNumber: 0,
+  oldPrice: '',
   badge: 'الأكثر مبيعاً 🏆 | عرض خاص 450ج',
   isFeatured: true,
   image: '/vivachek.png',
   shortDesc:
-    'سهولة تامة في الاستخدام بدون ألم 💯 ونتائج مضمونة وموثوقة خلال 5 ثوانٍ فقط. يأتي بسعر 450 ج.م فقط بدلاً من 650 ج.م مع 10 شرائط اختبار هدية وقلم وخز متطور.',
+    'سهولة تامة في الاستخدام بدون ألم 💯 ونتائج مضمونة وموثوقة خلال 5 ثوانٍ فقط. يأتي مع 10 شرائط اختبار هدية وقلم وخز متطور.',
   features: [
     {
       icon: '⚡',
@@ -92,7 +92,7 @@ export const FEATURED_GLUCOSE_METER: MedicalProduct = {
     'كتيب إرشادات باللغة العربية والإنجليزية + كارت الضمان',
   ],
   whatsappText:
-    'السلام عليكم، محتاج أطلب جهاز قياس السكر فيفا تشيك بسعر 450ج مع الـ 10 شرايط من نبض بدمياط.',
+    'السلام عليكم، محتاج أطلب جهاز قياس السكر فيفا تشيك مع الـ 10 شرايط من نبض بدمياط.',
 }
 
 // ── Additional Medical Supplies Available in Damietta ─────────
@@ -104,7 +104,7 @@ export const ADDITIONAL_MEDICAL_SUPPLIES: MedicalProduct[] = [
     slug: 'vivachek-strips-50',
     category: 'glucose',
     categoryName: 'شرائط السكر',
-    price: 'سعر خاص',
+    price: '',
     priceNumber: 0,
     badge: 'متوفر دائماً',
     image: '/vivachek.png',
@@ -127,7 +127,7 @@ export const ADDITIONAL_MEDICAL_SUPPLIES: MedicalProduct[] = [
     slug: 'digital-bp-monitor',
     category: 'pressure',
     categoryName: 'أجهزة الضغط',
-    price: 'متوفر للطلب',
+    price: '',
     priceNumber: 0,
     badge: 'دقة طبية عالية',
     image: '/logo.jpg',
@@ -150,7 +150,7 @@ export const ADDITIONAL_MEDICAL_SUPPLIES: MedicalProduct[] = [
     slug: 'pulse-oximeter',
     category: 'oximeter',
     categoryName: 'أجهزة الأكسجين',
-    price: 'متوفر للطلب',
+    price: '',
     priceNumber: 0,
     badge: 'أساسي لمرضى الصدر',
     image: '/logo.jpg',
@@ -173,7 +173,7 @@ export const ADDITIONAL_MEDICAL_SUPPLIES: MedicalProduct[] = [
     slug: 'sterile-wound-kit',
     category: 'wound_care',
     categoryName: 'غيارات الجروح',
-    price: 'حسب مقاس الجرح',
+    price: '',
     priceNumber: 0,
     badge: 'معقم 100%',
     image: '/logo.jpg',
@@ -196,7 +196,7 @@ export const ADDITIONAL_MEDICAL_SUPPLIES: MedicalProduct[] = [
     slug: 'air-mattress',
     category: 'beds',
     categoryName: 'رعاية كبار السن',
-    price: 'متوفر للطلب',
+    price: '',
     priceNumber: 0,
     badge: 'ضروري لملازمي الفراش',
     image: '/logo.jpg',

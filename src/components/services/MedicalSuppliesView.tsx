@@ -323,7 +323,7 @@ export default function MedicalSuppliesView() {
                       'منامس للمنزل ولأطقم التمريض لفحص سكر الدم الطارئ 👨‍⚕️',
                       'ضمان 5 سنوات معتمد وشهادات FDA و CE 🛡️',
                     ]}
-                    priceTag={`${featuredPrice} ${featuredOldPrice ? `(بدلاً من ${featuredOldPrice})` : ''} مع 10 شرائط هدية وقلم وخز متطور وإبر 🎁`}
+                    priceTag="مع 10 شرائط هدية وقلم وخز متطور وإبر 🎁"
                     deliveryNote="توصيل منزلي سريع لجميع مناطق دمياط مع شرح وتدريب عملي مجاني على الاستخدام بواسطة ممرض نبض."
                     analyticsContext="vivachek_hero_share"
                   />
@@ -450,7 +450,7 @@ export default function MedicalSuppliesView() {
                       variant="icon"
                       className="w-8 h-8"
                       detailsList={item.features.map((f) => `${f.title}: ${f.desc}`)}
-                      priceTag={itemPrice}
+                      priceTag="" 
                       deliveryNote="توصيل منزلي سريع لجميع مناطق دمياط مع ممرض متخصص."
                       analyticsContext={`catalog_${item.id}`}
                     />

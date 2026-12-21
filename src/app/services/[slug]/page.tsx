@@ -158,10 +158,6 @@ export default async function ServicePage({ params }: Props) {
 
               {/* Price & Location Badges */}
               <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-gold-400/20 text-gold-300 border border-gold-400/30">
-                  <span>💰 متوسط السعر:</span>
-                  <span dir="ltr" className="inline-block text-white font-black">{service.priceRange}</span>
-                </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-white/90 border border-white/20">
                   <span>📍</span>
                   <span>{service.targetZone || 'مركز وبندر دمياط'}</span>
@@ -266,8 +262,6 @@ export default async function ServicePage({ params }: Props) {
                 <div className="bg-gradient-to-br from-amber-50/90 via-slate-50 to-emerald-50/70 rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-xs">
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-4 pb-3 border-b border-amber-200/60">
                     <div>
-                      <span className="text-xs font-bold text-slate-500 block mb-0.5">متوسط السعر العادل (استرشادي)</span>
-                      <h2 dir="ltr" className="text-xl sm:text-2xl font-black text-navy-900 text-right">{service.priceRange}</h2>
                     </div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-white text-navy-800 px-3 py-1.5 rounded-xl border border-amber-200 shadow-xs">
                       <span>📍 التغطية الأساسية:</span>
@@ -377,9 +371,11 @@ export default async function ServicePage({ params }: Props) {
                 <div className="nabd-card p-5 lg:sticky lg:top-24">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-bold text-navy-700 text-base">احجز هذه الخدمة</h3>
-                    <span dir="ltr" className="inline-block text-xs font-black text-navy-950 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-300">
-                      {service.priceRange}
-                    </span>
+                    {service.priceRange ? (
+                      <span dir="ltr" className="inline-block text-xs font-black text-navy-950 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-300">
+                        {service.priceRange}
+                      </span>
+                    ) : null}
                   </div>
 
                   <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200/90 text-xs text-slate-700 mb-4 space-y-1.5">
@@ -387,9 +383,11 @@ export default async function ServicePage({ params }: Props) {
                       <span>📍</span>
                       <span>{service.targetZone || 'مركز وبندر دمياط'}</span>
                     </p>
-                    <p className="leading-relaxed text-[11px] text-slate-500">
-                      {service.priceNote}
-                    </p>
+                    {service.priceNote ? (
+                      <p className="leading-relaxed text-[11px] text-slate-500">
+                        {service.priceNote}
+                      </p>
+                    ) : null}
                   </div>
 
                   <div className="flex flex-col gap-2.5">

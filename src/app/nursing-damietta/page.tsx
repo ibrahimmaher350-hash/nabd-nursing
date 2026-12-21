@@ -199,12 +199,14 @@ export default function NursingDamiettaPage() {
                     {service.name}
                   </span>
                   <span className="flex items-center gap-2 shrink-0">
-                    <span
-                      dir="ltr"
-                      className="rounded-full bg-gold-50 px-2.5 py-1 text-[11px] font-black text-gold-700"
-                    >
-                      {service.priceRange}
-                    </span>
+                    {service.priceRange ? (
+                      <span
+                        dir="ltr"
+                        className="rounded-full bg-gold-50 px-2.5 py-1 text-[11px] font-black text-gold-700"
+                      >
+                        {service.priceRange}
+                      </span>
+                    ) : null}
                     <ArrowLeftIcon className="w-3.5 h-3.5 text-slate-300 transition-transform group-hover:-translate-x-0.5 group-hover:text-gold-500" />
                   </span>
                 </Link>

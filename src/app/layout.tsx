@@ -129,7 +129,6 @@ const organizationSchema = {
   },
   image: `${SITE_URL}/images/nabd-hero-poster.jpg`,
   telephone: siteConfig.contact.phoneE164,
-  priceRange: '$$',
   currenciesAccepted: 'EGP',
   paymentAccepted: 'Cash, Vodafone Cash, InstaPay',
   address: {
