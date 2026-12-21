@@ -166,12 +166,12 @@ export default function PwaInstall() {
     }
   }
 
-  if (!visible || !deferred || heroInView) return null
+  if (!visible || !deferred) return null
 
   return (
     <div
-      className="fixed bottom-4 inset-x-4 z-40 mx-auto flex max-w-sm items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3 shadow-[0_12px_40px_rgba(11,27,61,0.18)] backdrop-blur no-print"
-      role="dialog"
+      className="relative z-30 mx-auto flex w-full max-w-3xl items-center gap-3 border-b border-slate-200 bg-white/95 px-3 py-2 shadow-sm backdrop-blur no-print sm:rounded-b-2xl sm:border-x"
+      role="region"
       aria-label="تثبيت تطبيق نبض"
     >
       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-950 text-lg">

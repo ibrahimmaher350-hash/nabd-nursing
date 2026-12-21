@@ -174,13 +174,7 @@ export default function Footer() {
           {/* Legal Links */}
           <div>
             <h3 className="font-bold text-base mb-4 text-white">قانوني</h3>
-            <ul className="flex flex-col gap-2.5 mb-4" role="list">
-              <li>
-                <Link href="/login" className="text-white/70 hover:text-gold-300 text-sm transition-colors duration-200">
-                  تسجيل الدخول
-                </Link>
-              </li>
-            </ul>
+
             <ul className="flex flex-col gap-2.5" role="list">
               {footerLinks.legal.map((link) => (
                 <li key={link.href}>
