@@ -68,7 +68,7 @@ export async function POST(request) {
 
   const out = { ok: false, steps: {} };
   try {
-    const tokenRes = await meta.exchangeCode({ code, appId: APP_ID, appSecret });
+    const tokenRes = await meta.exchangeCode({ code, appId: APP_ID, appSecret, redirectUri: process.env.WA_REDIRECT_URI || '' });
     const token = tokenRes.access_token;
     out.steps.exchange = { ok: true, token_type: tokenRes.token_type || null, expires_in: tokenRes.expires_in || null };
 

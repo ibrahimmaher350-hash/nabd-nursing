@@ -42,8 +42,10 @@ async function markRead(messageId) {
   }).catch(() => {});
 }
 
-async function exchangeCode({ code, appId, appSecret }) {
-  const url = `${GRAPH}/oauth/access_token?client_id=${encodeURIComponent(appId)}&client_secret=${encodeURIComponent(appSecret)}&code=${encodeURIComponent(code)}`;
+async function exchangeCode({ code, appId, appSecret, redirectUri = '' }) {
+  // Codes from the JS SDK must be exchanged with the same redirect_uri the dialog
+  // used; for FB.login that is an empty value, so the parameter is always sent.
+  const url = `${GRAPH}/oauth/access_token?client_id=${encodeURIComponent(appId)}&client_secret=${encodeURIComponent(appSecret)}&code=${encodeURIComponent(code)}&redirect_uri=${encodeURIComponent(redirectUri)}`;
   const r = await fetch(url);
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.access_token) {
