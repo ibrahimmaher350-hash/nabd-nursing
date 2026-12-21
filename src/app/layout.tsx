@@ -157,12 +157,16 @@ const organizationSchema = {
       '@type': 'AdministrativeArea',
       name: 'محافظة دمياط',
     },
+    ...siteConfig.location.serviceAreas.map((area) => ({
+      '@type': 'Place' as const,
+      name: `${area}، دمياط`,
+    })),
   ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
+      opens: '08:00',
       closes: '23:59',
     },
   ],
