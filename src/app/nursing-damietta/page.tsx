@@ -23,7 +23,7 @@ import { siteConfig } from '@/data/siteConfig'
 const PAGE_URL = 'https://nabd-nursing.vercel.app/nursing-damietta'
 
 export const metadata: Metadata = {
-  title: 'تمريض منزلي في دمياط | خدمات وأسعار ومواعيد — نبض',
+  title: 'تمريض منزلي في دمياط | الخدمات والمواعيد — نبض',
   description:
     'تمريض منزلي في دمياط: حقن، محاليل، غيار جروح، قسطرة، كانيولا، سحب عينات، ورعاية كبار السن داخل البيت. زيارات رسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، وتغطية مركز وبندر دمياط ودمياط الجديدة ورأس البر. احجز على واتساب.',
   keywords: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: 'تمريض منزلي في دمياط — الخدمات والأسعار والمواعيد | نبض',
+    title: 'تمريض منزلي في دمياط — الخدمات والمواعيد | نبض',
     description:
       'خدمات تمريض منزلي في دمياط وزيارات رسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، مع تغطية مركز وبندر دمياط والمناطق المحيطة.',
     url: PAGE_URL,
@@ -180,11 +180,11 @@ export default function NursingDamiettaPage() {
         <section className="bg-white py-10 sm:py-14 px-4">
           <div className="section-container max-w-4xl">
             <h2 className="text-lg sm:text-2xl font-black text-navy-900 mb-2">
-              خدمات التمريض المنزلي في دمياط وأسعارها
+              خدمات التمريض المنزلي في دمياط
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-              الأسعار استرشادية للخدمة المهنية والتعقيم داخل مركز وبندر دمياط (بدون المستلزمات
-              الطبية)، والسعر النهائي بيتأكد قبل الزيارة.
+              الخدمة المهنية والتعقيم داخل مركز وبندر دمياط، والمستلزمات الطبية بتتحسب بسعر
+              الصيدلية الفعلي، والسعر النهائي بيتأكد قبل الزيارة.
             </p>
 
             <div className="grid gap-3 sm:grid-cols-2">

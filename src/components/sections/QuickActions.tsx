@@ -124,7 +124,7 @@ export default function QuickActions() {
                 جميع خدماتنا الطبية
               </h3>
               <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">
-                استعرض تفاصيل وأسعار جميع الخدمات
+                استعرض تفاصيل جميع الخدمات
               </p>
             </div>
           </Link>

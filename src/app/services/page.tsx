@@ -9,9 +9,9 @@ import { siteConfig } from '@/data/siteConfig'
 import { pricingPolicy } from '@/data/services'
 
 export const metadata: Metadata = {
-  title: 'أسعار وخدمات التمريض المنزلي — مركز وبندر دمياط',
+  title: 'خدمات التمريض المنزلي — مركز وبندر دمياط',
   description:
-    'قائمة أسعار خدمات التمريض المنزلي الاسترشادية بمركز وبندر دمياط: حقن، محاليل، غيار جروح، قسطرة بولية، رايل، وسحب عينات، مع سياسة تشغيل واضحة وشفافة.',
+    'خدمات التمريض المنزلي بمركز وبندر دمياط: حقن، محاليل، غيار جروح، قسطرة بولية، رايل، وسحب عينات، مع مواعيد واضحة وسياسة تشغيل شفافة.',
   alternates: { canonical: 'https://nabd-nursing.vercel.app/services' },
 }
 
@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 const servicesPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'خدمات وأسعار نبض للتمريض المنزلي',
-  description: 'قائمة خدمات وأسعار التمريض المنزلي الاسترشادية بمركز وبندر دمياط',
+  name: 'خدمات نبض للتمريض المنزلي',
+  description: 'خدمات التمريض المنزلي بمركز وبندر دمياط',
   url: 'https://nabd-nursing.vercel.app/services',
 }
 
@@ -59,10 +59,10 @@ export default function ServicesPage() {
             <div className="text-center">
               <span className="badge bg-white/20 text-white mb-3">15 خدمة تمريضية متاحة</span>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-                خدمات وأسعار نبض للتمريض المنزلي
+                خدمات نبض للتمريض المنزلي
               </h1>
               <p className="text-white/85 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                رعاية تمريضية وطبية معقمة وموثقة داخل <strong>مركز وبندر دمياط</strong>، مع شفافية كاملة في الأسعار والخدمة المهنية.
+                رعاية تمريضية وطبية معقمة وموثقة داخل <strong>مركز وبندر دمياط</strong>، مع وضوح كامل في المواعيد والخدمة المهنية.
               </p>
 
               {/* Zone Highlight Badge */}
