@@ -30,7 +30,7 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 backdrop-blur-md shadow-sm">
               <ShieldCheckIcon className="w-4 h-4 text-gold-400 shrink-0" />
               <span className="text-white text-xs sm:text-sm font-bold">
-                زيارات رسمية من ٨ صباحًا إلى ١٢ منتصف الليل · زيارات طوارئ من ١٢ منتصف الليل حتى ٧ صباحًا
+                الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل · زيارات الطوارئ من 12:00 منتصف الليل حتى 7:00 صباحًا
               </span>
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
@@ -56,7 +56,7 @@ export default function HeroSection() {
             <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-7 justify-center">
               {[
                 'تمريض منزلي معتمد',
-                'تواصل واتساب متاح ٢٤ ساعة',
+                'واتساب 24 ساعة',
                 'رعاية كبار السن والعمليات',
               ].map((badge) => (
                 <span

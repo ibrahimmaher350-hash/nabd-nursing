@@ -44,7 +44,7 @@ const slides: Slide[] = [
     title: 'زيارات رسمية',
     highlight: 'حتى ١٢ منتصف الليل',
     subtitle:
-      'زيارات رسمية من ٨ صباحًا إلى ١٢ منتصف الليل، وزيارات طوارئ من ١٢ منتصف الليل حتى ٧ صباحًا. الحجز والتأكيد على نفس رقم الواتساب بدون نماذج طويلة.',
+      'الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، وزيارات الطوارئ من 12:00 منتصف الليل حتى 7:00 صباحًا. الحجز والتأكيد على نفس رقم الواتساب بدون نماذج طويلة.',
     chips: ['دمياط والمناطق المحيطة', 'تأكيد الموعد على واتساب', 'متابعة بعد الزيارة'],
   },
 ]
@@ -171,15 +171,15 @@ export default function HeroSlider() {
               <ul className="mt-6 space-y-1.5 rounded-2xl border border-white/15 bg-white/5 px-3.5 py-3 text-[12px] leading-relaxed text-white/90 sm:text-[13px]">
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-400">•</span>
-                  <span>زيارات رسمية من ٨ صباحًا إلى ١٢ منتصف الليل</span>
+                  <span>الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-400">•</span>
-                  <span>زيارات طوارئ من ١٢ منتصف الليل حتى ٧ صباحًا</span>
+                  <span>زيارات الطوارئ من 12:00 منتصف الليل حتى 7:00 صباحًا</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-400">•</span>
-                  <span>تواصل واتساب متاح ٢٤ ساعة</span>
+                  <span>واتساب 24 ساعة</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-400">•</span>

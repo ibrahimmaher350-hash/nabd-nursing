@@ -21,7 +21,7 @@ export default function FinalCTA() {
         <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 shadow-xs">
           <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" aria-hidden="true" />
           <span className="text-white text-xs sm:text-sm font-bold">
-            {settings.businessName || 'نبض للتمريض المنزلي'} · زيارات رسمية من ٨ صباحًا إلى ١٢ منتصف الليل، وزيارات طوارئ من ١٢ منتصف الليل حتى ٧ صباحًا
+            {settings.businessName || 'نبض للتمريض المنزلي'} · الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، وزيارات الطوارئ من 12:00 منتصف الليل حتى 7:00 صباحًا
           </span>
         </div>
 

@@ -48,9 +48,9 @@ export default function ContactPage() {
                 تواصل معنا
               </h1>
               <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
-                <span className="block">زيارات رسمية من ٨ صباحًا إلى ١٢ منتصف الليل</span>
-                <span className="block">زيارات طوارئ من ١٢ منتصف الليل حتى ٧ صباحًا</span>
-                <span className="block">تواصل واتساب متاح ٢٤ ساعة</span>
+                <span className="block">الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</span>
+                <span className="block">زيارات الطوارئ من 12:00 منتصف الليل حتى 7:00 صباحًا</span>
+                <span className="block">واتساب 24 ساعة</span>
                 <span className="block">طوارئ تصلك في خلال ٥ دقايق</span>
               </p>
             </div>
