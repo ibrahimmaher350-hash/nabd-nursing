@@ -145,12 +145,17 @@ export default function PrescriptionsSection() {
     setShowAbdominalGuide(false)
   }
 
-  const copyPrescriptionText = async (item: Prescription) => {
-    const medicinesList = item.medicines
-      .map((m, idx) => `${idx + 1}. ${m.tradeName} (${m.genericName})\n   • الجرعة: ${m.dosage}\n   • الغرض: ${m.purpose}`)
+  // الأدوية بس — من غير تشخيص ولا شرح ولا نصائح (زي ما في الصفحة بالحرف)
+  const buildMedicinesOnlyText = (item: Prescription) =>
+    item.medicines
+      .map(
+        (m, idx) =>
+          `${idx + 1}. ${m.tradeName}${m.genericName ? ` (${m.genericName})` : ''}\n   • الجرعة: ${m.dosage}`
+      )
       .join('\n\n')
 
-    const textToCopy = `📋 روشتة نبض الطبية: ${item.titleArabic} (${item.titleEnglish})\n═══════════════════════\n🔍 التشخيص والأسباب:\n${item.diagnosisSummary}\n\n💊 قائمة الأدوية المقررة:\n${medicinesList}\n\n🥣 نصائح هامة:\n${item.homeCareAndDiet.slice(0, 2).join('\n')}\n\n🩺 لطلب ممرض منزلي لتنفيذ الحقن والمحاليل في دمياط:\nهاتف نبض: ${siteConfig.contact.phone}\nواتساب: https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, '')}`
+  const copyPrescriptionText = async (item: Prescription) => {
+    const textToCopy = buildMedicinesOnlyText(item)
 
     try {
       if (navigator?.clipboard?.writeText) {
@@ -164,8 +169,8 @@ export default function PrescriptionsSection() {
   }
 
   const sharePrescriptionWhatsApp = (item: Prescription) => {
-    const medicinesSummary = item.medicines.map((m) => `• ${m.tradeName} (${m.dosage})`).join('\n')
-    const message = `السلام عليكم، لو سمحت عايز استفسر عن توافر أدوية هذه الروشتة:\n\n*${item.titleArabic}*\n${medicinesSummary}\n\nشكراً لحضرتك.`
+    // الأدوية بس في رسالة واتساب — من غير التشخيص ولا أي نص تاني
+    const message = buildMedicinesOnlyText(item)
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank')
   }
 
