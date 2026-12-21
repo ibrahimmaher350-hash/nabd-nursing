@@ -6,6 +6,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import { siteConfig, getWhatsAppUrl } from '@/data/siteConfig'
+import FounderSection from '@/components/sections/FounderSection'
 
 export const metadata: Metadata = {
   title: 'من نحن',
@@ -142,6 +143,8 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
+      <FounderSection />
+
       <Footer />
       <FloatingActions />
     </>
