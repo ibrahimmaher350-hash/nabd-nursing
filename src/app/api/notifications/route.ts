@@ -10,6 +10,7 @@ const notificationSchema = z.object({
   title: z.string().min(1),
   body: z.string().min(1),
   bookingId: z.string().optional(),
+  token: z.string().optional(),
   scheduledTime: z.string().optional(),
 })
 
@@ -25,7 +26,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const { target, title, body: notifBody, bookingId, scheduledTime } = parsed.data
+    const { target, title, body: notifBody, bookingId, scheduledTime, token } = parsed.data
 
     // Check if Firebase is configured
     const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID
@@ -64,6 +65,21 @@ export async function POST(request: NextRequest) {
       scheduledTime: scheduledTime || null,
       sentAt: FieldValue.serverTimestamp(),
     })
+
+    // إرسال لجهاز واحد بتوكن FCM محدد
+    if (target === 'single') {
+      if (!token) {
+        return NextResponse.json(
+          { success: false, error: 'التوكن مطلوب للإرسال لجهاز واحد' },
+          { status: 400 }
+        )
+      }
+      await messaging.send({
+        token,
+        notification: { title, body: notifBody },
+        data: { bookingId: bookingId || '' },
+      })
+    }
 
     // If target is all subscribers topic:
     if (target === 'all') {
