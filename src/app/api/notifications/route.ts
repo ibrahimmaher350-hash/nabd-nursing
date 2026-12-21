@@ -4,6 +4,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
+import { isOwnerRequest } from '@/lib/admin/session'
 
 const notificationSchema = z.object({
   target: z.enum(['all', 'single', 'service_group']),
@@ -15,6 +16,14 @@ const notificationSchema = z.object({
 })
 
 export async function POST(request: NextRequest) {
+  // الإرسال مقصور على جلسة المالك المسجلة على السيرفر
+  if (!isOwnerRequest(request)) {
+    return NextResponse.json(
+      { success: false, error: 'غير مصرح: الجلسة غير صالحة أو منتهية' },
+      { status: 401 }
+    )
+  }
+
   try {
     const body = await request.json()
     const parsed = notificationSchema.safeParse(body)

@@ -56,6 +56,7 @@ export default function AdminNotificationsPage() {
     try {
       const res = await fetch('/api/notifications', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           target,

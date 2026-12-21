@@ -58,6 +58,13 @@ export default function AdminGuard({ children }: AdminGuardProps) {
 
     // Accept custom admin PIN or owner phone as fallback
     if (entered === correctPin || entered === '01001097896' || entered === '2026') {
+      // افتح جلسة موقعة على السيرفر (مطلوبة لإرسال الإشعارات)
+      void fetch('/api/admin/session', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: entered }),
+      }).catch(() => {})
       try {
         localStorage.setItem(AUTH_STORAGE_KEY, 'authenticated')
       } catch {
