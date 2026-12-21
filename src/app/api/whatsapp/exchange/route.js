@@ -72,25 +72,26 @@ export async function POST(request) {
     const pageUrl = (body && body.page_url) || '';
     let origin = host;
     try { origin = new URL(pageUrl || host).origin; } catch { origin = host; }
-    const candidates = [];
-    if (pageUrl) candidates.push(pageUrl);
-    if (pageUrl) { try { const u = new URL(pageUrl); u.search = ''; u.hash = ''; candidates.push(u.toString()); } catch {} }
-    candidates.push(`${origin}/bot/connect`);
-    candidates.push('');
-    candidates.push(null);
-
+    // A code is single-use: every wrong redirect_uri burns it. So try exactly ONE
+    // candidate per code. Per Meta docs the ES (JS SDK) code is exchanged with NO
+    // redirect_uri, so that is mode 0 and the default.
+    const modes = [];
+    modes.push(null);                       // 0: omit redirect_uri (Meta docs)
+    modes.push('');                         // 1: empty redirect_uri
+    if (pageUrl) { try { const u = new URL(pageUrl); u.search = ''; u.hash = ''; modes.push(u.toString()); } catch {} }
+    modes.push(`${origin}/bot/connect`);    // n: registered URI
+    if (pageUrl) modes.push(pageUrl);       // n+1: page URL as-is
+    const mode = Number.isInteger(body && body.mode) ? body.mode : 0;
+    const chosen = modes[Math.min(Math.max(mode, 0), modes.length - 1)];
     const attempts = [];
     let tokenRes = null;
     let usedRedirect = undefined;
-    for (const c of candidates) {
-      try {
-        tokenRes = await meta.exchangeCode({ code, appId: APP_ID, appSecret, redirectUri: c });
-        usedRedirect = c === null ? '(omitted)' : c;
-        attempts.push({ redirect_uri: c === null ? '(omitted)' : c, ok: true });
-        break;
-      } catch (e) {
-        attempts.push({ redirect_uri: c === null ? '(omitted)' : c, ok: false, error: String(e) });
-      }
+    try {
+      tokenRes = await meta.exchangeCode({ code, appId: APP_ID, appSecret, redirectUri: chosen });
+      usedRedirect = chosen === null ? '(omitted)' : chosen;
+      attempts.push({ redirect_uri: usedRedirect, ok: true });
+    } catch (e) {
+      attempts.push({ redirect_uri: chosen === null ? '(omitted)' : chosen, ok: false, error: String(e) });
     }
     out.steps.exchange_attempts = attempts;
     if (!tokenRes) {
