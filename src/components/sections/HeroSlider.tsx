@@ -335,7 +335,9 @@ function RotatingServices() {
                     {service.name}
                   </span>
                   {service.priceRange && (
-                    <span className="text-[10px] font-bold text-gold-700">{service.priceRange}</span>
+                    <span dir="ltr" className="inline-block text-[10px] font-bold text-gold-700">
+                      {service.priceRange}
+                    </span>
                   )}
                 </Link>
               </motion.div>
