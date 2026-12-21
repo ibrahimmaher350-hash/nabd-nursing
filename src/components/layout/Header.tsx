@@ -129,6 +129,8 @@ export default function Header() {
               )}
             </nav>
 
+            {/* ── الأزرار على الشمال: الإشعارات + اتصل + واتساب + القائمة ── */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
             {/* ── Desktop Action Buttons ── */}
             <div className="hidden lg:flex items-center gap-2.5">
               <a
@@ -153,9 +155,7 @@ export default function Header() {
             </div>
 
             {/* ── زر الإشعارات — جوه صف الهيدر، مش عائم ── */}
-            <div className="ms-auto me-1.5 sm:me-2 lg:ms-0 lg:me-2.5">
-              <NotificationButton />
-            </div>
+            <NotificationButton />
 
             {/* ── Mobile Action Icons ── */}
             <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
@@ -179,6 +179,7 @@ export default function Header() {
                   <Bars3Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                 )}
               </button>
+            </div>
             </div>
 
           </div>
