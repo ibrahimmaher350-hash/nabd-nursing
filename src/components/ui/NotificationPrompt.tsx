@@ -16,10 +16,21 @@ export default function NotificationPrompt() {
   const [denied, setDenied] = useState(false)
 
   useEffect(() => {
-    // يظهر الزر فقط لو الإذن لم يُحسم بعد ولم يغلقه المستخدم
     const status = getNotificationStatus()
     const dismissed = localStorage.getItem('nabd_notif_dismissed')
     const enabled = localStorage.getItem('nabd_notif_enabled')
+
+    if (status === 'granted') {
+      // الإذن ممنوح بالفعل: سجّل التوكن بدون أي مطالبة
+      setDone(true)
+      requestNotificationPermission()
+        .then((token) => {
+          if (token) localStorage.setItem('nabd_notif_enabled', 'true')
+        })
+        .catch(() => {})
+      return
+    }
+
     if (enabled === 'true') setDone(true)
     if (status === 'denied') setDenied(true)
     if ((status === 'default' || status === 'denied') && !dismissed) setVisible(true)
