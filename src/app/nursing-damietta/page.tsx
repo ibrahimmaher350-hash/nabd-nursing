@@ -192,9 +192,9 @@ export default function NursingDamiettaPage() {
                 <Link
                   key={service.id}
                   href={`/services/${service.slug}`}
-                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition-all hover:border-gold-300 hover:shadow-md"
+                  className="group flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-3.5 shadow-sm transition-all hover:border-gold-300 hover:shadow-md"
                 >
-                  <span className="flex items-center gap-2.5 text-sm font-bold text-navy-900">
+                  <span className="flex min-w-0 items-center gap-2.5 text-sm font-bold text-navy-900">
                     <span className="text-lg">{service.iconEmoji}</span>
                     {service.name}
                   </span>
