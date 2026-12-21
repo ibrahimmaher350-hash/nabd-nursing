@@ -48,7 +48,7 @@ export default function ContactPage() {
                 تواصل معنا
               </h1>
               <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
-                زياراتنا من ٨ صباحًا حتى ١٢ منتصف الليل، والطوارئ على واتساب.
+                مواعيدنا الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، ومن 12:00 منتصف الليل حتى 7:00 صباحًا الزيارة لحالات الطوارئ فقط.
               </p>
             </div>
           </div>

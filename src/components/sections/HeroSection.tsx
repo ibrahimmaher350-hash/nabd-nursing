@@ -30,7 +30,7 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 backdrop-blur-md shadow-sm">
               <ShieldCheckIcon className="w-4 h-4 text-gold-400 shrink-0" />
               <span className="text-white text-xs sm:text-sm font-bold">
-                زيارات من ٨ صباحًا حتى ١٢ منتصف الليل · والطوارئ على واتساب
+                المواعيد الرسمية من 8 ص حتى 12 م · ومن 12 م حتى 7 ص طوارئ فقط
               </span>
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
