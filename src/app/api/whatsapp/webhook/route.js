@@ -1,0 +1,130 @@
+// WhatsApp Cloud API webhook for the Nabd bot (Meta coexistence).
+// GET  = Meta's verification handshake
+// POST = message events
+import crypto from 'crypto';
+import { handleMessage } from '../../../../lib/whatsapp-bot/bot.js';
+import * as store from '../../../../lib/whatsapp-bot/store.js';
+import * as meta from '../../../../lib/whatsapp-bot/meta.js';
+import { sendEscalation } from '../../../../lib/whatsapp-bot/notify.js';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+export const maxDuration = 30;
+
+export async function GET(request) {
+  const url = new URL(request.url);
+  const mode = url.searchParams.get('hub.mode');
+  const token = url.searchParams.get('hub.verify_token');
+  const challenge = url.searchParams.get('hub.challenge');
+  if (mode === 'subscribe' && process.env.WA_VERIFY_TOKEN && token === process.env.WA_VERIFY_TOKEN) {
+    return new Response(String(challenge || ''), {
+      status: 200,
+      headers: { 'content-type': 'text/plain; charset=utf-8' },
+    });
+  }
+  return new Response('forbidden', { status: 403 });
+}
+
+function signatureOk(raw, header) {
+  const secret = process.env.WA_APP_SECRET;
+  if (!secret) return true;
+  if (!header) return false;
+  const expected = 'sha256=' + crypto.createHmac('sha256', secret).update(raw, 'utf8').digest('hex');
+  const a = Buffer.from(expected);
+  const b = Buffer.from(String(header));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+export async function POST(request) {
+  const raw = await request.text();
+  if (!signatureOk(raw, request.headers.get('x-hub-signature-256'))) {
+    console.error('whatsapp_webhook_bad_signature');
+    return new Response('bad signature', { status: 401 });
+  }
+
+  let payload = {};
+  try {
+    payload = JSON.parse(raw);
+  } catch {
+    return new Response('ok', { status: 200 });
+  }
+
+  try {
+    for (const entry of payload.entry || []) {
+      for (const change of entry.changes || []) {
+        const field = change.field;
+        const value = change.value || {};
+
+        if (field === 'smb_message_echoes') {
+          for (const m of value.messages || []) {
+            const customer = m.to || m.recipient_id || null;
+            if (customer) store.markHuman(customer);
+          }
+          continue;
+        }
+
+        if (field === 'account_update') {
+          console.log('whatsapp_account_update', JSON.stringify(value).slice(0, 500));
+          continue;
+        }
+
+        if (field !== 'messages') continue;
+
+        const names = {};
+        for (const c of value.contacts || []) {
+          if (c.wa_id) names[c.wa_id] = c.profile && c.profile.name;
+        }
+
+        for (const msg of value.messages || []) {
+          const from = msg.from;
+          if (!from) continue;
+          if (store.alreadySeen(msg.id)) continue;
+
+          if (msg.is_echo) {
+            store.markHuman(msg.to || from);
+            continue;
+          }
+
+          const text =
+            (msg.text && msg.text.body) ||
+            (msg.button && msg.button.text) ||
+            (msg.interactive && msg.interactive.button_reply && msg.interactive.button_reply.title) ||
+            (msg.interactive && msg.interactive.list_reply && msg.interactive.list_reply.title) ||
+            '';
+          if (!text) continue;
+
+          if (store.isHumanTaken(from)) {
+            console.log('whatsapp_skipped_human_taken', from);
+            continue;
+          }
+
+          const result = handleMessage({ text, state: store.getState(from) });
+
+          for (const reply of result.replies) {
+            try {
+              await meta.sendText(from, reply);
+            } catch (e) {
+              console.error('whatsapp_send_failed', from, String(e));
+            }
+          }
+
+          if (result.escalate) {
+            await sendEscalation({
+              kind: result.escalate.kind,
+              patientName: names[from] || null,
+              phone: from,
+              text: result.escalate.reason,
+            });
+          }
+
+          store.setState(from, result.nextStep);
+          if (msg.id) meta.markRead(msg.id).catch(() => {});
+        }
+      }
+    }
+  } catch (e) {
+    console.error('whatsapp_webhook_error', String(e && e.stack ? e.stack : e));
+  }
+
+  return new Response('ok', { status: 200 });
+}
