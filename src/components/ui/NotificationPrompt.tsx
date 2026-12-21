@@ -13,6 +13,7 @@ export default function NotificationPrompt() {
   const [visible, setVisible] = useState(false)
   const [loading, setLoading] = useState(false)
   const [done, setDone] = useState(false)
+  const [denied, setDenied] = useState(false)
 
   useEffect(() => {
     // يظهر الزر فقط لو الإذن لم يُحسم بعد ولم يغلقه المستخدم
@@ -20,7 +21,8 @@ export default function NotificationPrompt() {
     const dismissed = localStorage.getItem('nabd_notif_dismissed')
     const enabled = localStorage.getItem('nabd_notif_enabled')
     if (enabled === 'true') setDone(true)
-    if (status === 'default' && !dismissed) setVisible(true)
+    if (status === 'denied') setDenied(true)
+    if ((status === 'default' || status === 'denied') && !dismissed) setVisible(true)
   }, [])
 
   const handleAllow = async () => {
@@ -56,6 +58,11 @@ export default function NotificationPrompt() {
 
   return (
     <div className="fixed bottom-24 sm:bottom-6 start-4 sm:start-6 z-40 no-print">
+      {denied && (
+        <p className="mb-1.5 max-w-[16rem] rounded-xl bg-white/95 border border-amber-200 px-3 py-2 text-[11px] leading-relaxed text-amber-900 shadow">
+          الإشعارات مرفوضة في المتصفح — اسمح بيها من إعدادات الموقع في المتصفح ثم اضغط الزر.
+        </p>
+      )}
       <div className="flex items-center gap-1.5">
         <button
           onClick={handleAllow}

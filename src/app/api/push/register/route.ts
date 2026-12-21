@@ -7,7 +7,32 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
   try {
-    const { token } = await request.json()
+    const payload = await request.json()
+    const token = payload?.token
+    const clientError = payload?.error
+
+    if (clientError) {
+      const owner = process.env.OWNER_EMAIL
+      const resendKey = process.env.RESEND_API_KEY
+      if (owner && resendKey) {
+        try {
+          await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              from: process.env.EMAIL_FROM || 'Nabd <onboarding@resend.dev>',
+              to: [owner],
+              subject: 'Nabd push error (تشخيص مؤقت)',
+              text: `Client error:\n${String(clientError).slice(0, 500)}`,
+            }),
+          })
+        } catch (err) {
+          console.error('[Push] error notify failed:', err)
+        }
+      }
+      return NextResponse.json({ success: true, logged: true })
+    }
+
     if (!token || typeof token !== 'string' || token.length < 20) {
       return NextResponse.json({ success: false, error: 'توكن غير صالح' }, { status: 400 })
     }

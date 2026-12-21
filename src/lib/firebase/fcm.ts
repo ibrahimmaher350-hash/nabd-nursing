@@ -15,7 +15,18 @@ export async function requestNotificationPermission(): Promise<string | null> {
 
   try {
     const permission = await Notification.requestPermission()
-    if (permission !== 'granted') return null
+    if (permission !== 'granted') {
+      try {
+        await fetch('/api/push/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ error: `permission:${permission}` }),
+        })
+      } catch {
+        /* ignore */
+      }
+      return null
+    }
 
     const messaging = await getMessagingInstance()
     if (!messaging) return null
@@ -50,6 +61,15 @@ export async function requestNotificationPermission(): Promise<string | null> {
     return token || null
   } catch (err) {
     console.error('[FCM] Error getting token:', err)
+    try {
+      await fetch('/api/push/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ error: String((err as Error)?.message || err) }),
+      })
+    } catch {
+      /* ignore */
+    }
     return null
   }
 }
