@@ -75,6 +75,8 @@ export const siteConfig = {
     googleReviews: 'https://www.google.com/maps?cid=5325589470711852832',
     // 🛒 متجر نبض على سيزما | Cezma
     cezmaStore: 'https://cezma.com/store/nabd.nu',
+    // 💼 لينكدإن — إبراهيم ماهر (مؤسس نبض)
+    linkedin: 'https://www.linkedin.com/in/ibrahim-maher-nursing',
     // ✈️ تليجرام
     telegram: 'https://t.me/Ibrahim5k',
     // 📲 واتساب

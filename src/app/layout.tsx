@@ -240,6 +240,7 @@ const organizationSchema = {
     siteConfig.social.facebook,
     siteConfig.social.facebookProfile,
     siteConfig.social.facebookGroup,
+    siteConfig.social.linkedin,
     siteConfig.social.blogger,
     siteConfig.social.googleBusiness,
     siteConfig.social.googleReviews,

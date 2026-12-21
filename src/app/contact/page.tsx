@@ -136,6 +136,91 @@ export default function ContactPage() {
                   <span className="ms-auto text-xs text-blue-600 font-bold">زيارة ↗</span>
                 </a>
 
+                {/* Facebook Group */}
+                <a
+                  href={siteConfig.social.facebookGroup}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-blue-100 hover:border-blue-300 hover:bg-blue-50/50 transition-all group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform">
+                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 14c-2.5 0-4.7-1.3-6-3.2.1-1.9 3.9-2.9 6-2.9s5.9 1 6 2.9A7.2 7.2 0 0 1 12 19z"/>
+                    </svg>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
+                      جروب نبض على فيسبوك
+                    </h3>
+                    <p className="text-xs text-medical-muted mt-0.5">أسئلة وتجارب ونصائح من العائلة</p>
+                  </div>
+                  <span className="ms-auto text-xs text-blue-600 font-bold">زيارة ↗</span>
+                </a>
+
+                {/* Ibrahim profile */}
+                <a
+                  href={siteConfig.social.facebookProfile}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-blue-100 hover:border-blue-300 hover:bg-blue-50/50 transition-all group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-navy-700 text-white flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform text-xl">
+                    👤
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
+                      إبراهيم ماهر — المسؤول عن نبض
+                    </h3>
+                    <p className="text-xs text-medical-muted mt-0.5">الملف الشخصي على فيسبوك</p>
+                  </div>
+                  <span className="ms-auto text-xs text-blue-600 font-bold">زيارة ↗</span>
+                </a>
+
+                {/* LinkedIn */}
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-sky-100 hover:border-sky-300 hover:bg-sky-50/50 transition-all group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform">
+                    <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>
+                    </svg>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
+                      لينكدإن — إبراهيم ماهر
+                    </h3>
+                    <p className="text-xs text-medical-muted mt-0.5">الخبرة والشهادات المهنية</p>
+                  </div>
+                  <span className="ms-auto text-xs text-sky-600 font-bold">زيارة ↗</span>
+                </a>
+
+                {/* Google Business */}
+                <a
+                  href={siteConfig.social.googleBusiness}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl border border-emerald-100 hover:border-emerald-300 hover:bg-emerald-50/50 transition-all group"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-white border border-slate-200 text-white flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform">
+                    <svg className="w-6 h-6" viewBox="0 0 24 24">
+                      <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.4a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/>
+                      <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z"/>
+                      <path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.8l4-3.1z"/>
+                      <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/>
+                    </svg>
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
+                      نبض على خرائط Google
+                    </h3>
+                    <p className="text-xs text-medical-muted mt-0.5">الموقع والتقييمات</p>
+                  </div>
+                  <span className="ms-auto text-xs text-emerald-600 font-bold">زيارة ↗</span>
+                </a>
+
                 {/* Blog */}
                 <a
                   href="https://nabdhomenursing.blogspot.com/"
