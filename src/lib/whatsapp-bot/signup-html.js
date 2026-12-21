@@ -60,6 +60,7 @@ export function signupPage() {
   var authCode = null;
   var session = {};
   var posted = false;
+  var retryMode = false;
 
   function log(msg, cls) {
     var line = document.createElement('div');
@@ -108,7 +109,7 @@ export function signupPage() {
     posted = true;
     btn.disabled = true;
     log('جاري تفعيل الربط...', 'muted');
-    fetch('/api/exchange', {
+    fetch('/api/whatsapp/exchange', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -116,22 +117,28 @@ export function signupPage() {
         waba_id: session.waba_id || null,
         phone_number_id: session.phone_number_id || null
       })
-    }).then(function (r) { return r.json(); }).then(function (j) {
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        try { return JSON.parse(t); }
+        catch (e) { return { ok: false, error: 'HTTP ' + r.status + ' — ' + t.slice(0, 140) }; }
+      });
+    }).then(function (j) {
       if (j && j.ok) {
         log('تم الربط وتفعيل البوت.', 'ok');
         document.getElementById('doneCard').style.display = 'block';
       } else {
-        log('الربط محتاج خطوة كمان: ' + ((j && (j.error || j.steps && JSON.stringify(j.steps))) || 'خطأ غير معروف'), 'err');
-        btn.disabled = false; posted = false;
+        log('الربط محتاج خطوة كمان: ' + ((j && (j.error || (j.steps && JSON.stringify(j.steps)))) || 'خطأ غير معروف'), 'err');
+        btn.disabled = false; posted = false; retryMode = true; btn.textContent = 'أعد المحاولة';
       }
     }).catch(function (e) {
       log('مشكلة في الاتصال: ' + e, 'err');
-      btn.disabled = false; posted = false;
+      btn.disabled = false; posted = false; retryMode = true; btn.textContent = 'أعد المحاولة';
     });
   }
 
   btn.addEventListener('click', function () {
     if (!CONFIG_ID) return;
+    if (retryMode) { retryMode = false; posted = false; maybeSubmit(); return; }
     btn.disabled = true;
     log('بنفتح نافذة فيسبوك...', 'muted');
     FB.login(function (response) {
