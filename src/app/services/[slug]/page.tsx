@@ -160,7 +160,7 @@ export default async function ServicePage({ params }: Props) {
               <div className="flex flex-wrap items-center gap-2.5 mb-4">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-gold-400/20 text-gold-300 border border-gold-400/30">
                   <span>💰 متوسط السعر:</span>
-                  <span className="text-white font-black">{service.priceRange}</span>
+                  <span dir="ltr" className="inline-block text-white font-black">{service.priceRange}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/10 text-white/90 border border-white/20">
                   <span>📍</span>
@@ -267,7 +267,7 @@ export default async function ServicePage({ params }: Props) {
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-4 pb-3 border-b border-amber-200/60">
                     <div>
                       <span className="text-xs font-bold text-slate-500 block mb-0.5">متوسط السعر العادل (استرشادي)</span>
-                      <h2 className="text-xl sm:text-2xl font-black text-navy-900">{service.priceRange}</h2>
+                      <h2 dir="ltr" className="text-xl sm:text-2xl font-black text-navy-900 text-right">{service.priceRange}</h2>
                     </div>
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-white text-navy-800 px-3 py-1.5 rounded-xl border border-amber-200 shadow-xs">
                       <span>📍 التغطية الأساسية:</span>
@@ -377,7 +377,7 @@ export default async function ServicePage({ params }: Props) {
                 <div className="nabd-card p-5 lg:sticky lg:top-24">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-bold text-navy-700 text-base">احجز هذه الخدمة</h3>
-                    <span className="text-xs font-black text-navy-950 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-300">
+                    <span dir="ltr" className="inline-block text-xs font-black text-navy-950 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-300">
                       {service.priceRange}
                     </span>
                   </div>

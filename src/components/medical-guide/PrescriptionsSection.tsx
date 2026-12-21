@@ -145,12 +145,17 @@ export default function PrescriptionsSection() {
     setShowAbdominalGuide(false)
   }
 
-  const copyPrescriptionText = async (item: Prescription) => {
-    const medicinesList = item.medicines
-      .map((m, idx) => `${idx + 1}. ${m.tradeName} (${m.genericName})\n   • الجرعة: ${m.dosage}\n   • الغرض: ${m.purpose}`)
+  // الأدوية بس — من غير تشخيص ولا شرح ولا نصائح (زي ما في الصفحة بالحرف)
+  const buildMedicinesOnlyText = (item: Prescription) =>
+    item.medicines
+      .map(
+        (m, idx) =>
+          `${idx + 1}. ${m.tradeName}${m.genericName ? ` (${m.genericName})` : ''}\n   • الجرعة: ${m.dosage}`
+      )
       .join('\n\n')
 
-    const textToCopy = `📋 روشتة نبض الطبية: ${item.titleArabic} (${item.titleEnglish})\n═══════════════════════\n🔍 التشخيص والأسباب:\n${item.diagnosisSummary}\n\n💊 قائمة الأدوية المقررة:\n${medicinesList}\n\n🥣 نصائح هامة:\n${item.homeCareAndDiet.slice(0, 2).join('\n')}\n\n🩺 لطلب ممرض منزلي لتنفيذ الحقن والمحاليل في دمياط:\nهاتف نبض: ${siteConfig.contact.phone}\nواتساب: https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, '')}`
+  const copyPrescriptionText = async (item: Prescription) => {
+    const textToCopy = buildMedicinesOnlyText(item)
 
     try {
       if (navigator?.clipboard?.writeText) {
@@ -164,8 +169,8 @@ export default function PrescriptionsSection() {
   }
 
   const sharePrescriptionWhatsApp = (item: Prescription) => {
-    const medicinesSummary = item.medicines.map((m) => `• ${m.tradeName} (${m.dosage})`).join('\n')
-    const message = `السلام عليكم، لو سمحت عايز استفسر عن توافر أدوية هذه الروشتة:\n\n*${item.titleArabic}*\n${medicinesSummary}\n\nشكراً لحضرتك.`
+    // الأدوية بس في رسالة واتساب — من غير التشخيص ولا أي نص تاني
+    const message = buildMedicinesOnlyText(item)
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank')
   }
 
@@ -519,7 +524,7 @@ export default function PrescriptionsSection() {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => copyPrescriptionText(prescription)}
-                          className={`px-3.5 py-1.5 rounded-xl text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 ${
+                          className={`px-3.5 py-2.5 rounded-xl text-xs font-black inline-flex items-center gap-1.5 transition-all active:scale-95 ${
                             isCopied
                               ? 'bg-emerald-600 text-white shadow'
                               : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300'
@@ -540,7 +545,7 @@ export default function PrescriptionsSection() {
 
                         <button
                           onClick={() => sharePrescriptionWhatsApp(prescription)}
-                          className="px-3.5 py-1.5 rounded-xl text-xs font-black inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all active:scale-95"
+                          className="px-3.5 py-2.5 rounded-xl text-xs font-black inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition-all active:scale-95"
                         >
                           <ShareIcon className="w-3.5 h-3.5 text-emerald-700" />
                           <span>إرسال عبر واتساب 💬</span>

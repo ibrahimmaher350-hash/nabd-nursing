@@ -157,12 +157,16 @@ const organizationSchema = {
       '@type': 'AdministrativeArea',
       name: 'محافظة دمياط',
     },
+    ...siteConfig.location.serviceAreas.map((area) => ({
+      '@type': 'Place' as const,
+      name: `${area}، دمياط`,
+    })),
   ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
+      opens: '08:00',
       closes: '23:59',
     },
   ],
@@ -236,6 +240,7 @@ const organizationSchema = {
     siteConfig.social.facebook,
     siteConfig.social.facebookProfile,
     siteConfig.social.facebookGroup,
+    siteConfig.social.linkedin,
     siteConfig.social.blogger,
     siteConfig.social.googleBusiness,
     siteConfig.social.googleReviews,
@@ -263,6 +268,7 @@ const websiteSchema = {
 
 
 import { SettingsProvider } from '@/context/SettingsContext'
+import ReferralCapture from '@/components/marketing/ReferralCapture'
 import MetaPixel from '@/components/analytics/MetaPixel'
 import PwaInstall from '@/components/pwa/PwaInstall'
 import { AuthProvider } from '@/lib/auth/useAuthStore'
@@ -360,6 +366,7 @@ export default function RootLayout({
         <MetaPixel />
         <PwaInstall />
         <SettingsProvider>
+          <ReferralCapture />
           <AuthProvider>
             {children}
           </AuthProvider>

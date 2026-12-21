@@ -83,6 +83,14 @@ const StoreIcon = () => (
   </svg>
 )
 
+function LinkedInIcon() {
+  return (
+    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>
+    </svg>
+  )
+}
+
 export default function Footer() {
   const currentYear = new Date().getFullYear()
   const { settings } = useSettings()
@@ -229,7 +237,7 @@ export default function Footer() {
                 <a
                   href="https://www.facebook.com/profile.php?id=61593884400330"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
                   aria-label="الصفحة الرسمية لنَبض للتمريض المنزلي"
                 >
@@ -241,7 +249,7 @@ export default function Footer() {
                 <a
                   href="https://www.facebook.com/share/19gZWtCPLc/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
                   aria-label="الملف الشخصي المسؤول عن نبض – إبراهيم ماهر"
                 >
@@ -253,7 +261,7 @@ export default function Footer() {
                 <a
                   href="https://www.facebook.com/share/g/1BmBygobMw/"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
                   aria-label="جروب نبض على فيسبوك"
                 >
@@ -265,7 +273,7 @@ export default function Footer() {
                 <a
                   href={siteConfig.social.blogger}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
                   aria-label="مدونة نبض – Blogger"
                 >
@@ -277,7 +285,7 @@ export default function Footer() {
                 <a
                   href="https://www.google.com/maps?cid=5325589470711852832"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
                   aria-label="نبض على Google"
                 >
@@ -289,7 +297,7 @@ export default function Footer() {
                 <a
                   href="https://www.google.com/maps?cid=5325589470711852832"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30"
                   aria-label="آراؤكم وتقييمكم على Google"
                 >
@@ -297,11 +305,23 @@ export default function Footer() {
                   <span className="truncate">التقييمات ⭐</span>
                 </a>
 
+                {/* LinkedIn */}
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors col-span-2"
+                  aria-label="لينكدإن — إبراهيم ماهر، مؤسس نبض"
+                >
+                  <LinkedInIcon />
+                  <span className="truncate">لينكدإن — إبراهيم ماهر</span>
+                </a>
+
                 {/* Cezma Store */}
                 <a
                   href="https://cezma.com/store/nabd.nu"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30 col-span-2"
                   aria-label="متجر نبض على سيزما | Cezma"
                 >

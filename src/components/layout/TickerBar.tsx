@@ -124,7 +124,7 @@ export default function TickerBar() {
 
   return (
     <div className="ticker-bar no-print" role="region" aria-label="أهم خدمات نبض">
-      <style>{TICKER_CSS}</style>
+      <style dangerouslySetInnerHTML={{ __html: TICKER_CSS }} />
       <div className="ticker-track">
         {renderGroup('a')}
         {renderGroup('b', true)}

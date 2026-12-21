@@ -25,7 +25,7 @@ export default function AboutPage() {
             <div className="flex items-center justify-between mb-6 max-w-3xl mx-auto">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-1.5 rounded-xl transition-all group"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-2.5 rounded-xl transition-all group"
               >
                 <ArrowRightIcon className="w-4 h-4 text-gold-400 transition-transform group-hover:translate-x-1" />
                 <span>العودة للرئيسية</span>
@@ -52,9 +52,6 @@ export default function AboutPage() {
                 {siteConfig.brand.name}
               </h1>
               <p className="text-gold-300 text-lg font-semibold mb-2">{siteConfig.brand.tagline}</p>
-              <p className="text-white/70 text-base max-w-lg mx-auto">
-                {siteConfig.brand.description}
-              </p>
             </div>
           </div>
         </section>

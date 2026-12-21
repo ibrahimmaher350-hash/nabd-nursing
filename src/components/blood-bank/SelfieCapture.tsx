@@ -215,7 +215,7 @@ export default function SelfieCapture({ value, onChange, required = true }: Self
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="px-3.5 py-1.5 rounded-xl bg-[#C0392B] hover:bg-[#A93226] text-white text-xs font-black shadow-xs flex items-center gap-1.5 transition-all active:scale-95"
+            className="px-3.5 py-2.5 rounded-xl bg-[#C0392B] hover:bg-[#A93226] text-white text-xs font-black shadow-xs flex items-center gap-1.5 transition-all active:scale-95"
           >
             <Camera className="w-3.5 h-3.5" />
             <span>{previewUrl ? 'إعادة التقاط سيلفي' : 'التقاط سيلفي الآن 🤳'}</span>

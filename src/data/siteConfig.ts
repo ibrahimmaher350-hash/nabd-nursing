@@ -75,6 +75,8 @@ export const siteConfig = {
     googleReviews: 'https://www.google.com/maps?cid=5325589470711852832',
     // 🛒 متجر نبض على سيزما | Cezma
     cezmaStore: 'https://cezma.com/store/nabd.nu',
+    // 💼 لينكدإن — إبراهيم ماهر (مؤسس نبض)
+    linkedin: 'https://www.linkedin.com/in/ibrahim-maher-nursing',
     // ✈️ تليجرام
     telegram: 'https://t.me/Ibrahim5k',
     // 📲 واتساب
@@ -83,10 +85,10 @@ export const siteConfig = {
 
   // ─── SEO ─────────────────────────────────────────────────
   seo: {
-    defaultTitle: 'نبض للتمريض المنزلي | خدمات التمريض والرعاية المنزلية في دمياط',
+    defaultTitle: 'تمريض منزلي في دمياط | نبض للتمريض المنزلي — خدمات وأسعار ومواعيد',
     titleTemplate: '%s | نبض للتمريض المنزلي',
     defaultDescription:
-      'نبض للتمريض المنزلي يقدم خدمات التمريض والرعاية الصحية المنزلية في دمياط، بما يشمل الحقن، المحاليل، غيار الجروح، القسطرة، الكانيولا، سحب العينات، ورعاية كبار السن.',
+      'تمريض منزلي في دمياط: حقن، محاليل، غيار جروح، قسطرة، كانيولا، سحب عينات، ورعاية كبار السن داخل البيت. أسعار واضحة وزيارات من ٨ ص إلى ١٢ م في مركز وبندر دمياط والمناطق المحيطة — احجز على واتساب.',
     ogImage: '/og-image.jpg',
     twitterCard: 'summary_large_image' as const,
     keywords: [

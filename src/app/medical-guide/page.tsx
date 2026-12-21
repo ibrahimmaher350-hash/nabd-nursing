@@ -39,7 +39,7 @@ function MedicalGuideContent() {
             <div className="flex items-center justify-between mb-6">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-1.5 rounded-xl transition-all group"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white/80 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-2.5 rounded-xl transition-all group"
               >
                 <ArrowRightIcon className="w-4 h-4 text-gold-400 transition-transform group-hover:translate-x-1" />
                 <span>العودة للرئيسية</span>
@@ -67,7 +67,7 @@ function MedicalGuideContent() {
 
             {/* ── Tabs Switcher (بشكل منفصل وفاخر) ── */}
             <div className="flex justify-center">
-              <div className="bg-navy-950/80 p-1.5 rounded-2xl border-2 border-white/15 shadow-2xl flex items-center gap-2 max-w-md w-full">
+              <div className="bg-navy-950/80 p-1.5 rounded-2xl border-2 border-white/15 shadow-2xl flex flex-col sm:flex-row items-stretch gap-1.5 sm:gap-2 max-w-lg w-full">
                 <button
                   type="button"
                   onClick={() => setActiveTab('first-aid')}
@@ -90,6 +90,12 @@ function MedicalGuideContent() {
                 >
                   <span>💊 الروشتات والأدوية</span>
                 </button>
+                <Link
+                  href="/medical-guide/patient-recommendations"
+                  className="flex-1 py-3 px-3 sm:px-4 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/10"
+                >
+                  <span>📋 توصيات المرضى</span>
+                </Link>
               </div>
             </div>
           </div>

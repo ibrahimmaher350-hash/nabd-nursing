@@ -12,6 +12,13 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
 import { siteConfig } from '@/data/siteConfig'
+import {
+  REFERRAL_EVENT,
+  getStoredReferral,
+  sanitizeReferral,
+  storeReferral,
+  withReferral,
+} from '@/lib/referral'
 
 export interface ServiceOverride {
   price?: string
@@ -113,6 +120,11 @@ interface SettingsContextType {
   settings: SiteSettings
   loading: boolean
   getWhatsAppUrl: (serviceName?: string) => string
+  /** يبني لينك واتساب من نص رسالة جاهز، مع سطر الترشيح لو موجود */
+  buildWhatsAppUrl: (message: string, refOverride?: string) => string
+  /** كود/اسم الشخص اللي رشّح الزائر (من ?ref=) */
+  referral: string
+  setReferral: (ref: string) => void
   getCallUrl: () => string
   saveSettings: (newSettings: Partial<SiteSettings>) => Promise<boolean>
 
@@ -131,6 +143,10 @@ const SettingsContext = createContext<SettingsContextType>({
   settings: defaultSettings,
   loading: false,
   getWhatsAppUrl: () => `https://wa.me/${siteConfig.contact.whatsapp}`,
+  buildWhatsAppUrl: (message: string) =>
+    `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(message)}`,
+  referral: '',
+  setReferral: () => {},
   getCallUrl: () => `tel:${siteConfig.contact.phone}`,
   saveSettings: async () => false,
 
@@ -157,6 +173,8 @@ function isValidSettings(s: Partial<SiteSettings>): boolean {
 export function SettingsProvider({ children }: { children: React.ReactNode }) {
   const [settings, setSettings] = useState<SiteSettings>(defaultSettings)
   const [loading, setLoading] = useState(true)
+  // كود الترشيح (?ref=) — بيتقرأ من المتصفح وبيتحدّث لو اتغيّر
+  const [referral, setReferralState] = useState('')
 
   // Load from localStorage on mount, then sync with API
   useEffect(() => {
@@ -259,25 +277,49 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  // Dynamic WhatsApp URL
-  const getWhatsAppUrl = useCallback(
-    (serviceName?: string) => {
+  // كود الترشيح: قراءة أولية + متابعة أي تحديث
+  useEffect(() => {
+    setReferralState(getStoredReferral())
+    const sync = () => setReferralState(getStoredReferral())
+    window.addEventListener(REFERRAL_EVENT, sync)
+    window.addEventListener('storage', sync)
+    return () => {
+      window.removeEventListener(REFERRAL_EVENT, sync)
+      window.removeEventListener('storage', sync)
+    }
+  }, [])
+
+  const setReferral = useCallback((ref: string) => {
+    const clean = sanitizeReferral(ref)
+    setReferralState(clean)
+    if (clean) storeReferral(clean)
+  }, [])
+
+  // Dynamic WhatsApp URL builder — بيضيف سطر «جاي من ترشيح» لو فيه كود ترشيح
+  const buildWhatsAppUrl = useCallback(
+    (message: string, refOverride?: string) => {
       const raw = settings.whatsapp || siteConfig.contact.whatsapp
       const cleanNumber = raw.startsWith('0')
         ? `2${raw}`
         : raw.startsWith('+')
         ? raw.replace('+', '')
         : raw
-      const base = `https://wa.me/${cleanNumber}`
-
-      if (!serviceName) {
-        const msg = encodeURIComponent('مرحبًا، أريد الاستفسار عن خدمات نبض للتمريض المنزلي.')
-        return `${base}?text=${msg}`
-      }
-      const msg = encodeURIComponent(`مرحبًا، أريد حجز خدمة ${serviceName} من نبض للتمريض المنزلي.`)
-      return `${base}?text=${msg}`
+      const ref = sanitizeReferral(refOverride ?? referral)
+      const msg = encodeURIComponent(withReferral(message, ref))
+      return `https://wa.me/${cleanNumber}?text=${msg}`
     },
-    [settings.whatsapp]
+    [settings.whatsapp, referral]
+  )
+
+  // Dynamic WhatsApp URL
+  const getWhatsAppUrl = useCallback(
+    (serviceName?: string) => {
+      if (!serviceName) {
+        return buildWhatsAppUrl('مرحبًا، أريد الاستفسار عن خدمات نبض للتمريض المنزلي.')
+      }
+      return buildWhatsAppUrl(`مرحبًا، أريد حجز خدمة ${serviceName} من نبض للتمريض المنزلي.`)
+    },
+    [buildWhatsAppUrl]
   )
 
   // Dynamic Call URL
@@ -422,6 +464,9 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         settings,
         loading,
         getWhatsAppUrl,
+        buildWhatsAppUrl,
+        referral,
+        setReferral,
         getCallUrl,
         saveSettings,
         getServicePrice,
