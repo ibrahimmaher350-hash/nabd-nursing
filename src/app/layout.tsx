@@ -268,7 +268,6 @@ const websiteSchema = {
 
 
 import { SettingsProvider } from '@/context/SettingsContext'
-import ReferralCapture from '@/components/marketing/ReferralCapture'
 import MetaPixel from '@/components/analytics/MetaPixel'
 import PwaInstall from '@/components/pwa/PwaInstall'
 import { AuthProvider } from '@/lib/auth/useAuthStore'
@@ -366,7 +365,6 @@ export default function RootLayout({
         <MetaPixel />
         <PwaInstall />
         <SettingsProvider>
-          <ReferralCapture />
           <AuthProvider>
             {children}
           </AuthProvider>

@@ -1,26 +1,16 @@
 'use client'
 /**
  * components/booking/BookingWhatsAppCta.tsx — نبض للتمريض المنزلي
- * زر الحجز على واتساب. لو الزائر دخل من لينك إحالة (?ref=)، سطر الترشيح بيتضاف تلقائيًا،
- * ولو الموقع مفتوح كتطبيق مثبت بيتضاف سطر «حجز من التطبيق». غير كده الرسالة زي ما هي.
+ * زر الحجز على واتساب — رسالة الحجز المباشرة.
  */
 
-import { useEffect, useState } from 'react'
 import { useSettings } from '@/context/SettingsContext'
-import { getStoredReferral } from '@/lib/referral'
 
 export default function BookingWhatsAppCta({ serviceName }: { serviceName: string }) {
-  const { buildWhatsAppUrl, referral } = useSettings()
-  // نقرأ الكود من المتصفح مباشرة كمان، عشان أول رندر ميستناش الـcontext
-  const [storedRef, setStoredRef] = useState('')
-
-  useEffect(() => {
-    setStoredRef(getStoredReferral())
-  }, [referral])
+  const { buildWhatsAppUrl } = useSettings()
 
   const whatsappUrl = buildWhatsAppUrl(
-    `السلام عليكم، أود حجز ${serviceName} من نبض للتمريض المنزلي`,
-    storedRef || referral
+    `السلام عليكم، أود حجز ${serviceName} من نبض للتمريض المنزلي`
   )
 
   return (
