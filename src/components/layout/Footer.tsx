@@ -15,6 +15,7 @@ const footerLinks = {
   main: [
     { href: '/services',                        label: 'خدمات التمريض 🩺' },
     { href: '/reviews',                         label: 'آراء عملائنا ⭐' },
+    { href: '/about',                           label: 'من نحن 🏥' },
             { href: '/medical-guide',                   label: 'الإسعافات والروشتات 🚑💊' },
     { href: 'https://nabdhomenursing.blogspot.com/', label: 'المدونة الطبية ✍️', isExternal: true },
         { href: '/contact',                         label: 'تواصل معنا' },

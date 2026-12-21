@@ -27,6 +27,7 @@ const navLinks: NavLinkItem[] = [
   { href: '/#services',      label: 'خدماتنا',              badge: null },
   { href: '/reviews',        label: 'آراء العملاء',          badge: '5.0' },
   { href: '/medical-guide',  label: 'الدليل الطبي',          badge: null },
+  { href: '/about',         label: 'من نحن',               badge: null },
   { href: '/join-us',        label: 'انضم لفريقنا',          badge: null },
   { href: 'https://nabdhomenursing.blogspot.com/', label: 'المدونة', badge: null, isExternal: true },
   { href: '/contact',        label: 'تواصل معنا',            badge: null },
