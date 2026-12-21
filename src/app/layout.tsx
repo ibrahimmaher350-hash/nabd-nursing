@@ -271,6 +271,7 @@ import { SettingsProvider } from '@/context/SettingsContext'
 import ReferralCapture from '@/components/marketing/ReferralCapture'
 import MetaPixel from '@/components/analytics/MetaPixel'
 import PwaInstall from '@/components/pwa/PwaInstall'
+import NotificationPrompt from '@/components/ui/NotificationPrompt'
 import { AuthProvider } from '@/lib/auth/useAuthStore'
 
 // ── Root Layout ───────────────────────────────────────────────
@@ -365,6 +366,7 @@ export default function RootLayout({
       <body className="font-cairo antialiased">
         <MetaPixel />
         <PwaInstall />
+        <NotificationPrompt />
         <SettingsProvider>
           <ReferralCapture />
           <AuthProvider>
