@@ -68,15 +68,42 @@ export async function POST(request) {
 
   const out = { ok: false, steps: {} };
   try {
-    const tokenRes = await meta.exchangeCode({ code, appId: APP_ID, appSecret, redirectUri: process.env.WA_REDIRECT_URI || '' });
+    const host = process.env.PUBLIC_HOST || `https://${request.headers.get('host')}`;
+    const pageUrl = (body && body.page_url) || '';
+    let origin = host;
+    try { origin = new URL(pageUrl || host).origin; } catch { origin = host; }
+    const candidates = [];
+    if (pageUrl) candidates.push(pageUrl);
+    if (pageUrl) { try { const u = new URL(pageUrl); u.search = ''; u.hash = ''; candidates.push(u.toString()); } catch {} }
+    candidates.push(`${origin}/bot/connect`);
+    candidates.push('');
+    candidates.push(null);
+
+    const attempts = [];
+    let tokenRes = null;
+    let usedRedirect = undefined;
+    for (const c of candidates) {
+      try {
+        tokenRes = await meta.exchangeCode({ code, appId: APP_ID, appSecret, redirectUri: c });
+        usedRedirect = c === null ? '(omitted)' : c;
+        attempts.push({ redirect_uri: c === null ? '(omitted)' : c, ok: true });
+        break;
+      } catch (e) {
+        attempts.push({ redirect_uri: c === null ? '(omitted)' : c, ok: false, error: String(e) });
+      }
+    }
+    out.steps.exchange_attempts = attempts;
+    if (!tokenRes) {
+      out.error = 'all_redirect_uri_candidates_failed';
+      return Response.json(out, { status: 500 });
+    }
+    out.steps.exchange = { ok: true, redirect_uri_used: usedRedirect, token_type: tokenRes.token_type || null, expires_in: tokenRes.expires_in || null };
     const token = tokenRes.access_token;
-    out.steps.exchange = { ok: true, token_type: tokenRes.token_type || null, expires_in: tokenRes.expires_in || null };
 
     const resolvedWaba = wabaId || process.env.WA_WABA_ID;
     if (resolvedWaba) out.steps.subscribe_waba = await meta.subscribeApp({ wabaId: resolvedWaba, token });
     if (phoneNumberId) out.steps.phone = await meta.getPhoneNumber({ phoneNumberId, token });
 
-    const host = process.env.PUBLIC_HOST || `https://${request.headers.get('host')}`;
     const verify = process.env.WA_VERIFY_TOKEN;
     if (verify) out.steps.app_webhook = await meta.subscribeAppWebhook({ appId: APP_ID, appSecret, host, verifyToken: verify });
 

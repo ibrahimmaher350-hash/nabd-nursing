@@ -60,6 +60,7 @@ export function signupPage() {
   var authCode = null;
   var session = {};
   var posted = false;
+  try { window.__signupPageUrl = window.location.href.split('#')[0]; } catch (e) {}
   var retryMode = false;
 
   function log(msg, cls) {
@@ -115,7 +116,8 @@ export function signupPage() {
       body: JSON.stringify({
         code: authCode,
         waba_id: session.waba_id || null,
-        phone_number_id: session.phone_number_id || null
+        phone_number_id: session.phone_number_id || null,
+        page_url: (window.__signupPageUrl || window.location.href.split('#')[0])
       })
     }).then(function (r) {
       return r.text().then(function (t) {
