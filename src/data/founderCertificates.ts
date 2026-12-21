@@ -15,6 +15,7 @@ export interface FounderCertificate {
 
 export const founderCertificateGroups = [
   'الرعاية السريرية ودعم الحياة',
+  'الجودة وإدارة المشاريع',
   'الصحة العامة والمجتمعية',
   'التعليم المستمر',
 ] as const
@@ -27,8 +28,13 @@ export const founderCertificates: FounderCertificate[] = [
   { group: 'الرعاية السريرية ودعم الحياة', name: 'مسببات الأمراض المنقولة بالدم', issuer: 'NHCPS', date: 'أغسطس 2023' },
   { group: 'الرعاية السريرية ودعم الحياة', name: 'الإنعاش القلبي الرئوي ومزيل الرجفان والإسعافات الأولية', issuer: 'NHCPS', date: 'أغسطس 2023' },
 
+  // الجودة وإدارة المشاريع
+  { group: 'الجودة وإدارة المشاريع', name: 'إدارة جودة الرعاية الصحية', issuer: 'إدراك', date: 'ديسمبر 2026' },
+
   // الصحة العامة والمجتمعية
   { group: 'الصحة العامة والمجتمعية', name: 'صحة الحامل والطفل', issuer: 'إدراك', date: 'ديسمبر 2026' },
+  { group: 'الصحة العامة والمجتمعية', name: 'عيادة المجتمع الصحي', issuer: 'إدراك', date: 'ديسمبر 2026' },
+  { group: 'الصحة العامة والمجتمعية', name: 'مقدمة في الصحة الواحدة', issuer: 'FAO Virtual Learning Centers', date: 'ديسمبر 2026' },
 
   // التعليم المستمر
   { group: 'التعليم المستمر', name: 'برنامج التعليم المستمر Diabetes Is Primary', issuer: 'American Diabetes Association', date: '٣٫٥ ساعة معتمدة من ANCC/COP' },
