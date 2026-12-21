@@ -1,30 +1,26 @@
 'use client'
 /**
- * components/ui/NotificationPrompt.tsx — مطالبة إذن الإشعارات السياقية
- * Follows Requirement #43: Non-intrusive, contextual prompt.
+ * components/ui/NotificationPrompt.tsx — زر تفعيل الإشعارات
+ * زر ظاهر فقط، ولا يظهر أي طلب إذن من المتصفح إلا بعد ضغط المستخدم عليه.
  */
 
 import { useState, useEffect } from 'react'
-import { BellIcon, XMarkIcon } from '@heroicons/react/24/solid'
+import { BellIcon, XMarkIcon, CheckCircleIcon } from '@heroicons/react/24/solid'
 import { requestNotificationPermission, getNotificationStatus } from '@/lib/firebase/fcm'
 import { analytics } from '@/lib/analytics'
 
 export default function NotificationPrompt() {
-  const [showPrompt, setShowPrompt] = useState(false)
+  const [visible, setVisible] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [done, setDone] = useState(false)
 
   useEffect(() => {
-    // Only prompt if permission is 'default' and user hasn't dismissed recently
+    // يظهر الزر فقط لو الإذن لم يُحسم بعد ولم يغلقه المستخدم
     const status = getNotificationStatus()
     const dismissed = localStorage.getItem('nabd_notif_dismissed')
-
-    if (status === 'default' && !dismissed) {
-      // Delay prompt to not be intrusive on initial page load
-      const timer = setTimeout(() => {
-        setShowPrompt(true)
-      }, 5000)
-      return () => clearTimeout(timer)
-    }
+    const enabled = localStorage.getItem('nabd_notif_enabled')
+    if (enabled === 'true') setDone(true)
+    if (status === 'default' && !dismissed) setVisible(true)
   }, [])
 
   const handleAllow = async () => {
@@ -32,63 +28,51 @@ export default function NotificationPrompt() {
     try {
       const token = await requestNotificationPermission()
       if (token) {
+        localStorage.setItem('nabd_notif_enabled', 'true')
         analytics.notificationGranted()
+        setDone(true)
+        setVisible(false)
       }
     } finally {
       setLoading(false)
-      setShowPrompt(false)
     }
   }
 
   const handleDismiss = () => {
     localStorage.setItem('nabd_notif_dismissed', 'true')
-    setShowPrompt(false)
+    setVisible(false)
   }
 
-  if (!showPrompt) return null
+  if (done) {
+    return (
+      <div className="fixed bottom-24 sm:bottom-6 start-4 sm:start-6 z-40 max-w-[15rem] bg-white/95 backdrop-blur border border-medical-border rounded-2xl shadow-card px-3 py-2 flex items-center gap-2 no-print">
+        <CheckCircleIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+        <span className="text-[11px] font-bold text-navy-700">الإشعارات مفعّلة</span>
+      </div>
+    )
+  }
+
+  if (!visible) return null
 
   return (
-    <div
-      className="fixed bottom-24 sm:bottom-6 start-4 sm:start-6 z-50 max-w-sm bg-white border border-medical-border rounded-2xl shadow-card-lg p-4 animate-slide-up no-print"
-      role="dialog"
-      aria-label="تفعيل الإشعارات"
-    >
-      <div className="flex items-start gap-3">
-        <div className="w-10 h-10 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center shrink-0">
-          <BellIcon className="w-5 h-5 animate-pulse-slow" />
-        </div>
-
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center justify-between">
-            <h4 className="font-bold text-navy-700 text-sm">تحديثات المواعيد</h4>
-            <button
-              onClick={handleDismiss}
-              className="text-medical-muted hover:text-navy-700 p-1"
-              aria-label="إغلاق"
-            >
-              <XMarkIcon className="w-4 h-4" />
-            </button>
-          </div>
-          <p className="text-xs text-medical-muted mt-1 leading-relaxed">
-            فعّل الإشعارات لتصلك تذكيرات مواعيدك وتحديثات الحجز والزيارات المنزلية.
-          </p>
-
-          <div className="flex items-center gap-2 mt-3">
-            <button
-              onClick={handleAllow}
-              disabled={loading}
-              className="btn-primary text-xs py-2 px-3.5 rounded-xl flex-1 justify-center"
-            >
-              {loading ? 'جارٍ التفعيل...' : 'تفعيل الإشعارات'}
-            </button>
-            <button
-              onClick={handleDismiss}
-              className="btn-ghost text-xs py-2 px-3 rounded-xl text-medical-muted hover:bg-medical-gray"
-            >
-              ليس الآن
-            </button>
-          </div>
-        </div>
+    <div className="fixed bottom-24 sm:bottom-6 start-4 sm:start-6 z-40 no-print">
+      <div className="flex items-center gap-1.5">
+        <button
+          onClick={handleAllow}
+          disabled={loading}
+          className="inline-flex items-center gap-2 rounded-full bg-navy-900 text-white text-xs font-bold px-4 py-2.5 shadow-card-lg hover:bg-navy-800 active:scale-95 transition-all"
+          aria-label="تفعيل الإشعارات"
+        >
+          <BellIcon className="w-4 h-4 text-gold-400" />
+          {loading ? 'جارٍ التفعيل...' : 'فعّل الإشعارات'}
+        </button>
+        <button
+          onClick={handleDismiss}
+          className="rounded-full bg-white/95 border border-medical-border text-medical-muted p-2 hover:text-navy-700"
+          aria-label="إغلاق زر الإشعارات"
+        >
+          <XMarkIcon className="w-3.5 h-3.5" />
+        </button>
       </div>
     </div>
   )
