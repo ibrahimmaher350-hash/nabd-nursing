@@ -43,11 +43,6 @@ function ServiceCard({ service }: { service: NabdService }) {
 
       {/* Bottom Section: Price & Details */}
       <div className="relative z-10 w-full flex flex-col items-center gap-1 shrink-0 pt-0.5">
-        {service.priceRange && (
-          <span dir="ltr" className="inline-block text-[10px] sm:text-[11px] font-black text-navy-950 bg-gold-50 border border-gold-300/80 px-2 py-0.5 rounded-lg shadow-2xs max-w-full whitespace-normal text-center leading-tight">
-            {service.priceRange}
-          </span>
-        )}
         <span className="text-[9.5px] sm:text-[10px] text-slate-500 font-bold group-hover:text-gold-700 transition-colors">
           مركز وبندر دمياط • تفاصيل
         </span>
