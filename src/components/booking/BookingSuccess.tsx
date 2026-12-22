@@ -188,15 +188,6 @@ export default function BookingSuccess({
             )
           })()}
 
-          {/* 📋 Go to Medical Record Button */}
-          <Link
-            href="/medical-record"
-            className="inline-flex items-center justify-center gap-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold rounded-2xl py-3 px-4 text-xs sm:text-sm transition-all"
-          >
-            <span>📋</span>
-            <span>متابعة ملفي الطبي والقياسات</span>
-          </Link>
-
           <a
             href={getCallUrl()}
             className="btn-call w-full py-3 text-sm sm:text-base"
