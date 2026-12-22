@@ -6,6 +6,7 @@ import { handleMessage } from '../../../../lib/whatsapp-bot/bot.js';
 import * as store from '../../../../lib/whatsapp-bot/store.js';
 import * as meta from '../../../../lib/whatsapp-bot/meta.js';
 import { sendEscalation } from '../../../../lib/whatsapp-bot/notify.js';
+import { upsertEnv } from '../../../../lib/whatsapp-bot/vercel-env.js';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,6 +24,25 @@ export async function GET(request) {
     });
   }
   return new Response('forbidden', { status: 403 });
+}
+
+// Coexistence onboarding does not hand the app the WABA / phone number ids the
+// way the popup flow does, so we learn them from the first webhook event and
+// keep them for later deployments. The id in the payload is also used for the
+// reply we send in this same request, so the bot can answer before the env
+// update has been redeployed.
+async function persistIds({ wabaId, phoneId, display }) {
+  const changes = [];
+  if (wabaId && wabaId !== process.env.WA_WABA_ID) changes.push(['WA_WABA_ID', wabaId]);
+  if (phoneId && phoneId !== process.env.WA_PHONE_NUMBER_ID) changes.push(['WA_PHONE_NUMBER_ID', phoneId]);
+  if (display) changes.push(['WA_DISPLAY_NUMBER', display]);
+  if (!changes.length) return;
+  try {
+    for (const [k, v] of changes) await upsertEnv(k, String(v));
+    console.log('whatsapp_ids_saved', JSON.stringify({ wabaId, phoneId, display }));
+  } catch (e) {
+    console.error('whatsapp_ids_save_failed', String(e), JSON.stringify({ wabaId, phoneId, display }));
+  }
 }
 
 function signatureOk(raw, header) {
@@ -50,6 +70,18 @@ export async function POST(request) {
   }
 
   try {
+    let wabaId = null;
+    let phoneId = null;
+    let display = null;
+    for (const entry of payload.entry || []) {
+      if (!wabaId && entry.id) wabaId = String(entry.id);
+      for (const change of entry.changes || []) {
+        const md = (change.value && change.value.metadata) || {};
+        if (!phoneId && md.phone_number_id) phoneId = String(md.phone_number_id);
+        if (!display && md.display_phone_number) display = String(md.display_phone_number);
+      }
+    }
+    if (phoneId || wabaId) await persistIds({ wabaId, phoneId, display });
     for (const entry of payload.entry || []) {
       for (const change of entry.changes || []) {
         const field = change.field;
@@ -102,7 +134,7 @@ export async function POST(request) {
 
           for (const reply of result.replies) {
             try {
-              await meta.sendText(from, reply);
+              await meta.sendText(from, reply, phoneId);
             } catch (e) {
               console.error('whatsapp_send_failed', from, String(e));
             }

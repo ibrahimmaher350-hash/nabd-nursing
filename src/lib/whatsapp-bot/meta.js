@@ -13,8 +13,10 @@ function isConfigured() {
   return Boolean(c.token && c.phoneNumberId);
 }
 
-async function sendText(to, body) {
-  const { token, phoneNumberId } = creds();
+async function sendText(to, body, phoneNumberIdOverride) {
+  const c = creds();
+  const token = c.token;
+  const phoneNumberId = phoneNumberIdOverride || c.phoneNumberId;
   if (!token || !phoneNumberId) throw new Error('whatsapp_not_connected');
   const r = await fetch(`${GRAPH}/${phoneNumberId}/messages`, {
     method: 'POST',
@@ -32,8 +34,10 @@ async function sendText(to, body) {
   return j;
 }
 
-async function markRead(messageId) {
-  const { token, phoneNumberId } = creds();
+async function markRead(messageId, phoneNumberIdOverride) {
+  const c = creds();
+  const token = c.token;
+  const phoneNumberId = phoneNumberIdOverride || c.phoneNumberId;
   if (!token || !phoneNumberId) return;
   await fetch(`${GRAPH}/${phoneNumberId}/messages`, {
     method: 'POST',
@@ -75,7 +79,7 @@ async function subscribeAppWebhook({ appId, appSecret, host, verifyToken }) {
   let last = null;
   for (const fields of attempts) {
     const url = `${GRAPH}/${appId}/subscriptions?object=whatsapp_business_account` +
-      `&callback_url=${encodeURIComponent(host + '/api/webhook')}` +
+      `&callback_url=${encodeURIComponent(host + '/api/whatsapp/webhook')}` +
       `&verify_token=${encodeURIComponent(verifyToken)}` +
       `&fields=${encodeURIComponent(fields)}` +
       `&access_token=${encodeURIComponent(`${appId}|${appSecret}`)}`;
