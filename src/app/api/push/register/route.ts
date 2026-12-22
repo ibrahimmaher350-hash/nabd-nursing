@@ -80,19 +80,29 @@ export async function POST(request: NextRequest) {
       })
     }
 
-    const db = getFirestore()
-    await db.collection('pushTokens').doc(token).set(
-      { token, platform: 'web', updatedAt: FieldValue.serverTimestamp() },
-      { merge: true }
-    )
-
+    // الاشتراك في الموضوع أولاً — ده اللي بيخلي الإرسال الجماعي يوصل للجهاز
+    let subscribed = false
     try {
       await getMessaging().subscribeToTopic([token], 'all_subscribers')
+      subscribed = true
     } catch (err) {
       console.error('[Push] subscribeToTopic failed:', err)
     }
 
-    return NextResponse.json({ success: true, stored: true })
+    // تخزين التوكن — لو Firestore مش متاح، التسجيل ينجح عادي
+    let stored = false
+    try {
+      const db = getFirestore()
+      await db.collection('pushTokens').doc(token).set(
+        { token, platform: 'web', updatedAt: FieldValue.serverTimestamp() },
+        { merge: true }
+      )
+      stored = true
+    } catch (err) {
+      console.error('[Push] token store skipped:', (err as { code?: string })?.code || err)
+    }
+
+    return NextResponse.json({ success: true, stored, subscribed })
   } catch (err) {
     console.error('[Push] register error:', err)
     return NextResponse.json({ success: false, error: 'تعذر تسجيل الجهاز' }, { status: 500 })
