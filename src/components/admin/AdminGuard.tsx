@@ -142,7 +142,7 @@ export default function AdminGuard({ children }: AdminGuardProps) {
                 لوحة تحكم إدارة نبض
               </h1>
               <p className="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed">
-                هذه اللوحة خاصة بمدير الموقع فقط للتحكم في الأسعار والخدمات والمستلزمات.
+                لوحة إدارة موقع نبض: متابعة الحجوزات والمواعيد، وإدارة الخدمات والمستلزمات، والإشعارات، وبيانات المرضى — الدخول للمشرف المعتمد فقط.
               </p>
             </div>
 
