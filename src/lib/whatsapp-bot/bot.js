@@ -4,7 +4,7 @@
 //  - Prices exactly as the site lists them, always flagged as indicative.
 //  - Never give a medical answer. Route to Ibrahim.
 //  - Never message a patient on the bot's own initiative: every send is a reply.
-import { SERVICES, HOURS, AREAS, PHONE_DISPLAY, SITE } from './config.js';
+import { HOURS, PHONE_DISPLAY } from './config.js';
 
 const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 
@@ -100,6 +100,14 @@ const T = {
     'واعرف إن من حقك كمريض تتعالج فورًا ومجانًا في أول 48 ساعة في أي مستشفى حكومي أو خاص في حالات الطوارئ، وده بقرار رئيس مجلس الوزراء رقم 1063 لسنة 2014.',
   ].join('\n'),
 
+  services: [
+    'الأسعار بتتراوح من 100 جنيه لحد 300 جنيه، وبتختلف حسب:',
+    'نوع الخدمة المطلوبة',
+    'المسافة لعنوان المريض',
+    'لو محتاجين مستلزمات طبية إضافية ولا لأ',
+    'قولنا الخدمة اللي محتاجها والعنوان، وهنقولك السعر بالظبط 🙏',
+  ].join('\n'),
+
   contact: [
     'تحت أمرك، ابعت سؤالك 🙏',
     'إحنا بنقدر نفيدك في أي استفسار طبي في حدود تخصصنا وخبرتنا في التمريض المنزلي. أما أي حاجة برّه نطاق تخصصنا، فبترجع للطبيب المعالج للمريض وهو الأقدر يحدد العلاج المناسب.',
@@ -124,23 +132,7 @@ const T = {
 };
 
 function servicesMessages() {
-  const head = 'الخدمات والأسعار (استرشادية، والسعر النهائي بيتحدد بعد ما نعرف الحالة):';
-  const lines = SERVICES.map((s) => `• ${s.name} — ${s.price}`);
-  const mid = `بنغطي ${AREAS}.`;
-  const tail = 'تحب تحجز؟ ابعت 2.';
-  const msgs = [];
-  let buf = head;
-  for (const line of lines) {
-    if ((buf + '\n' + line).length > 3500) {
-      msgs.push(buf);
-      buf = line;
-    } else {
-      buf += '\n' + line;
-    }
-  }
-  buf += '\n\n' + mid + '\n' + tail;
-  msgs.push(buf);
-  return msgs;
+  return [T.services];
 }
 
 const RE = {
