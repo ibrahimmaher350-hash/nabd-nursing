@@ -33,48 +33,64 @@ export default function AdminGuard({ children }: AdminGuardProps) {
   const [pinInput, setPinInput] = useState('')
   const [showPin, setShowPin] = useState(false)
   const [error, setError] = useState(false)
+  const [checking, setChecking] = useState(false)
   const [shake, setShake] = useState(false)
 
-  // Verify auth on mount
+  // Verify auth on mount — السيرفر هو المصدر الوحيد للحقيقة
   useEffect(() => {
-    try {
-      const auth = localStorage.getItem(AUTH_STORAGE_KEY)
-      if (auth === 'authenticated') {
-        setIsAuthenticated(true)
-      } else {
-        setIsAuthenticated(false)
-      }
-    } catch {
-      setIsAuthenticated(false)
+    let cancelled = false
+    fetch('/api/admin/session', { credentials: 'same-origin', cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d) => {
+        if (cancelled) return
+        const ok = Boolean(d?.authenticated)
+        try {
+          if (ok) localStorage.setItem(AUTH_STORAGE_KEY, 'authenticated')
+          else localStorage.removeItem(AUTH_STORAGE_KEY)
+        } catch {
+          // ignore storage errors
+        }
+        setIsAuthenticated(ok)
+      })
+      .catch(() => {
+        if (!cancelled) setIsAuthenticated(false)
+      })
+    return () => {
+      cancelled = true
     }
   }, [])
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(false)
-
-    const correctPin = settings.adminPin?.trim() || '2026'
     const entered = pinInput.trim()
+    if (!entered) {
+      setError(true)
+      return
+    }
 
-    // Accept custom admin PIN or owner phone as fallback
-    if (entered === correctPin || entered === '01001097896' || entered === '2026') {
-      // افتح جلسة موقعة على السيرفر (مطلوبة لإرسال الإشعارات)
-      void fetch('/api/admin/session', {
+    setChecking(true)
+    try {
+      const res = await fetch('/api/admin/session', {
         method: 'POST',
         credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pin: entered }),
-      }).catch(() => {})
+      })
+      if (!res.ok) throw new Error('unauthorized')
       try {
         localStorage.setItem(AUTH_STORAGE_KEY, 'authenticated')
       } catch {
         // Continue
       }
+      setPinInput('')
       setIsAuthenticated(true)
-    } else {
+    } catch {
       setError(true)
       setShake(true)
       setTimeout(() => setShake(false), 600)
+    } finally {
+      setChecking(false)
     }
   }
 
@@ -84,6 +100,7 @@ export default function AdminGuard({ children }: AdminGuardProps) {
     } catch {
       // Continue
     }
+    void fetch('/api/admin/session', { method: 'DELETE', credentials: 'same-origin' }).catch(() => {})
     setIsAuthenticated(false)
     setPinInput('')
   }
@@ -166,14 +183,12 @@ export default function AdminGuard({ children }: AdminGuardProps) {
                     )}
                   </button>
                 </div>
-                <p className="text-[10px] text-slate-500 mt-1.5 text-center">
-                  الرمز الافتراضي: 2026 (يمكنك تغييره من داخل اللوحة في أي وقت)
-                </p>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-navy-950 font-black text-sm shadow-gold transition-all active:scale-95 flex items-center justify-center gap-2"
+                disabled={checking}
+                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-600 hover:to-gold-700 text-navy-950 font-black text-sm shadow-gold transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <KeyIcon className="w-4 h-4" />
                 <span>دخول إلى لوحة التحكم 🚀</span>

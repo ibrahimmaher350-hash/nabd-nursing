@@ -147,8 +147,9 @@ export async function GET(request: NextRequest) {
           : (defaults.customProducts as unknown[] || []),
       }
 
+      const { adminPin: _omitPin, ...publicMerged } = merged as Record<string, unknown>
       return NextResponse.json(
-        { success: true, settings: merged, source: 'supabase' },
+        { success: true, settings: publicMerged, source: 'supabase' },
         { headers: NO_CACHE_HEADERS }
       )
     }
@@ -156,9 +157,10 @@ export async function GET(request: NextRequest) {
     // 3. Fallback to local file or defaults
     const local = getLocalSettings()
     const finalSettings = local ? { ...defaults, ...local } : defaults
+    const { adminPin: _omitPin2, ...publicFinal } = finalSettings as Record<string, unknown>
 
     return NextResponse.json(
-      { success: true, settings: finalSettings, source: 'fallback' },
+      { success: true, settings: publicFinal, source: 'fallback' },
       { headers: NO_CACHE_HEADERS }
     )
   } catch (err) {
