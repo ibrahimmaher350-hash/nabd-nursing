@@ -49,10 +49,33 @@ export async function GET(request) {
   const businessId = url.searchParams.get('business') || '1328029087055874';
   const out = { ok: false, steps: {} };
   try {
-    const wabaRes = await fetch(`${GRAPH}/${businessId}/owned_whatsapp_business_accounts?fields=id,name&access_token=${encodeURIComponent(token)}`);
-    const wabaJson = await wabaRes.json().catch(() => ({}));
-    out.steps.wabas = wabaJson;
-    const waba = (wabaJson.data || [])[0];
+    const appId = process.env.WA_APP_ID;
+    const appSecret = process.env.WA_APP_SECRET;
+    const dbg = await fetch(`${GRAPH}/debug_token?input_token=${encodeURIComponent(token)}&access_token=${encodeURIComponent(`${appId}|${appSecret}`)}`);
+    const dbgJson = await dbg.json().catch(() => ({}));
+    out.steps.debug = dbgJson;
+    const scopes = ((dbgJson.data || {}).granular_scopes || []);
+    const targets = [];
+    for (const sc of scopes) {
+      if (/whatsapp_business_(messaging|management)/.test(sc.scope || '')) {
+        for (const t of (sc.target_ids || [])) if (!targets.includes(String(t))) targets.push(String(t));
+      }
+    }
+    out.token_scopes = ((dbgJson.data || {}).scopes || []);
+    out.target_ids = targets;
+    let waba = null;
+    for (const t of targets) {
+      const r = await fetch(`${GRAPH}/${t}?fields=id,name&access_token=${encodeURIComponent(token)}`);
+      const j = await r.json().catch(() => ({}));
+      if (j && j.id && !j.error) { waba = { id: j.id, name: j.name || null }; break; }
+    }
+    if (!waba) {
+      const wabaRes = await fetch(`${GRAPH}/${businessId}/owned_whatsapp_business_accounts?fields=id,name&access_token=${encodeURIComponent(token)}`);
+      const wabaJson = await wabaRes.json().catch(() => ({}));
+      out.steps.wabas = wabaJson;
+      const first = (wabaJson.data || [])[0];
+      if (first) waba = { id: first.id, name: first.name || null };
+    }
     if (!waba) { out.error = 'no_waba_found'; return Response.json(out); }
     out.waba_id = waba.id;
     out.waba_name = waba.name || null;
