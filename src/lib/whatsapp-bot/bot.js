@@ -102,16 +102,6 @@ const T = {
     `ولو مستعجل كلمنا على ${PHONE_DISPLAY}.`,
   ].join('\n'),
 
-  fallback: [
-    'وصلتني رسالتك 🙏',
-    'هوصلها لمستر إبراهيم وهو يرد عليك.',
-    '',
-    'ولو عايز حاجة من دول اكتب الرقم:',
-    '1 - الخدمات والأسعار',
-    '2 - حجز زيارة',
-    '3 - حالة طارئة',
-  ].join('\n'),
-
   hours: [
     'الزيارات عندنا من 8 الصبح لحد 12 بالليل.',
     'والجمعة طوارئ بس.',
@@ -237,8 +227,10 @@ function handleMessage({ text, state = {}, now = new Date() }) {
     return { replies: [T.medical], escalate: { kind: 'medical', reason: raw }, nextStep: null };
   }
 
-  // 8. Anything else: nothing is lost, it goes to Ibrahim.
-  return { replies: [open ? T.fallback : T.away + '\n\n' + T.fallback], escalate: { kind: 'other', reason: raw }, nextStep: null };
+  // 8. Anything else: no automatic reply at all. It goes to Ibrahim and he
+  // answers it himself (his instruction: the bot never answers with words of
+  // its own, only with the approved texts above).
+  return { replies: [], escalate: { kind: 'other', reason: raw }, nextStep: null };
 }
 
 const KIND_LABEL = {
