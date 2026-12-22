@@ -123,14 +123,21 @@ export async function POST(request) {
             (msg.interactive && msg.interactive.button_reply && msg.interactive.button_reply.title) ||
             (msg.interactive && msg.interactive.list_reply && msg.interactive.list_reply.title) ||
             '';
-          if (!text) continue;
+          // A voice note gets its own fixed reply (Ibrahim's text); any other
+          // message without text is left alone.
+          const isVoice = msg.type === 'audio';
+          if (!text && !isVoice) continue;
 
           if (store.isHumanTaken(from)) {
             console.log('whatsapp_skipped_human_taken', from);
             continue;
           }
 
-          const result = handleMessage({ text, state: store.getState(from) });
+          const result = handleMessage({
+            text,
+            state: store.getState(from),
+            kind: isVoice ? 'audio' : 'text',
+          });
 
           for (const reply of result.replies) {
             try {

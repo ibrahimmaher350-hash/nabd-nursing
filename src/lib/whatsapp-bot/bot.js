@@ -100,6 +100,18 @@ const T = {
     'واعرف إن من حقك كمريض تتعالج فورًا ومجانًا في أول 48 ساعة في أي مستشفى حكومي أو خاص في حالات الطوارئ، وده بقرار رئيس مجلس الوزراء رقم 1063 لسنة 2014.',
   ].join('\n'),
 
+  contact: [
+    'تحت أمرك، ابعت سؤالك 🙏',
+    'إحنا بنقدر نفيدك في أي استفسار طبي في حدود تخصصنا وخبرتنا في التمريض المنزلي. أما أي حاجة برّه نطاق تخصصنا، فبترجع للطبيب المعالج للمريض وهو الأقدر يحدد العلاج المناسب.',
+    'ولو سؤالك مش مستعجل، هيوصلك الرد أول ما نفضى 🙏',
+  ].join('\n'),
+
+  voice: [
+    'آسفين، إحنا مش بنقدر نفتح أو نسمع أي رسالة صوتية أو ريكورد 🙏',
+    'ده بسبب انشغالنا الدايم في الزيارات والطوارئ، ومعندناش فرصة إننا نفتح الفويسات.',
+    'لو سمحت اكتبلنا اللي محتاجه في رسالة مكتوبة، وهنرد عليك في أقرب وقت.',
+  ].join('\n'),
+
   medical: [
     'السؤال ده محتاج مستر إبراهيم نفسه، وأنا مش هفتي في حاجة طبية.',
     'هوصل له رسالتك دلوقتي وهيرد عليك في أقرب وقت.',
@@ -153,13 +165,18 @@ const RE = {
  * Decide how the bot answers one inbound message.
  * @returns {{replies: string[], escalate: null|{kind:string, reason:string}, nextStep: string|null}}
  */
-function handleMessage({ text, state = {}, now = new Date() }) {
+function handleMessage({ text, state = {}, now = new Date(), kind = 'text' }) {
   const raw = String(text || '').trim();
   const n = norm(raw);
   const open = isOpen(now);
   const step = state && state.step;
 
   const esc = (kind, reason) => ({ replies: [], escalate: { kind, reason }, nextStep: null });
+
+  // A voice note is answered the same way at any time or day.
+  if (kind === 'audio') {
+    return { replies: [T.voice], escalate: null, nextStep: null };
+  }
 
   // 1. Emergency beats everything, including quiet hours.
   if (RE.emergency.test(n) || (step === 'await_intake' && RE.emergency.test(n))) {
@@ -205,7 +222,7 @@ function handleMessage({ text, state = {}, now = new Date() }) {
     return { replies: [T.booking], escalate: null, nextStep: 'await_intake' };
   }
   if (RE.menu4.test(n)) {
-    return { replies: [T.medical], escalate: { kind: 'question', reason: raw }, nextStep: null };
+    return { replies: [T.contact], escalate: { kind: 'question', reason: raw }, nextStep: null };
   }
 
   // 5. Thanks / closing.
