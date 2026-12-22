@@ -118,7 +118,7 @@ export function signupPage() {
         waba_id: session.waba_id || null,
         phone_number_id: session.phone_number_id || null,
         page_url: (window.__signupPageUrl || window.location.href.split('#')[0]),
-        mode: Number((new URLSearchParams(location.search).get('m') || '0'))
+        redirect_uri: location.origin + '/bot/connect'
       })
     }).then(function (r) {
       return r.text().then(function (t) {
@@ -130,7 +130,9 @@ export function signupPage() {
         log('تم الربط وتفعيل البوت.', 'ok');
         document.getElementById('doneCard').style.display = 'block';
       } else {
-        log('الربط محتاج خطوة كمان: ' + ((j && (j.error || (j.steps && JSON.stringify(j.steps)))) || 'خطأ غير معروف'), 'err');
+        var detail = '';
+        try { detail = j && j.steps ? ' — ' + JSON.stringify(j.steps) : ''; } catch (e) {}
+        log('الربط محتاج خطوة كمان: ' + ((j && j.error) || 'خطأ غير معروف') + detail, 'err');
         btn.disabled = false; posted = false; retryMode = true; btn.textContent = 'أعد المحاولة';
       }
     }).catch(function (e) {
@@ -143,23 +145,32 @@ export function signupPage() {
     if (!CONFIG_ID) return;
     if (retryMode) { retryMode = false; posted = false; maybeSubmit(); return; }
     btn.disabled = true;
-    log('بنفتح نافذة فيسبوك...', 'muted');
-    FB.login(function (response) {
-      if (response && response.authResponse && response.authResponse.code) {
-        authCode = response.authResponse.code;
-        log('تمت الموافقة على الصلاحيات.', 'ok');
-        setTimeout(maybeSubmit, 2500);
-      } else {
-        log('مفيش موافقة من فيسبوك. جرّب تاني.', 'err');
-        btn.disabled = false;
-      }
-    }, {
-      config_id: CONFIG_ID,
-      response_type: 'code',
-      override_default_response_type: true,
-      extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding' }
-    });
+    log('بنحوّلك على فيسبوك...', 'muted');
+    var redirect = location.origin + '/bot/connect';
+    var state = 'st' + Math.random().toString(36).slice(2, 10);
+    try { sessionStorage.setItem('es_state', state); } catch (e) {}
+    var url = 'https://www.facebook.com/v21.0/dialog/oauth'
+      + '?client_id=' + encodeURIComponent(APP_ID)
+      + '&config_id=' + encodeURIComponent(CONFIG_ID)
+      + '&response_type=code'
+      + '&override_default_response_type=true'
+      + '&extras=' + encodeURIComponent(JSON.stringify({ setup: {}, featureType: 'whatsapp_business_app_onboarding' }))
+      + '&redirect_uri=' + encodeURIComponent(redirect)
+      + '&state=' + encodeURIComponent(state);
+    location.href = url;
   });
+
+  // Coming back from the OAuth dialog with ?code=...
+  (function () {
+    var code = params.get('code');
+    if (!code) return;
+    authCode = code;
+    log('تمت الموافقة على الصلاحيات.', 'ok');
+    var err = params.get('error_description') || params.get('error');
+    if (err) { log('فيسبوك رجّع خطأ: ' + err, 'err'); return; }
+    setTimeout(maybeSubmit, 800);
+  })();
+
 })();
 </script>
 </body>

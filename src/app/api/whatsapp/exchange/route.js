@@ -75,8 +75,10 @@ export async function POST(request) {
     // A code is single-use: every wrong redirect_uri burns it. So try exactly ONE
     // candidate per code. Per Meta docs the ES (JS SDK) code is exchanged with NO
     // redirect_uri, so that is mode 0 and the default.
+    const givenRedirect = (body && typeof body.redirect_uri === 'string' && body.redirect_uri) ? body.redirect_uri : null;
     const modes = [];
-    modes.push(null);                       // 0: omit redirect_uri (Meta docs)
+    if (givenRedirect) modes.push(givenRedirect); // 0: exactly what the dialog used
+    else modes.push(null);                  // 0: omit redirect_uri (Meta docs)
     modes.push('');                         // 1: empty redirect_uri
     if (pageUrl) { try { const u = new URL(pageUrl); u.search = ''; u.hash = ''; modes.push(u.toString()); } catch {} }
     modes.push(`${origin}/bot/connect`);    // n: registered URI
