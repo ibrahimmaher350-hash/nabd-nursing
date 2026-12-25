@@ -134,14 +134,14 @@ export default function HeroSlider() {
                   </span>
 
                   {i === 0 ? (
-                    <h1 className="mt-4 text-[1.85rem] font-black leading-[1.35] tracking-tight sm:text-4xl lg:text-[3.15rem]">
+                    <h1 className="mt-4 text-[1.85rem] font-black !leading-[1.35] tracking-tight sm:text-4xl lg:text-[3.15rem]">
                       تمريض منزلي في دمياط
                       <span className="mt-1 block bg-gradient-to-r from-gold-300 via-gold-200 to-gold-400 bg-clip-text pb-1.5 text-transparent">
                         {slide.title} {slide.highlight}
                       </span>
                     </h1>
                   ) : (
-                    <p className="mt-4 text-[1.6rem] font-black leading-[1.38] tracking-tight sm:text-3xl lg:text-[2.6rem]">
+                    <p className="mt-4 text-[1.6rem] font-black !leading-[1.38] tracking-tight sm:text-3xl lg:text-[2.6rem]">
                       {slide.title}
                       <span className="mt-1 block bg-gradient-to-r from-gold-300 via-gold-200 to-gold-400 bg-clip-text pb-1.5 text-transparent">
                         {slide.highlight}
