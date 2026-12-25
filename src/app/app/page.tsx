@@ -174,7 +174,7 @@ export default function WaslAppDashboard() {
                         ⚠️ حساسية بنسلين
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-0.5">غيار جروح بسيطة وحقن · السنانية</p>
+                    <p className="text-xs text-slate-400 mt-0.5">غيار جروح بسيطة وحقن · مركز وبندر دمياط</p>
                   </div>
                 </div>
 
@@ -201,7 +201,7 @@ export default function WaslAppDashboard() {
                         مجدول 04:30 م
                       </span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-0.5">غيار جروح معقدة وقدم سكري · الشعراء</p>
+                    <p className="text-xs text-slate-400 mt-0.5">غيار جروح معقدة وقدم سكري · مركز وبندر دمياط</p>
                   </div>
                 </div>
 

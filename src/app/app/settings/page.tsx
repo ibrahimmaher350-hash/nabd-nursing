@@ -79,7 +79,7 @@ export default function AppSettingsPage() {
                 onChange={(e) => setBaseZone(e.target.value)}
                 className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white focus:outline-none"
               />
-              <p className="text-[10px] text-slate-500 mt-1">وسط البلد، السنانية، السيالة، الشعراء</p>
+              <p className="text-[10px] text-slate-500 mt-1">مركز وبندر دمياط</p>
             </div>
 
             <div>
@@ -92,7 +92,7 @@ export default function AppSettingsPage() {
                 onChange={(e) => setTravelFeeFar(Number(e.target.value))}
                 className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs text-white text-center focus:outline-none"
               />
-              <p className="text-[10px] text-slate-500 mt-1">دمياط الجديدة، رأس البر، كفر البطيخ</p>
+              <p className="text-[10px] text-slate-500 mt-1">المناطق الأبعد جغرافياً عن مركز وبندر دمياط</p>
             </div>
 
             <div>

@@ -6,7 +6,7 @@ const APP_ID = '1561467645887258';
 
 const HOURS = { startHour: 8, endHour: 24 }; // local Cairo time
 
-const AREAS = 'دمياط ومركزها (السيالة، شطا، غيط النصارى، وباقي مناطق دمياط)';
+const AREAS = 'مركز وبندر دمياط';
 
 const SERVICES = [
   { group: 'حقن', name: 'حقن عضل / وريد / تحت الجلد', price: '100 - 150 ج.م' },

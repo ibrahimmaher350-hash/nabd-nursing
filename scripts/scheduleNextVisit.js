@@ -28,7 +28,7 @@ async function run() {
     visit_type: 'nursing_care',
     start_at: startAt,
     end_at: endAt,
-    location: 'دمياط — حي الأعصر',
+    location: 'دمياط',
     notes: 'فحص ضغط وسكر وغيار جروح دوري معتمد',
     status: 'scheduled',
   };

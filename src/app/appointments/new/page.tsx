@@ -343,7 +343,7 @@ export default function NewAppointmentPage() {
                     <input
                       type="text"
                       required
-                      placeholder="مثال: الأعصر - شارع المحطة - عمارة 4 دور 2"
+                      placeholder="مثال: مركز وبندر دمياط - شارع المحطة - عمارة 4 دور 2"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
                       className="w-full pl-4 pr-10 py-3 bg-slate-50 rounded-xl border border-slate-200 text-sm font-bold placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#07132B]/20"

@@ -757,7 +757,7 @@ export default function BookingFlow({ defaultServiceId }: BookingFlowProps) {
               <input
                 id="city"
                 type="text"
-                placeholder="مثال: دمياط القديمة، دمياط الجديدة، رأس البر، كفر سعد"
+                placeholder="مثال: مركز وبندر دمياط"
                 {...register('city')}
                 className="nabd-input"
                 aria-required="true"

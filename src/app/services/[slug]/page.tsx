@@ -282,7 +282,7 @@ export default async function ServicePage({ params }: Props) {
                       </div>
                       <div className="bg-white/70 p-3 rounded-xl border border-slate-200/70">
                         <span className="font-bold text-navy-900 block mb-1">🚗 رسوم الانتقال للمناطق الأبعد:</span>
-                        <p className="text-slate-600">تضاف رسوم (50 - 100 ج) للزيارات الأبعد جغرافياً كدمياط الجديدة ورأس البر وكفر البطيخ.</p>
+                        <p className="text-slate-600">تضاف رسوم (50 - 100 ج) للزيارات الأبعد جغرافياً عن مركز وبندر دمياط.</p>
                       </div>
                     </div>
                   </div>
