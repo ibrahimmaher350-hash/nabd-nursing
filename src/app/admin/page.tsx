@@ -369,7 +369,7 @@ export default function AdminMasterPage() {
                             type="text"
                             value={currentPrice}
                             onChange={(e) => updateServiceOverride(service.id, { price: e.target.value })}
-                            placeholder="مثال: 150 ج.م أو حسب الحالة"
+                            placeholder="مثال: حسب الحالة"
                             className="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-xl px-3 py-1.5 text-xs text-white placeholder:text-slate-600 focus:outline-none"
                           />
                         </div>
@@ -474,9 +474,9 @@ export default function AdminMasterPage() {
               {/* VivaChek Pricing Form */}
               {(() => {
                 const vivaOverride = suppliesOverrides['vivachek-ino'] || {}
-                const currentPrice = vivaOverride.price ?? FEATURED_GLUCOSE_METER.price ?? '450 ج.م'
-                const currentOldPrice = vivaOverride.oldPrice ?? FEATURED_GLUCOSE_METER.oldPrice ?? '650 ج.م'
-                const currentBadge = vivaOverride.badge ?? FEATURED_GLUCOSE_METER.badge ?? 'الأكثر مبيعاً 🏆 | عرض خاص 450ج'
+                const currentPrice = vivaOverride.price ?? FEATURED_GLUCOSE_METER.price ?? ''
+                const currentOldPrice = vivaOverride.oldPrice ?? FEATURED_GLUCOSE_METER.oldPrice ?? ''
+                const currentBadge = vivaOverride.badge ?? FEATURED_GLUCOSE_METER.badge ?? 'الأكثر مبيعاً 🏆'
                 const inStock = vivaOverride.inStock !== undefined ? vivaOverride.inStock : true
                 const giftStrips = vivaOverride.giftStrips ?? '10 شرائط هدية مجانية'
 
@@ -491,7 +491,7 @@ export default function AdminMasterPage() {
                         type="text"
                         value={currentPrice}
                         onChange={(e) => updateSupplyOverride('vivachek-ino', { price: e.target.value })}
-                        placeholder="450 ج.م"
+                        placeholder="السعر"
                         className="w-full bg-navy-950 border border-gold-400/40 rounded-xl px-4 py-2.5 text-sm font-bold text-gold-300 focus:outline-none focus:border-gold-400"
                       />
                     </div>
@@ -505,7 +505,7 @@ export default function AdminMasterPage() {
                         type="text"
                         value={currentOldPrice}
                         onChange={(e) => updateSupplyOverride('vivachek-ino', { oldPrice: e.target.value })}
-                        placeholder="650 ج.م"
+                        placeholder="السعر قبل الخصم"
                         className="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-slate-300 focus:outline-none focus:border-gold-400"
                       />
                     </div>
@@ -519,7 +519,7 @@ export default function AdminMasterPage() {
                         type="text"
                         value={currentBadge}
                         onChange={(e) => updateSupplyOverride('vivachek-ino', { badge: e.target.value })}
-                        placeholder="الأكثر مبيعاً 🏆 | عرض خاص 250ج"
+                        placeholder="الأكثر مبيعاً 🏆"
                         className="w-full bg-navy-950 border border-white/15 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400"
                       />
                     </div>
@@ -627,7 +627,7 @@ export default function AdminMasterPage() {
                             type="text"
                             value={currentPrice}
                             onChange={(e) => updateSupplyOverride(item.id, { price: e.target.value })}
-                            placeholder="مثال: 650 ج.م"
+                            placeholder="مثال: السعر"
                             className="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none"
                           />
                         </div>
@@ -640,7 +640,7 @@ export default function AdminMasterPage() {
                             type="text"
                             value={currentOldPrice}
                             onChange={(e) => updateSupplyOverride(item.id, { oldPrice: e.target.value })}
-                            placeholder="مثال: 750 ج.م"
+                            placeholder="مثال: السعر قبل الخصم"
                             className="w-full bg-navy-950 border border-white/15 focus:border-gold-400 rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none"
                           />
                         </div>
@@ -1039,7 +1039,7 @@ export default function AdminMasterPage() {
                 type="text"
                 value={newProdPrice}
                 onChange={(e) => setNewProdPrice(e.target.value)}
-                placeholder="مثال: 550 ج.م"
+                placeholder="مثال: السعر"
                 className="w-full bg-navy-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
               />
             </div>

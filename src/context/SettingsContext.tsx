@@ -98,9 +98,9 @@ const defaultSettings: SiteSettings = {
   servicesOverrides: {},
   suppliesOverrides: {
     'vivachek-ino': {
-      price: '450 ج.م',
-      oldPrice: '650 ج.م',
-      priceNumber: 450,
+      price: '',
+      oldPrice: '',
+      priceNumber: 0,
       badge: 'الأكثر مبيعاً 🏆',
       inStock: true,
       giftStrips: '10 شرائط هدية مجانية',
