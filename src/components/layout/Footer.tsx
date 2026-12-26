@@ -196,7 +196,7 @@ export default function Footer() {
 
             <ul className="mb-4 space-y-1 text-[12px] leading-relaxed text-white/75">
               <li>الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</li>
-              <li>زيارات الطوارئ من 12:00 منتصف الليل حتى 7:00 صباحًا</li>
+              <li>زيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)</li>
               <li>واتساب 24 ساعة</li>
               <li>طوارئ تصلك في خلال ٥ دقايق</li>
             </ul>
