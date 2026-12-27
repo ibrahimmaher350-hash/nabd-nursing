@@ -33,9 +33,9 @@ const VISIT_TYPES = [
 ];
 
 const TIME_SLOTS = [
-  '09:00', '10:00', '11:00', '12:00', '13:00',
+  '08:00', '09:00', '10:00', '11:00', '12:00', '13:00',
   '14:00', '15:00', '16:00', '17:00', '18:00',
-  '19:00', '20:00', '21:00',
+  '19:00', '20:00', '21:00', '22:00', '23:00',
 ];
 
 export default function NewAppointmentPage() {
@@ -256,7 +256,7 @@ export default function NewAppointmentPage() {
 
               <div className="space-y-1.5">
                 <label className="block text-xs font-bold text-slate-800">
-                  3. التوقيت المناسب (9:00 ص - 9:00 م) *
+                  3. التوقيت المناسب (8:00 ص - 12:00 م) *
                 </label>
                 <div className="relative">
                   <select

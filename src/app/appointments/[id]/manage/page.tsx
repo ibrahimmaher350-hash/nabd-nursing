@@ -256,7 +256,7 @@ function ManageAppointmentContent({ params }: Props) {
           {/* Reschedule Inline Form */}
           {isRescheduling && (
             <form onSubmit={handleReschedule} className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 pt-3">
-              <h3 className="text-xs font-black text-slate-900">اختر موعداً جديداً (ساعات العمل 9:00 ص - 9:00 م):</h3>
+              <h3 className="text-xs font-black text-slate-900">اختر موعداً جديداً (ساعات العمل 8:00 ص - 12:00 م):</h3>
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="date"
@@ -271,7 +271,7 @@ function ManageAppointmentContent({ params }: Props) {
                   onChange={(e) => setNewTime(e.target.value)}
                   className="p-2.5 bg-white rounded-lg border border-slate-200 text-xs font-bold"
                 >
-                  {['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'].map((t) => (
+                  {['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00','22:00','23:00'].map((t) => (
                     <option key={t} value={t}>الساعة {t}</option>
                   ))}
                 </select>

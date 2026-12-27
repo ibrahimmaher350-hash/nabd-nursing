@@ -7,7 +7,7 @@ import { createEvent } from '@/lib/google/calendar';
 import { sendEmail, render24hReminderEmail } from '@/lib/email/resend';
 
 /**
- * ASSUMPTION: Working hours are 09:00 - 21:00 Cairo time.
+ * ASSUMPTION: Working hours are 08:00 - 24:00 Cairo time (official visits).
  * ASSUMPTION: Appointment default duration is 60 minutes.
  */
 function isWithinWorkingHours(dateIso: string): { valid: boolean; reason?: string } {
@@ -15,10 +15,10 @@ function isWithinWorkingHours(dateIso: string): { valid: boolean; reason?: strin
     const d = new Date(dateIso);
     const hourStr = d.toLocaleTimeString('en-US', { timeZone: 'Africa/Cairo', hour12: false, hour: '2-digit' });
     const hour = parseInt(hourStr, 10);
-    if (hour < 9 || hour >= 21) {
+    if (hour < 8) {
       return {
         valid: false,
-        reason: 'مواعيد العمل المتاحة في نبض هي من 9:00 صباحاً حتى 9:00 مساءً بتوقيت القاهرة',
+        reason: 'مواعيد العمل المتاحة في نبض هي من 8:00 صباحاً حتى 12:00 منتصف الليل بتوقيت القاهرة',
       };
     }
     return { valid: true };
