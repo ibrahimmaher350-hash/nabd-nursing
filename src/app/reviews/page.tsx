@@ -121,7 +121,7 @@ export default function ReviewsPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-xs transition"
               >
-                <span>تقييمات Google الرسمية ↗</span>
+                <span>قيّمنا على Google ↗</span>
               </a>
               <a
                 href={siteConfig.contact.whatsappUrl}

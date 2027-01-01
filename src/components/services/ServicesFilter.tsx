@@ -5,6 +5,7 @@
  */
 
 import { useState } from 'react'
+import { siteConfig } from '@/data/siteConfig'
 import Link from 'next/link'
 import { services, serviceCategories, type ServiceCategory } from '@/data/services'
 import { analytics } from '@/lib/analytics'
@@ -84,9 +85,12 @@ export default function ServicesFilter() {
 
               {/* Bottom Section: Price & Location */}
               <div className="relative z-10 w-full flex flex-col items-center gap-1 shrink-0 pt-0.5">
-                {service.priceRange && (
-                  <span dir="ltr" className="inline-block text-[10px] sm:text-[11px] font-black text-navy-950 bg-gold-50 border border-gold-300/80 px-2 py-0.5 rounded-lg shadow-2xs max-w-full whitespace-normal text-center leading-tight">
-                    {service.priceRange}
+                <span className="inline-block text-[10px] sm:text-[11px] font-black text-navy-950 bg-gold-50 border border-gold-300/80 px-2 py-0.5 rounded-lg shadow-2xs max-w-full whitespace-normal text-center leading-tight">
+                  {service.priceRange || `من ${siteConfig.facts.priceFrom} إلى ${siteConfig.facts.priceTo} جنيه — تُؤكد قبل الزيارة`}
+                </span>
+                {service.medicalWarning && (
+                  <span className="text-[9px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-md px-1.5 py-0.5">
+                    تحتاج توجيه طبيب
                   </span>
                 )}
                 <span className="text-[9.5px] sm:text-[10px] text-slate-500 font-bold group-hover:text-gold-700 transition-colors">
