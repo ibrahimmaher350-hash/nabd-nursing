@@ -7,6 +7,7 @@
 /* ─── Base ─────────────────────────────────────────────────── */
 @layer base {
   :root {
+    --font-cairo: 'Cairo';
     --navy-primary: #1B2B6B;
     --navy-dark: #0B122E;
     --gold-primary: #F59E0B;

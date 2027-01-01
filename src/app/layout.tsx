@@ -4,19 +4,9 @@
  */
 
 import type { Metadata, Viewport } from 'next'
-import { Cairo } from 'next/font/google'
 import './globals.css'
 import { nabdAreaServedSchema, nabdDescriptions, nabdFacts, nabdFounderLinks, nabdFounderSameAs, nabdOfficialLinks, nabdOfficialSameAs, siteConfig } from '@/data/siteConfig'
 import { activeServiceCatalog } from '@/data/services'
-
-// ── Cairo Font ────────────────────────────────────────────────
-const cairo = Cairo({
-  subsets: ['arabic', 'latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-cairo',
-  display: 'swap',
-  preload: true,
-})
 
 // ── Metadata ──────────────────────────────────────────────────
 export const metadata: Metadata = {
@@ -233,7 +223,6 @@ export default function RootLayout({
     <html
       lang="ar"
       dir="rtl"
-      className={cairo.variable}
       suppressHydrationWarning
     >
       <head>
@@ -309,6 +298,10 @@ export default function RootLayout({
         {/* Preconnect for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+        />
         <link rel="dns-prefetch" href="https://wa.me" />
       </head>
       <body className="font-cairo antialiased">
