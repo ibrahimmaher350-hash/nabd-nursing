@@ -277,7 +277,7 @@ export const firstAidDatabase: FirstAidItem[] = [
   },
   {
     "id": "stroke",
-    "title": "7. السكتة والدماغية (اختبار FAST)",
+    "title": "7. السكتة الدماغية (اختبار FAST)",
     "category": "medical_critical",
     "categoryName": "الجلطات والإغماء والسكر والباطنة",
     "severity": "critical",
@@ -2275,7 +2275,7 @@ export const firstAidDatabase: FirstAidItem[] = [
   },
   {
     "id": "stadium_injuries",
-    "title": "81. إصابات الملاعب وبلع اللسان الرياضي",
+    "title": "81. إصابات الملاعب وانسداد مجرى الهواء بارتخاء اللسان",
     "category": "trauma_bones",
     "categoryName": "الكسور وإصابات الرأس والعظام",
     "severity": "critical",
@@ -2283,7 +2283,7 @@ export const firstAidDatabase: FirstAidItem[] = [
       "اصابات الملاعب",
       "بلع لسانه في الماتش",
       "اصابة كورة",
-      "بلع اللسان في الملعب",
+      "انسداد مجرى الهواء بارتخاء اللسان في الملعب",
       "ارتطام اللعيبة"
     ],
     "summary": "إصابات الارتطام بالرأس أو الصدر بالملاعب تؤدي لارتخاء اللسان وغلق مجرى التنفس.",
