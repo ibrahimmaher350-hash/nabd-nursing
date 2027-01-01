@@ -51,7 +51,7 @@ export default function ContactPage() {
                 <span className="block">الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</span>
                 <span className="block">زيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)</span>
                 <span className="block">واتساب 24 ساعة</span>
-                <span className="block">طوارئ تصلك في خلال ٥ دقايق</span>
+                <span className="block">طوارئ تصلك في خلال 5 دقايق</span>
               </p>
             </div>
           </div>

@@ -93,7 +93,7 @@ export default function Header() {
                 نبض للتمريض المنزلي
               </span>
               <span className="hidden sm:inline-flex badge-navy text-[10px] py-0 px-2 font-bold whitespace-nowrap">
-                ٨ص–١٢م
+                8ص–12م
               </span>
             </Link>
 

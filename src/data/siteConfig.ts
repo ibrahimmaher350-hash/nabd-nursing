@@ -11,7 +11,7 @@ export const siteConfig = {
     shortName: 'نبض',
     tagline: 'رعايتك الصحية تبدأ من مكانك، ونحن أقرب إليك.',
     description:
-      'خدمات التمريض والرعاية الصحية المنزلية في دمياط ومحيطها',
+      'خدمات التمريض والرعاية الصحية المنزلية في مركز وبندر دمياط',
     url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nabd-nursing.vercel.app',
     locale: 'ar-EG',
     dir: 'rtl' as const,
@@ -28,6 +28,22 @@ export const siteConfig = {
     callUrl: 'tel:+201001097896',
     telegram: 'https://t.me/Ibrahim5k',
     email: null, // Not provided — do NOT invent
+  },
+
+  // ─── Verified facts (source of truth for every number on the site) ──
+  facts: {
+    successfulCases: 9853,
+    operatingSince: 2014,
+    homeNursingYears: 12,
+    satisfactionPercent: 98,
+    googleRating: '5.0',
+    googleReviewCount: 48,
+    priceFrom: 100,
+    priceTo: 300,
+    priceNote: 'الأسعار من 100 إلى 300 جنيه حسب الخدمة، وتُؤكَّد قبل الزيارة.',
+    officialVisits: 'الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل',
+    emergencies:
+      'الطوارئ 24 ساعة وتُنسَّق خارج المواعيد حسب الحالة والمنطقة عبر واتساب، والوصول خلال 5 دقائق في حالات الطوارئ فقط داخل نطاق الخدمة',
   },
 
   // ─── Location ────────────────────────────────────────────

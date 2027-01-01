@@ -165,7 +165,7 @@ const organizationSchema = {
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
+      opens: '08:00',
       closes: '23:59',
     },
   ],
@@ -210,10 +210,10 @@ const organizationSchema = {
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '5.0',
-    ratingCount: '28',
+    ratingCount: '48',
     bestRating: '5',
     worstRating: '1',
-    reviewCount: '28',
+    reviewCount: '48',
   },
   review: [
     {

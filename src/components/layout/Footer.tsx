@@ -198,7 +198,7 @@ export default function Footer() {
               <li>الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</li>
               <li>زيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)</li>
               <li>واتساب 24 ساعة</li>
-              <li>طوارئ تصلك في خلال ٥ دقايق</li>
+              <li>طوارئ تصلك في خلال 5 دقايق داخل النطاق</li>
             </ul>
 
             <div className="flex flex-col gap-2.5 mb-5">
@@ -221,7 +221,7 @@ export default function Footer() {
                 onClick={() => analytics.clickWhatsApp('footer')}
               >
                 <WhatsAppIcon />
-                <span>مراسلة إبراهيم عبر واتساب</span>
+                <span>مراسلة نبض عبر واتساب</span>
               </a>
 
               {/* Telegram */}
@@ -232,7 +232,7 @@ export default function Footer() {
                 className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-xs sm:text-sm font-semibold transition-colors"
               >
                 <TelegramIcon />
-                <span>تليجرام: t.me/Ibrahim5k</span>
+                <span>Telegram</span>
               </a>
             </div>
 

@@ -61,7 +61,7 @@ const features = [
 ]
 
 function useCounter(target: number, duration = 1600, start = false) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(target)
   useEffect(() => {
     if (!start) return
     const reduce =

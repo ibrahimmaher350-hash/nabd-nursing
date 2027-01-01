@@ -18,7 +18,13 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  html {
+  html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+html {
     font-family: var(--font-cairo), 'Cairo', system-ui, -apple-system, sans-serif;
     direction: rtl;
     scroll-behavior: smooth;
