@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
           </h2>
 
           <p className="section-subtitle mt-2">
-            شهادات وتجارب حقيقية نعتز بها من أهالينا الكرام، ونحرص دائماً على تقديم رعاية تمريضية آمنة ومعقمة داخل منازلكم في دمياط.
+            آراء وتجارب نعتز بها من أهالينا الكرام في مركز وبندر دمياط، مع 98% رضا و9,853 حالة نجاح.
           </p>
 
           {/* Aggregate Rating Badge */}
@@ -44,10 +44,10 @@ export default function TestimonialsSection() {
               ))}
             </div>
             <span className="text-xs sm:text-sm font-extrabold text-navy-800">
-              5.0 من 5.0
+              5.0
             </span>
             <span className="text-xs text-medical-muted">
-              (استناداً إلى {testimonialsData.length} تقييماً ورأياً)
+              (5.0 من 48 تقييمًا)
             </span>
           </div>
         </AnimatedSection>
@@ -81,8 +81,8 @@ export default function TestimonialsSection() {
                     <span className="block truncate text-[13px] font-bold text-navy-800">
                       {item.author}
                     </span>
-                    <span className="block text-[10px] text-slate-500">
-                      {item.source === 'google' ? 'تقييم موثق على جوجل' : 'من السوشيال ميديا'}
+                    <span className="block text-[10px] text-slate-600">
+                      {item.source === 'google' ? 'منشور على Google' : 'من السوشيال ميديا'}
                     </span>
                   </span>
                 </div>
@@ -94,7 +94,7 @@ export default function TestimonialsSection() {
           ))}
         </div>
 
-        <p className="mb-8 text-center text-[11px] font-bold text-slate-500 md:hidden">
+        <p className="mb-8 text-center text-[11px] font-bold text-slate-600 md:hidden">
           اسحب لليسار تشوف باقي الآراء ←
         </p>
 

@@ -52,6 +52,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/(admin|dashboard|settings|patients|appointments|app|login)/:path*',
+        destination: '/booking',
+        permanent: false,
+      },
+      {
+        source: '/(admin|dashboard|settings|patients|appointments|app|login)',
+        destination: '/booking',
+        permanent: false,
+      },
+      {
         source: '/google',
         destination: 'https://www.google.com/maps?cid=5325589470711852832',
         permanent: true,
@@ -80,6 +90,10 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+          { key: 'Content-Security-Policy-Report-Only', value: "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://www.gstatic.com https://apis.google.com; connect-src 'self' https: wss:; frame-src https://www.google.com https://www.facebook.com https://www.googletagmanager.com; worker-src 'self' blob:; manifest-src 'self'" },
           { key: 'X-XSS-Protection', value: '1; mode=block' },
           {
             key: 'Referrer-Policy',
@@ -95,18 +109,9 @@ const nextConfig = {
           },
         ],
       },
-      // 2. Override for Private & Internal admin/api/app/login routes: NEVER index
+      // API routes are never indexed.
       {
-        source: '/(admin|api|dashboard|settings|patients|appointments|app|login)/:path*',
-        headers: [
-          {
-            key: 'X-Robots-Tag',
-            value: 'noindex, nofollow, noarchive',
-          },
-        ],
-      },
-      {
-        source: '/login',
+        source: '/api/:path*',
         headers: [
           {
             key: 'X-Robots-Tag',

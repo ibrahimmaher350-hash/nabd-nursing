@@ -26,11 +26,11 @@ interface NavLinkItem {
 
 const navLinks: NavLinkItem[] = [
   { href: '/#services',      label: 'خدماتنا',              badge: null },
-  { href: '/reviews',        label: 'آراء العملاء',          badge: '5.0' },
+  { href: '/reviews',        label: 'آراء العملاء',          badge: null },
   { href: '/medical-guide',  label: 'الدليل الطبي',          badge: null },
   { href: '/about',         label: 'من نحن',               badge: null },
   { href: '/join-us',        label: 'انضم لفريقنا',          badge: null },
-  { href: 'https://nabdhomenursing.blogspot.com/', label: 'المدونة', badge: null, isExternal: true },
+  { href: '/blog', label: 'المدونة', badge: null },
   { href: '/contact',        label: 'تواصل معنا',            badge: null },
 ]
 
@@ -94,7 +94,7 @@ export default function Header() {
                 نبض للتمريض المنزلي
               </span>
               <span className="hidden sm:inline-flex badge-navy text-[10px] py-0 px-2 font-bold whitespace-nowrap">
-                ٨ص–١٢م
+                8 صباحًا–12 منتصف الليل
               </span>
             </Link>
 
@@ -135,18 +135,18 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-2.5">
               <a
                 href={getCallUrl()}
-                className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-extrabold text-navy-800 bg-slate-100 hover:bg-slate-200 px-3.5 py-2.5 rounded-full transition-all border border-slate-200"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs xl:text-sm font-extrabold text-navy-800 bg-slate-100 hover:bg-slate-200 px-3.5 py-2.5 rounded-full transition-all border border-slate-200"
                 onClick={() => analytics.clickCall('header')}
               >
                 <PhoneIcon className="w-4 h-4 text-gold-600" />
-                <span dir="ltr">{settings.phone}</span>
+                <span dir="ltr" className="whitespace-nowrap">{settings.phone}</span>
               </a>
 
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-black text-white bg-[#25D366] hover:bg-[#1ebe5d] px-5 py-2.5 rounded-full shadow-[0_4px_16px_rgba(37,211,102,0.32)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.42)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs xl:text-sm font-black text-white bg-[#128C4B] hover:bg-[#0F7A40] px-5 py-2.5 rounded-full shadow-[0_4px_16px_rgba(37,211,102,0.32)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.42)] hover:scale-[1.02] active:scale-[0.98] transition-all"
                 onClick={() => analytics.clickWhatsApp('header')}
               >
                 <span>احجز عبر واتساب</span>

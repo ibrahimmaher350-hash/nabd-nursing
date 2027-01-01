@@ -10,7 +10,8 @@ import { siteConfig } from '@/data/siteConfig'
 
 export const metadata: Metadata = {
   title: 'المدونة الصحية',
-  description: 'مقالات ونصائح صحية من مدونة نبض للتمريض المنزلي في دمياط.',
+  openGraph: { title: 'المدونة الصحية', description: siteConfig.descriptions.blog, url: siteConfig.officialLinks.blog, type: 'website' },
+  description: siteConfig.descriptions.blog,
   alternates: { canonical: 'https://nabd-nursing.vercel.app/blog' },
 }
 
@@ -48,22 +49,14 @@ export default async function BlogPage() {
                 المدونة الصحية
               </h1>
               <p className="text-white/70 text-base max-w-md mx-auto">
-                نصائح ومعلومات صحية مفيدة من مدونة نبض للتمريض المنزلي
+                {siteConfig.descriptions.blog}
               </p>
-              <a
-                href={siteConfig.social.blogger}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-4 text-gold-300 text-sm font-medium hover:text-gold-200 transition-colors"
-              >
-                زيارة المدونة الأصلية →
-              </a>
             </div>
           </div>
         </section>
 
         <BlogSection posts={posts} />
-      </main>
+      <p className="section-container pb-10 text-center text-sm text-slate-700">هذه المدونة الداخلية تعرض مقالات نبض الصحية، والأرشيف الأصلي متاح على <a className="font-bold text-navy-800 underline" href={siteConfig.officialLinks.blogger} target="_blank" rel="noopener noreferrer">أرشيف المدونة على Blogger</a>.</p></main>
       <Footer />
       <FloatingActions />
     </>

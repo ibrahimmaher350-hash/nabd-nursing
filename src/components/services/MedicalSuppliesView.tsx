@@ -34,33 +34,13 @@ export default function MedicalSuppliesView() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [showSpecs, setShowSpecs] = useState<boolean>(false)
   const [showBoxItems, setShowBoxItems] = useState<boolean>(true)
-  const { settings, getSupplyPrice, getSupplyOldPrice, getSupplyBadge, isSupplyInStock } = useSettings()
+  const { getSupplyPrice, getSupplyOldPrice, getSupplyBadge, isSupplyInStock } = useSettings()
 
   const featured = FEATURED_GLUCOSE_METER
   const featuredBadge = getSupplyBadge('vivachek-ino', featured.badge)
   const featuredInStock = isSupplyInStock('vivachek-ino', true)
 
-  const allSupplies = [
-    ...ADDITIONAL_MEDICAL_SUPPLIES,
-    ...(settings.customProducts || []).map((cp) => ({
-      id: cp.id,
-      name: cp.name,
-      nameEnglish: cp.name,
-      slug: cp.id,
-      category: cp.category as any,
-      categoryName: cp.categoryName,
-      price: cp.price,
-      priceNumber: parseInt(cp.price) || 0,
-      oldPrice: cp.oldPrice,
-      badge: cp.badge,
-      image: cp.image || '/og-image.jpg',
-      shortDesc: cp.shortDesc,
-      features: [],
-      specifications: [],
-      inTheBox: [],
-      whatsappText: `السلام عليكم، محتاج اطلب ${cp.name} من نبض بدمياط.`,
-    })),
-  ]
+  const allSupplies = ADDITIONAL_MEDICAL_SUPPLIES
 
   const filteredSupplies =
     selectedCategory === 'all'
@@ -68,7 +48,7 @@ export default function MedicalSuppliesView() {
       : allSupplies.filter((item) => item.category === selectedCategory)
 
   const getWhatsAppOrderUrl = (message: string) => {
-    const cleanPhone = (settings.whatsapp || siteConfig.contact.whatsapp).replace(/[^0-9]/g, '')
+    const cleanPhone = siteConfig.contact.whatsapp.replace(/[^0-9]/g, '')
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`
   }
 
@@ -91,7 +71,7 @@ export default function MedicalSuppliesView() {
           </div>
           <div className="flex items-center gap-2">
             <span className="bg-white/20 px-2.5 py-0.5 rounded-full text-xs font-bold">
-              توصيل لجميع مناطق دمياط 🚚
+              توصيل لمركز وبندر دمياط 🚚
             </span>
             <span className="bg-gold-400 text-navy-950 px-2.5 py-0.5 rounded-full text-xs font-black">
               مع 10 شرائط هدية 🎁
@@ -124,7 +104,7 @@ export default function MedicalSuppliesView() {
                   {/* Warranty Badge */}
                   <div className="absolute bottom-3 end-3">
                     <span className="bg-navy-900/90 text-gold-300 text-[10px] font-bold px-2.5 py-1 rounded-xl shadow backdrop-blur-sm">
-                      ضمان 5 سنوات 🛡️
+                      الضمان وفق الكارت المرفق 🛡️
                     </span>
                   </div>
                 </div>
@@ -142,7 +122,7 @@ export default function MedicalSuppliesView() {
                 <div className="p-3 rounded-2xl bg-white border border-emerald-200/80 shadow-sm">
                   <TruckIcon className="w-5 h-5 text-emerald-600 mx-auto mb-1" />
                   <p className="font-bold text-navy-800">توصيل لحد باب بيتك</p>
-                  <p className="text-[10px] text-medical-muted">داخل دمياط ومحيطها</p>
+                  <p className="text-[10px] text-medical-muted">داخل مركز وبندر دمياط</p>
                 </div>
                 <div className="p-3 rounded-2xl bg-white border border-emerald-200/80 shadow-sm">
                   <ShieldCheckIcon className="w-5 h-5 text-gold-500 mx-auto mb-1" />
@@ -238,7 +218,7 @@ export default function MedicalSuppliesView() {
                 >
                   <span className="flex items-center gap-2">
                     <ClockIcon className="w-4 h-4 text-navy-600" />
-                    <span>المواصفات الفنية والاعتمادات الدولية (FDA / CE)</span>
+                    <span>المواصفات الفنية وفق مستندات المنتج</span>
                   </span>
                   {showSpecs ? (
                     <ChevronUpIcon className="w-4 h-4 text-slate-500" />
@@ -291,7 +271,7 @@ export default function MedicalSuppliesView() {
 
                   <SocialShareButton
                     title="جهاز قياس السكر في الدم فيفا تشيك (VivaChek Ino)"
-                    description="سهولة في الاستخدام بدون ألم 💯 ونتائج مضمونة وسريعة خلال 5 ثوانٍ فقط!"
+                    description="سهولة في الاستخدام ونتيجة سريعة وفق تعليمات الشركة المصنعة."
                     url="/services/medical-supplies#vivachek-ino"
                     image="/vivachek.png"
                     variant="button"
@@ -304,10 +284,10 @@ export default function MedicalSuppliesView() {
                       'تنبيهات عند انتهاء صلاحية شرائط الاختبار 📥',
                       'خاصية تصنيف الفحص قبل أو بعد الوجبات 🍽️',
                       'منامس للمنزل ولأطقم التمريض لفحص سكر الدم الطارئ 👨‍⚕️',
-                      'ضمان 5 سنوات معتمد وشهادات FDA و CE 🛡️',
+                      'ضمان واعتمادات وفق مستندات الشركة المصنعة المرفقة 🛡️',
                     ]}
                     priceTag="مع 10 شرائط هدية وقلم وخز متطور وإبر 🎁"
-                    deliveryNote="توصيل منزلي سريع لجميع مناطق دمياط مع شرح وتدريب عملي مجاني على الاستخدام بواسطة ممرض نبض."
+                    deliveryNote="توصيل منزلي سريع لمركز وبندر دمياط مع شرح وتدريب عملي مجاني على الاستخدام بواسطة ممرض نبض."
                     analyticsContext="vivachek_hero_share"
                   />
                 </div>
@@ -426,7 +406,7 @@ export default function MedicalSuppliesView() {
                       className="w-8 h-8"
                       detailsList={item.features.map((f) => `${f.title}: ${f.desc}`)}
                       priceTag="" 
-                      deliveryNote="توصيل منزلي سريع لجميع مناطق دمياط مع ممرض متخصص."
+                      deliveryNote="توصيل منزلي سريع لمركز وبندر دمياط مع ممرض متخصص."
                       analyticsContext={`catalog_${item.id}`}
                     />
                     {inStock ? (

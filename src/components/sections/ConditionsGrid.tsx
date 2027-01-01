@@ -73,7 +73,7 @@ const conditions: Condition[] = [
     title: 'أنبوب تغذية (رايل)',
     points: ['تركيب أنبوب التغذية', 'تغييره في موعده', 'تعليم طريقة التغذية'],
     serviceSlug: 'feeding-tube',
-    serviceName: 'تركيب أنبوب التغذية المعدية',
+    serviceName: 'تركيب أنبوب التغذية المعدية (الرايل)',
   },
 ]
 

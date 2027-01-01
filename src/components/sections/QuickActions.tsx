@@ -35,7 +35,7 @@ export default function QuickActions() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => analytics.startBooking('quick_action', 'general')}
+            onClick={() => analytics.clickWhatsApp('quick_action', 'general')}
             className="group relative bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 lg:p-6 border border-slate-200/80 shadow-[0_4px_16px_rgba(11,27,61,0.05)] hover:shadow-[0_12px_30px_rgba(11,27,61,0.12)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between overflow-hidden"
           >
             <div className="flex items-center justify-between mb-3 sm:mb-4">
@@ -50,7 +50,7 @@ export default function QuickActions() {
               <h3 className="text-xs sm:text-sm lg:text-base font-extrabold text-navy-900 group-hover:text-gold-600 transition-colors leading-snug">
                 احجز ممرضاً لمنزلك
               </h3>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">
+              <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
                 حدد موعدك والخدمة ونصل إليك في منزلك
               </p>
             </div>
@@ -76,7 +76,7 @@ export default function QuickActions() {
               <h3 className="text-xs sm:text-sm lg:text-base font-extrabold text-navy-900 group-hover:text-emerald-600 transition-colors leading-snug">
                 تواصل عبر واتساب
               </h3>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">
+              <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
                 محادثة مباشرة مع الممرض المناوب
               </p>
             </div>
@@ -93,14 +93,14 @@ export default function QuickActions() {
                 <PhoneIcon className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <span className="text-[10px] sm:text-[11px] font-bold text-amber-700 bg-amber-50 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">
-                ٨ص–١٢م
+                طوارئ 24 ساعة
               </span>
             </div>
             <div>
               <h3 className="text-xs sm:text-sm lg:text-base font-extrabold text-navy-900 group-hover:text-amber-600 transition-colors leading-snug">
                 اتصل بنا مباشرة
               </h3>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed" dir="ltr">
+              <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed" dir="ltr">
                 {settings.phone}
               </p>
             </div>
@@ -123,7 +123,7 @@ export default function QuickActions() {
               <h3 className="text-xs sm:text-sm lg:text-base font-extrabold text-navy-900 group-hover:text-sky-600 transition-colors leading-snug">
                 جميع خدماتنا الطبية
               </h3>
-              <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">
+              <p className="text-[11px] sm:text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
                 استعرض تفاصيل جميع الخدمات
               </p>
             </div>

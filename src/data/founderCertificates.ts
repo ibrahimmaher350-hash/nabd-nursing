@@ -37,6 +37,6 @@ export const founderCertificates: FounderCertificate[] = [
   { group: 'الصحة العامة والمجتمعية', name: 'مقدمة في الصحة الواحدة', issuer: 'FAO Virtual Learning Centers', date: 'ديسمبر 2026' },
 
   // التعليم المستمر
-  { group: 'التعليم المستمر', name: 'برنامج التعليم المستمر Diabetes Is Primary', issuer: 'American Diabetes Association', date: '٣٫٥ ساعة معتمدة من ANCC/COP' },
-  { group: 'التعليم المستمر', name: 'شهادة حضور: العلاج بالفصد في الطب العربي', issuer: 'د. أحمد رؤوف', date: 'يوليو ٢٠٢٤' },
+  { group: 'التعليم المستمر', name: 'برنامج التعليم المستمر Diabetes Is Primary', issuer: 'American Diabetes Association', date: '3.5 ساعة معتمدة من ANCC/COP' },
+  { group: 'التعليم المستمر', name: 'شهادة حضور: العلاج بالفصد في الطب العربي', issuer: 'د. أحمد رؤوف', date: 'يوليو 2024' },
 ]

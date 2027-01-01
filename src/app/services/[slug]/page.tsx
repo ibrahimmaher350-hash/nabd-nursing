@@ -16,7 +16,7 @@ import { getOffersForService } from '@/data/offers'
 import ServiceOfferBanner from '@/components/ui/ServiceOfferBanner'
 import MedicalSuppliesView from '@/components/services/MedicalSuppliesView'
 import SocialShareButton from '@/components/ui/SocialShareButton'
-import { siteConfig, getWhatsAppUrl } from '@/data/siteConfig'
+import { nabdAreaServedSchema, siteConfig, getWhatsAppUrl } from '@/data/siteConfig'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -84,9 +84,9 @@ export default async function ServicePage({ params }: Props) {
       '@type': 'LocalBusiness',
       name: siteConfig.brand.name,
       telephone: siteConfig.contact.phoneE164,
-      areaServed: 'دمياط، مصر',
+      areaServed: nabdAreaServedSchema,
     },
-    areaServed: 'دمياط، مصر',
+    areaServed: nabdAreaServedSchema,
     serviceType: service.category,
   }
 
@@ -197,7 +197,7 @@ export default async function ServicePage({ params }: Props) {
                   buttonText="مشاركة الخدمة 📢"
                   className="bg-white/10 hover:bg-white/20 text-white border-white/30 px-6 py-3.5 w-full sm:w-auto"
                   detailsList={service.whatWeOffer}
-                  deliveryNote="رعاية وتمريض منزلي باهتمام وأمان داخل دمياط."
+                  deliveryNote="رعاية تمريضية منزلية موثوقة في مركز وبندر دمياط، محافظة دمياط، جمهورية مصر العربية."
                   analyticsContext={`service_${slug}`}
                 />
               </div>

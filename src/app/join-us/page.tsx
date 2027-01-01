@@ -136,14 +136,14 @@ export default function JoinUsPage() {
               </p>
 
               <p className="text-sm text-slate-600 leading-relaxed pt-4 border-t border-slate-100">
-                📤 ولو تعرف حد تمريض حكومي معتمد بيدور على فرصة زي دي، ابعتله{' '}
+                📤 ولو تعرف حد تمريض حكومي مؤهل بيدور على فرصة زي دي، ابعتله{' '}
                 <a
                   href={FORM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-navy-700 font-bold underline hover:text-navy-900"
                 >
-                  اللينك ده
+                  رابط نموذج التقديم للانضمام إلى فريق نبض
                 </a>
                 .
               </p>
@@ -160,7 +160,7 @@ export default function JoinUsPage() {
 
           </div>
         </div>
-      </main>
+      <p className="section-container pb-10 text-center text-sm text-slate-700">بإرسال نموذج التقديم فأنت توافق على استخدام بياناتك لمراجعة طلب الانضمام والتواصل معك، وفق <a className="font-bold text-navy-800 underline" href="/privacy-policy">سياسة الخصوصية</a>. لا ترسل بيانات مرضى أو معلومات طبية حساسة في النموذج.</p></main>
 
       <Footer />
       <FloatingActions />

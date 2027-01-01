@@ -42,10 +42,10 @@ const slides: Slide[] = [
   {
     badge: 'مواعيد واضحة قبل الحجز',
     title: 'زيارات رسمية',
-    highlight: 'وطوارئ ٢٤ ساعة',
+    highlight: 'وطوارئ 24 ساعة',
     subtitle:
-      'الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، وزيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط). الحجز والتأكيد على نفس رقم الواتساب بدون نماذج طويلة.',
-    chips: ['دمياط والمناطق المحيطة', 'تأكيد الموعد على واتساب', 'متابعة بعد الزيارة'],
+      'الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل، وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة. نخدم مركز وبندر دمياط، وتصل خدمة الطوارئ خلال 5 دقائق داخل منطقة الخدمة.',
+    chips: ['مركز وبندر دمياط', '9,853 حالة نجاح', 'خبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي'],
   },
 ]
 
@@ -134,14 +134,14 @@ export default function HeroSlider() {
                   </span>
 
                   {i === 0 ? (
-                    <h1 className="mt-4 text-[1.85rem] font-black !leading-[1.35] tracking-tight sm:text-4xl lg:text-[3.15rem]">
+                    <h1 className="mt-4 text-[1.85rem] font-black !leading-[1.5] tracking-tight sm:text-4xl lg:text-[3.15rem]">
                       تمريض منزلي في دمياط
                       <span className="mt-1 block bg-gradient-to-r from-gold-300 via-gold-200 to-gold-400 bg-clip-text pb-1.5 text-transparent">
                         {slide.title} {slide.highlight}
                       </span>
                     </h1>
                   ) : (
-                    <p className="mt-4 text-[1.6rem] font-black !leading-[1.38] tracking-tight sm:text-3xl lg:text-[2.6rem]">
+                    <p className="mt-4 text-[1.6rem] font-black !leading-[1.5] tracking-tight sm:text-3xl lg:text-[2.6rem]">
                       {slide.title}
                       <span className="mt-1 block bg-gradient-to-r from-gold-300 via-gold-200 to-gold-400 bg-clip-text pb-1.5 text-transparent">
                         {slide.highlight}
@@ -171,19 +171,12 @@ export default function HeroSlider() {
               <ul className="mt-6 space-y-1.5 rounded-2xl border border-white/15 bg-white/5 px-3.5 py-3 text-[12px] leading-relaxed text-white/90 sm:text-[13px]">
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-400">•</span>
-                  <span>الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</span>
+                  <span>الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل، وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة</span>
                 </li>
+                
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-400">•</span>
-                  <span>زيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-0.5 text-gold-400">•</span>
-                  <span>واتساب 24 ساعة</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="mt-0.5 text-gold-400">•</span>
-                  <span>طوارئ تصلك في خلال ٥ دقايق</span>
+                  <span>نخدم مركز وبندر دمياط، وتصل خدمة الطوارئ خلال 5 دقائق داخل منطقة الخدمة</span>
                 </li>
               </ul>
 
@@ -215,14 +208,14 @@ export default function HeroSlider() {
           </div>
 
           {/* أزرار التنقل */}
-          <div className="absolute bottom-5 start-5 z-20 flex items-center gap-2 sm:bottom-8 sm:start-8">
+          <div className="absolute bottom-5 start-5 z-30 flex items-center gap-2 sm:bottom-8 sm:start-8">
             <div className="ms-0.5 flex items-center">
               {slides.map((slide, i) => (
                 <button
                   key={slide.badge}
                   type="button"
                   onClick={() => go(i)}
-                  aria-label={`الشريحة ${i + 1}`}
+                  aria-label={`عرض الشريحة ${i + 1} من ${slides.length}: ${slide.badge}`}
                   aria-current={i === index}
                   className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-white/10"
                 >
@@ -245,7 +238,7 @@ export default function HeroSlider() {
 }
 
 /**
- * أربع كروت خدمات بتتبدل واحدة ورا التانية كل ٣.٥ ثانية، وبتلف على كل الخدمات
+ * أربع كروت خدمات بتتبدل واحدة ورا التانية كل 3.5 ثانية، وبتلف على كل الخدمات
  */
 const CARD_COUNT = 4
 
@@ -274,7 +267,7 @@ function RotatingServices() {
     return () => query.removeEventListener('change', apply)
   }, [])
 
-  // تبديل كارت واحد كل ٣.٥ ثانية بترتيب متتابع، ولفة على كل الخدمات
+  // تبديل كارت واحد كل 3.5 ثانية بترتيب متتابع، ولفة على كل الخدمات
   useEffect(() => {
     if (reduced || paused || pool.length <= CARD_COUNT) return
     const timer = setInterval(() => {
@@ -312,7 +305,7 @@ function RotatingServices() {
 
   return (
     <div
-      className="relative z-20 mt-4 grid grid-cols-2 gap-2.5 sm:-mt-10 sm:grid-cols-4 sm:gap-3"
+      className="relative z-10 mt-4 grid grid-cols-2 gap-2.5 sm:-mt-10 sm:grid-cols-4 sm:gap-3"
       onMouseEnter={pause}
       onMouseLeave={resume}
       onTouchStart={pause}

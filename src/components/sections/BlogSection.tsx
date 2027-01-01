@@ -9,7 +9,7 @@ import { ArrowLeftIcon } from '@heroicons/react/24/outline'
 
 function BlogCard({ post }: { post: BlogPost }) {
   const date = post.publishedAt
-    ? new Intl.DateTimeFormat('ar-EG', {
+    ? new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
@@ -110,7 +110,7 @@ export default function BlogSection({ posts, loading = false }: BlogSectionProps
             مقالات صحية من مدونة نبض
           </h2>
           <p className="section-subtitle">
-            نصائح ومعلومات صحية مفيدة لك ولعائلتك
+            {siteConfig.descriptions.blog}
           </p>
         </div>
 
@@ -124,13 +124,11 @@ export default function BlogSection({ posts, loading = false }: BlogSectionProps
         {/* CTA to blog */}
         <div className="text-center mt-8">
           <a
-            href={siteConfig.social.blogger}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={siteConfig.officialLinks.blog}
             className="btn-secondary inline-flex items-center gap-2"
             onClick={() => analytics.blogClick()}
           >
-            زيارة المدونة الصحية
+            تصفح المدونة الصحية الداخلية
             <ArrowLeftIcon className="w-4 h-4 rtl:rotate-180" aria-hidden="true" />
           </a>
         </div>

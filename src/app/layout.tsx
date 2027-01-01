@@ -6,7 +6,8 @@
 import type { Metadata, Viewport } from 'next'
 import { Cairo } from 'next/font/google'
 import './globals.css'
-import { siteConfig } from '@/data/siteConfig'
+import { nabdAreaServedSchema, nabdDescriptions, nabdFacts, nabdFounderLinks, nabdFounderSameAs, nabdOfficialLinks, nabdOfficialSameAs, siteConfig } from '@/data/siteConfig'
+import { activeServiceCatalog } from '@/data/services'
 
 // ── Cairo Font ────────────────────────────────────────────────
 const cairo = Cairo({
@@ -119,7 +120,7 @@ const organizationSchema = {
   '@id': `${SITE_URL}/#organization`,
   name: siteConfig.brand.name,
   alternateName: ['نبض', 'Nabd Nursing', 'نبض للتمريض المنزلي بدمياط'],
-  description: siteConfig.brand.description,
+  description: nabdDescriptions.long,
   url: SITE_URL,
   logo: {
     '@type': 'ImageObject',
@@ -133,8 +134,8 @@ const organizationSchema = {
   paymentAccepted: 'Cash, Vodafone Cash, InstaPay',
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'دمياط',
-    addressRegion: 'دمياط',
+    addressLocality: 'مركز وبندر دمياط',
+    addressRegion: 'محافظة دمياط',
     addressCountry: 'EG',
   },
   geo: {
@@ -143,30 +144,14 @@ const organizationSchema = {
     longitude: 31.8133,
   },
   hasMap: siteConfig.social.googleBusiness,
-  areaServed: [
-    {
-      '@type': 'City',
-      name: 'دمياط',
-      containedInPlace: {
-        '@type': 'Country',
-        name: 'مصر',
-      },
-    },
-    {
-      '@type': 'AdministrativeArea',
-      name: 'محافظة دمياط',
-    },
-    ...siteConfig.location.serviceAreas.map((area) => ({
-      '@type': 'Place' as const,
-      name: `${area}، دمياط`,
-    })),
-  ],
+  areaServed: nabdAreaServedSchema,
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59',
+      opens: '08:00',
+      closes: '00:00',
+      description: `${nabdFacts.hours} ${nabdFacts.coverage}`,
     },
   ],
   medicalSpecialty: [
@@ -175,45 +160,19 @@ const organizationSchema = {
     'PrimaryCare',
     'Geriatric',
   ],
-  availableService: [
-    {
-      '@type': 'MedicalProcedure',
-      name: 'تركيب وتغيير القسطرة البولية بالمنزل',
-      procedureType: 'NoninvasiveProcedure',
-    },
-    {
-      '@type': 'MedicalProcedure',
-      name: 'تركيب المحاليل الوريدية والكانيولا',
-      procedureType: 'NoninvasiveProcedure',
-    },
-    {
-      '@type': 'MedicalProcedure',
-      name: 'غيار الجروح والحروق وقرح الفراش',
-      procedureType: 'NoninvasiveProcedure',
-    },
-    {
-      '@type': 'MedicalProcedure',
-      name: 'تركيب أنبوبة التغذية المعوية (الرايل)',
-      procedureType: 'NoninvasiveProcedure',
-    },
-    {
-      '@type': 'MedicalProcedure',
-      name: 'سحب عينات التحاليل الطبية من المنزل',
-      procedureType: 'DiagnosticProcedure',
-    },
-    {
-      '@type': 'MedicalProcedure',
-      name: 'إعطاء كافة أنواع الحقن المنزلية',
-      procedureType: 'NoninvasiveProcedure',
-    },
-  ],
+  availableService: activeServiceCatalog.map((service) => ({
+    '@type': 'MedicalProcedure',
+    name: service.name,
+    description: service.shortDescription,
+    url: `${SITE_URL}${service.url}`,
+  })),
   aggregateRating: {
     '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    ratingCount: '28',
+    ratingValue: nabdFacts.ratingValue,
+    ratingCount: String(nabdFacts.ratingCount),
     bestRating: '5',
     worstRating: '1',
-    reviewCount: '28',
+    reviewCount: String(nabdFacts.ratingCount),
   },
   review: [
     {
@@ -226,26 +185,20 @@ const organizationSchema = {
       '@type': 'Review',
       reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
       author: { '@type': 'Person', name: 'أحمد السيد' },
-      reviewBody: 'الاستجابة فورية والخدمة بجودة عالية داخل دمياط.',
+      reviewBody: 'الاستجابة سريعة والخدمة بجودة عالية داخل مركز وبندر دمياط.',
     },
   ],
   founder: {
     '@type': 'Person',
     name: 'إبراهيم ماهر',
-    jobTitle: 'المشرف العام وأخصائي التمريض والرعاية الصحية المنزلية',
+    jobTitle: 'مؤسس نبض للتمريض المنزلي وأخصائي التمريض والرعاية الصحية المنزلية',
+    description: 'خبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي. خبرة في تمريض الحالات الحرجة والطوارئ، و12 عامًا من الخبرة في التمريض المنزلي.',
+    knowsAbout: ['تمريض الحالات الحرجة', 'تمريض الطوارئ', 'التمريض المنزلي'],
     telephone: siteConfig.contact.phoneE164,
+    url: nabdFounderLinks.portfolio,
+    sameAs: [...nabdFounderSameAs],
   },
-  sameAs: [
-    siteConfig.social.facebook,
-    siteConfig.social.facebookProfile,
-    siteConfig.social.facebookGroup,
-    siteConfig.social.linkedin,
-    siteConfig.social.blogger,
-    siteConfig.social.googleBusiness,
-    siteConfig.social.googleReviews,
-    siteConfig.social.cezmaStore,
-    siteConfig.social.telegram,
-  ],
+  sameAs: [...nabdOfficialSameAs],
 }
 
 const websiteSchema = {
@@ -254,7 +207,7 @@ const websiteSchema = {
   '@id': `${SITE_URL}/#website`,
   name: siteConfig.brand.name,
   url: SITE_URL,
-  inLanguage: 'ar-EG',
+  inLanguage: 'ar-EG-u-nu-latn',
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -269,7 +222,6 @@ const websiteSchema = {
 import { SettingsProvider } from '@/context/SettingsContext'
 import MetaPixel from '@/components/analytics/MetaPixel'
 import PwaInstall from '@/components/pwa/PwaInstall'
-import { AuthProvider } from '@/lib/auth/useAuthStore'
 
 // ── Root Layout ───────────────────────────────────────────────
 export default function RootLayout({
@@ -338,8 +290,8 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_FB_APP_ID && (
           <meta property="fb:app_id" content={process.env.NEXT_PUBLIC_FB_APP_ID} />
         )}
-        <meta property="article:author" content="https://www.facebook.com/profile.php?id=61593884400330" />
-        <meta property="article:publisher" content="https://www.facebook.com/profile.php?id=61593884400330" />
+        <meta property="article:author" content={nabdFounderLinks.facebook} />
+        <meta property="article:publisher" content={nabdOfficialLinks.facebookPage} />
         <meta property="og:locale" content="ar_EG" />
         <meta property="og:site_name" content="نبض للتمريض المنزلي — دمياط" />
         <meta property="og:type" content="website" />
@@ -358,16 +310,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://wa.me" />
-        <link rel="dns-prefetch" href="https://script.google.com" />
       </head>
       <body className="font-cairo antialiased">
         <MetaPixel />
         <PwaInstall />
-        <SettingsProvider>
-          <AuthProvider>
-            {children}
-          </AuthProvider>
-        </SettingsProvider>
+        <SettingsProvider>{children}</SettingsProvider>
       </body>
     </html>
   )

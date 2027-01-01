@@ -6,12 +6,11 @@ import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import ServicesFilter from '@/components/services/ServicesFilter'
 import { siteConfig } from '@/data/siteConfig'
-import { pricingPolicy } from '@/data/services'
+import { activeServiceCatalog, pricingPolicy } from '@/data/services'
 
 export const metadata: Metadata = {
   title: 'خدمات التمريض المنزلي — مركز وبندر دمياط',
-  description:
-    'خدمات التمريض المنزلي بمركز وبندر دمياط: حقن، محاليل، غيار جروح، قسطرة بولية، رايل، وسحب عينات، مع مواعيد واضحة وسياسة تشغيل شفافة.',
+  description: siteConfig.descriptions.services,
   alternates: { canonical: 'https://nabd-nursing.vercel.app/services' },
 }
 
@@ -20,8 +19,8 @@ const servicesPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: 'خدمات نبض للتمريض المنزلي',
-  description: 'خدمات التمريض المنزلي بمركز وبندر دمياط',
-  url: 'https://nabd-nursing.vercel.app/services',
+  description: siteConfig.descriptions.services,
+  url: siteConfig.officialLinks.services,
 }
 
 
@@ -57,18 +56,18 @@ export default function ServicesPage() {
             </div>
 
             <div className="text-center">
-              <span className="badge bg-white/20 text-white mb-3">15 خدمة تمريضية متاحة</span>
+              <span className="badge bg-white/20 text-white mb-3">{activeServiceCatalog.length} خدمة تمريضية متاحة</span>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
                 خدمات نبض للتمريض المنزلي
               </h1>
               <p className="text-white/85 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                رعاية تمريضية وطبية معقمة وموثقة داخل <strong>مركز وبندر دمياط</strong>، مع وضوح كامل في المواعيد والخدمة المهنية.
+                {siteConfig.descriptions.services}
               </p>
 
               {/* Zone Highlight Badge */}
               <div className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm text-gold-300 font-semibold">
                 <MapPinIcon className="w-4 h-4 text-gold-400 shrink-0" />
-                <span>التركيز الأساسي: مركز وبندر دمياط</span>
+                <span>التغطية: {siteConfig.facts.coverageArea} فقط</span>
               </div>
             </div>
           </div>
@@ -110,7 +109,7 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
-      </main>
+      <section className="section-container pb-10"><p className="rounded-2xl bg-navy-50 border border-navy-100 p-5 text-center font-bold text-navy-800">{siteConfig.facts.pricing} {siteConfig.facts.suppliesPricing}</p></section></main>
       <Footer />
       <FloatingActions />
     </>

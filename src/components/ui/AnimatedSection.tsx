@@ -20,7 +20,7 @@ interface AnimatedSectionProps {
 }
 
 function getVariants(direction: Direction, duration: number): Variants {
-  const initial: Record<string, string | number> = { opacity: 0 }
+  const initial: Record<string, string | number> = { opacity: 1 }
   if (direction === 'up')    initial.y = 32
   if (direction === 'down')  initial.y = -32
   if (direction === 'left')  initial.x = 48
@@ -66,14 +66,14 @@ export default function AnimatedSection({
 
 // ── Stagger container + child ─────────────────────────────────
 export const staggerContainer: Variants = {
-  hidden: {},
+  hidden: { opacity: 1 },
   visible: {
     transition: { staggerChildren: 0.09, delayChildren: 0.04 },
   },
 }
 
 export const fadeInUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 1, y: 12 },
   visible: {
     opacity: 1,
     y: 0,
@@ -82,7 +82,7 @@ export const fadeInUp: Variants = {
 }
 
 export const fadeInLeft: Variants = {
-  hidden: { opacity: 0, x: 40 },
+  hidden: { opacity: 1, x: 16 },
   visible: {
     opacity: 1,
     x: 0,
@@ -91,7 +91,7 @@ export const fadeInLeft: Variants = {
 }
 
 export const fadeInRight: Variants = {
-  hidden: { opacity: 0, x: -40 },
+  hidden: { opacity: 1, x: -16 },
   visible: {
     opacity: 1,
     x: 0,
@@ -100,7 +100,7 @@ export const fadeInRight: Variants = {
 }
 
 export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.85 },
+  hidden: { opacity: 1, scale: 0.98 },
   visible: {
     opacity: 1,
     scale: 1,

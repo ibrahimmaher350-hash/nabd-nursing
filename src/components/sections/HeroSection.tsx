@@ -30,7 +30,7 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 backdrop-blur-md shadow-sm">
               <ShieldCheckIcon className="w-4 h-4 text-gold-400 shrink-0" />
               <span className="text-white text-xs sm:text-sm font-bold">
-                الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل · زيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)
+                الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل، وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة
               </span>
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
@@ -39,7 +39,7 @@ export default function HeroSection() {
             </div>
 
             {/* Main Headline */}
-            <h1 className="!text-3xl sm:!text-4xl lg:!text-5xl font-black text-white leading-[1.3] mb-4 tracking-tight">
+            <h1 className="!text-3xl sm:!text-4xl lg:!text-5xl font-black text-white leading-[1.5] mb-4 tracking-tight">
               نبض للتمريض المنزلي{' '}
               <br className="hidden sm:inline" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-200 to-gold-400">
@@ -55,8 +55,9 @@ export default function HeroSection() {
             {/* Feature Badges */}
             <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-7 justify-center">
               {[
-                'تمريض منزلي معتمد',
-                'واتساب 24 ساعة',
+                'تمريض منزلي بخبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي',
+                '9,853 حالة نجاح',
+                '98% رضا',
                 'رعاية كبار السن والعمليات',
               ].map((badge) => (
                 <span

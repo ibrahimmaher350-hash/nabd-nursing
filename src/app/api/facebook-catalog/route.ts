@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
     return {
       id: srv.slug,
       title: `${srv.name} — نبض للتمريض المنزلي بدمياط`,
-      description: `${srv.description} ${srv.shortDescription} متوفر لجميع مناطق دمياط مع كادر تمريض مؤهل.`,
+      description: `${srv.description} ${srv.shortDescription} متاح في مركز وبندر دمياط مع كادر تمريض مؤهل.`,
       link: `${BASE_URL}/services/${srv.slug}`,
       image_link: imageLink,
       brand: 'نبض للتمريض المنزلي',

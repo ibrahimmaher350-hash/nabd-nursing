@@ -55,7 +55,7 @@ export default function ServicesFilter() {
       {/* Services square grid */}
       <div className="section-container section-padding">
         <p className="text-slate-500 text-xs sm:text-sm mb-5 font-medium">
-          عرض {filtered.length} خدمة {activeCategory !== 'all' ? `ضمن تصنيف "${activeCategory}"` : ''} · اضغط على أي بطاقة لعرض صفحة الخدمة كاملة
+          عدد الخدمات المعروضة: {filtered.length} {activeCategory !== 'all' ? `ضمن تصنيف "${activeCategory}"` : ''} · اضغط على أي بطاقة لعرض صفحة الخدمة كاملة
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">

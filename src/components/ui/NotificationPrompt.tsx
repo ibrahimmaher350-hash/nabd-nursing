@@ -8,7 +8,7 @@
 
 import { useState, useEffect, useSyncExternalStore } from 'react'
 import { BellIcon, CheckCircleIcon } from '@heroicons/react/24/solid'
-import { requestNotificationPermission, getNotificationStatus } from '@/lib/firebase/fcm'
+import { disableNotifications, requestNotificationPermission, getNotificationStatus } from '@/lib/firebase/fcm'
 import { analytics } from '@/lib/analytics'
 import {
   getNotificationUiState,
@@ -37,17 +37,8 @@ export default function NotificationButton() {
 
     const enabled = localStorage.getItem('nabd_notif_enabled')
 
-    if (status === 'granted') {
-      // الإذن ممنوح بالفعل: سجّل التوكن بدون أي مطالبة
+    if (status === 'granted' && enabled === 'true') {
       setNotificationUiState({ visible: true, done: true, denied: false })
-      if (!registrationStarted) {
-        registrationStarted = true
-        requestNotificationPermission()
-          .then((token) => {
-            if (token) localStorage.setItem('nabd_notif_enabled', 'true')
-          })
-          .catch(() => {})
-      }
       setReady(true)
       return
     }
@@ -61,7 +52,17 @@ export default function NotificationButton() {
   }, [])
 
   const handleAllow = async () => {
-    if (state.loading || state.done) return
+    if (state.loading) return
+    if (state.done) {
+      setNotificationUiState({ loading: true })
+      const disabled = await disableNotifications()
+      if (disabled) {
+        localStorage.removeItem('nabd_notif_enabled')
+        setNotificationUiState({ done: false, denied: false, visible: true })
+      }
+      setNotificationUiState({ loading: false })
+      return
+    }
     setNotificationUiState({ loading: true })
     try {
       const token = await requestNotificationPermission()
@@ -91,21 +92,21 @@ export default function NotificationButton() {
       : 'bg-gold-50 text-gold-600 border-gold-200'
 
   const label = done
-    ? 'الإشعارات مفعّلة'
+    ? 'إشعارات العروض والجديد مفعّلة — اضغط للإيقاف'
     : denied
       ? 'الإشعارات مرفوضة — اسمح بها من إعدادات المتصفح'
-      : 'تفعيل الإشعارات لتصلك تحديثات حجزك'
+      : 'تفعيل إشعارات عروض نبض والجديد اختياريًا'
 
   return (
     <button
       type="button"
       onClick={handleAllow}
-      disabled={loading || done}
+      disabled={loading}
       aria-label={label}
       title={label}
       className={`relative flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl border shadow-xs transition-all active:scale-95 no-print ${look} ${
         loading ? 'opacity-60' : ''
-      } ${done ? 'cursor-default' : ''}`}
+      } ${done ? 'cursor-pointer' : ''}`}
     >
       {done ? (
         <CheckCircleIcon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />

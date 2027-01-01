@@ -8,7 +8,7 @@ import { siteConfig } from '@/data/siteConfig'
 
 export const metadata: Metadata = {
   title: 'تواصل معنا',
-  description: 'تواصل مع نبض للتمريض المنزلي عبر الهاتف أو واتساب أو المنصات الرسمية لحجز خدمة فورية.',
+  description: `${siteConfig.descriptions.short} تواصل عبر الهاتف أو واتساب أو منصات نبض الرسمية.`,
   alternates: { canonical: 'https://nabd-nursing.vercel.app/contact' },
 }
 
@@ -48,10 +48,8 @@ export default function ContactPage() {
                 تواصل معنا
               </h1>
               <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
-                <span className="block">الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</span>
-                <span className="block">زيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)</span>
-                <span className="block">واتساب 24 ساعة</span>
-                <span className="block">طوارئ تصلك في خلال ٥ دقايق</span>
+                <span className="block">{siteConfig.facts.hours}</span>
+                <span className="block">{siteConfig.facts.coverage}</span>
               </p>
             </div>
           </div>
@@ -120,7 +118,7 @@ export default function ContactPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {/* Facebook Page */}
                 <a
-                  href="https://www.facebook.com/profile.php?id=61593884400330"
+                  href={siteConfig.officialLinks.facebookPage}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 p-4 rounded-2xl border border-blue-100 hover:border-blue-300 hover:bg-blue-50/50 transition-all group"
@@ -141,7 +139,7 @@ export default function ContactPage() {
 
                 {/* Facebook Group */}
                 <a
-                  href={siteConfig.social.facebookGroup}
+                  href={siteConfig.officialLinks.facebookGroup}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-3.5 p-4 rounded-2xl border border-blue-100 hover:border-blue-300 hover:bg-blue-50/50 transition-all group"
@@ -160,9 +158,25 @@ export default function ContactPage() {
                   <span className="ms-auto text-xs text-blue-600 font-bold">زيارة ↗</span>
                 </a>
 
+                {[
+                  { href: siteConfig.officialLinks.instagram, icon: '◎', title: 'إنستجرام نبض', text: '@nabd.nursing' },
+                  { href: siteConfig.officialLinks.telegram, icon: '✈️', title: 'تليجرام نبض', text: '@Ibrahim5k' },
+                  { href: siteConfig.officialLinks.googleReview, icon: '⭐', title: 'تقييم نبض على Google', text: 'شاركنا رأيك وتقييمك' },
+                  { href: siteConfig.officialLinks.cezmaStore, icon: '🛒', title: 'متجر نبض على Cezma', text: 'المستلزمات والأجهزة الطبية' },
+                  { href: siteConfig.officialLinks.reviews, icon: '💬', title: 'آراء عملاء نبض', text: 'تقييمات وتجارب منشورة' },
+                  { href: siteConfig.officialLinks.joinUs, icon: '🤝', title: 'انضم لفريق نبض', text: 'فرص الانضمام لفريق التمريض' },
+                ].map((item) => (
+                  <a key={item.href} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="me noopener noreferrer" className="flex items-center gap-3.5 p-4 rounded-2xl border border-navy-100 hover:border-navy-300 hover:bg-navy-50/50 transition-all group">
+                    <div className="w-12 h-12 rounded-xl bg-navy-700 text-white flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform text-xl">{item.icon}</div>
+                    <div className="min-w-0"><h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">{item.title}</h3><p className="text-xs text-medical-muted mt-0.5">{item.text}</p></div>
+                    <span className="ms-auto text-xs text-navy-600 font-bold">زيارة ↗</span>
+                  </a>
+                ))}
+                <div className="sm:col-span-2 pt-2"><h3 className="font-black text-navy-800">روابط المؤسس الشخصية</h3><p className="text-xs text-medical-muted">روابط إبراهيم ماهر الشخصية، منفصلة عن منصات نبض الرسمية.</p></div>
+
                 {/* Ibrahim profile */}
                 <a
-                  href={siteConfig.social.facebookProfile}
+                  href={siteConfig.founderLinks.facebook}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-3.5 p-4 rounded-2xl border border-blue-100 hover:border-blue-300 hover:bg-blue-50/50 transition-all group"
@@ -172,7 +186,7 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
-                      إبراهيم ماهر — المسؤول عن نبض
+                      إبراهيم ماهر — مؤسس نبض (رابط شخصي)
                     </h3>
                     <p className="text-xs text-medical-muted mt-0.5">الملف الشخصي على فيسبوك</p>
                   </div>
@@ -181,7 +195,7 @@ export default function ContactPage() {
 
                 {/* LinkedIn */}
                 <a
-                  href={siteConfig.social.linkedin}
+                  href={siteConfig.founderLinks.linkedin}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-3.5 p-4 rounded-2xl border border-sky-100 hover:border-sky-300 hover:bg-sky-50/50 transition-all group"
@@ -193,16 +207,22 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
-                      لينكدإن — إبراهيم ماهر
+                      لينكدإن إبراهيم ماهر (رابط شخصي)
                     </h3>
                     <p className="text-xs text-medical-muted mt-0.5">الخبرة والشهادات المهنية</p>
                   </div>
                   <span className="ms-auto text-xs text-sky-600 font-bold">زيارة ↗</span>
                 </a>
 
+                <a href={siteConfig.founderLinks.portfolio} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 p-4 rounded-2xl border border-slate-200 hover:bg-slate-50 transition-all group">
+                  <div className="w-12 h-12 rounded-xl bg-slate-700 text-white flex items-center justify-center shrink-0 shadow text-xl">🌐</div>
+                  <div className="min-w-0"><h3 className="font-bold text-sm text-navy-800">الموقع الشخصي لإبراهيم ماهر</h3><p className="text-xs text-medical-muted mt-0.5">رابط شخصي للمؤسس</p></div>
+                  <span className="ms-auto text-xs text-slate-600 font-bold">زيارة ↗</span>
+                </a>
+
                 {/* Google Business */}
                 <a
-                  href={siteConfig.social.googleBusiness}
+                  href={siteConfig.officialLinks.googleMaps}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-3.5 p-4 rounded-2xl border border-emerald-100 hover:border-emerald-300 hover:bg-emerald-50/50 transition-all group"
@@ -226,7 +246,7 @@ export default function ContactPage() {
 
                 {/* Blog */}
                 <a
-                  href="https://nabdhomenursing.blogspot.com/"
+                  href={siteConfig.officialLinks.blogger}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3.5 p-4 rounded-2xl border border-navy-100 hover:border-navy-300 hover:bg-navy-50/50 transition-all group"
@@ -236,7 +256,7 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
-                      مدونة نبض الطبية
+                      مدونة نبض على Blogger
                     </h3>
                     <p className="text-xs text-medical-muted mt-0.5">مقالات وإرشادات تمريضية موثوقة</p>
                   </div>

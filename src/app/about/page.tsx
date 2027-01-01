@@ -10,7 +10,7 @@ import FounderSection from '@/components/sections/FounderSection'
 
 export const metadata: Metadata = {
   title: 'من نحن',
-  description: 'تعرف على نبض للتمريض المنزلي — خدمات التمريض والرعاية المنزلية في دمياط، مصر.',
+  description: siteConfig.descriptions.long,
   alternates: { canonical: 'https://nabd-nursing.vercel.app/about' },
 }
 
@@ -60,13 +60,15 @@ export default function AboutPage() {
         {/* About content */}
         <section className="bg-white">
           <div className="section-container section-padding max-w-3xl">
-            <div className="flex flex-col gap-8 text-medical-muted leading-relaxed">
+            <div className="flex flex-col gap-8 text-slate-700 leading-relaxed">
 
               <div className="nabd-card p-6">
                 <h2 className="text-navy-700 text-xl font-bold mb-4">من نحن</h2>
                 <p>
-                  نبض للتمريض المنزلي منصة خدمات تمريضية ورعاية صحية منزلية تعمل داخل دمياط ومحيطها.
-                  نقدم خدماتنا للمريض في منزله لتوفير أقصى درجات الراحة والأمان له ولعائلته.
+                  {siteConfig.descriptions.long}
+                </p>
+                <p className="mt-4">
+                  {siteConfig.facts.experienceDetail}.
                 </p>
               </div>
 
@@ -98,11 +100,11 @@ export default function AboutPage() {
               <div className="nabd-card p-6">
                 <h2 className="text-navy-700 text-xl font-bold mb-4">منطقة الخدمة</h2>
                 <p className="mb-3">
-                  نقدم خدماتنا حالياً داخل <strong className="text-navy-700">دمياط</strong> والمناطق التي يغطيها فريق نبض.
+                  {siteConfig.facts.coverage}
                 </p>
                 <div className="flex flex-wrap gap-2.5">
                   <a
-                    href={siteConfig.social.googleBusiness}
+                    href={siteConfig.officialLinks.googleMaps}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-secondary inline-flex items-center gap-2 text-xs sm:text-sm"
@@ -110,7 +112,7 @@ export default function AboutPage() {
                     📍 موقعنا على Google
                   </a>
                   <a
-                    href={siteConfig.social.googleReviews}
+                    href={siteConfig.officialLinks.googleReview}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2.5 px-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-amber-100 transition-colors"

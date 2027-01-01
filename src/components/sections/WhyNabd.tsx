@@ -9,10 +9,10 @@ import { StaggerContainer, StaggerItem, fadeInUp } from '@/components/ui/Animate
 import AnimatedSection from '@/components/ui/AnimatedSection'
 
 const stats = [
-  { value: 15, suffix: '+', label: 'خدمة تمريضية متخصصة' },
-  { value: 100, suffix: '%', label: 'أدوات معقمة مخصصة لكل مريض' },
-  { value: 24, suffix: 'ساعة', label: 'طوارئ على مدار اليوم' },
-  { value: 5, suffix: '★', label: 'تقييم رضا المرضى' },
+  { value: 9853, suffix: '', label: 'حالة نجاح' },
+  { value: 98, suffix: '%', label: 'رضا العملاء' },
+  { value: 24, suffix: ' ساعة', label: 'خدمة طوارئ' },
+  { value: 12, suffix: '+ عامًا', label: 'من الخبرة' },
 ]
 
 const features = [
@@ -26,14 +26,14 @@ const features = [
   {
     emoji: '🛡️',
     title: 'أعلى معايير الأمان',
-    description: 'تطبيق أدق معايير مكافحة العدوى والتعقيم الطبي لكل زيارة منزلية.',
+    description: 'تطبيق إجراءات مكافحة عدوى وتعقيم دقيقة لكل زيارة منزلية.',
     color: 'from-gold-50 to-gold-50 border-gold-100',
     iconBg: 'bg-gold-100',
   },
   {
     emoji: '⚡',
-    title: 'سرعة في التنسيق والوصول',
-    description: 'فريق متنقل جاهز للوصول إلى منزلك وتلبية الرعاية التمريضية في أسرع وقت.',
+    title: 'استجابة طوارئ سريعة',
+    description: 'نخدم مركز وبندر دمياط، وتصل خدمة الطوارئ خلال 5 دقائق داخل منطقة الخدمة.',
     color: 'from-gold-50 to-gold-50 border-gold-100',
     iconBg: 'bg-gold-100',
   },
@@ -61,7 +61,7 @@ const features = [
 ]
 
 function useCounter(target: number, duration = 1600, start = false) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(target)
   useEffect(() => {
     if (!start) return
     const reduce =
@@ -104,7 +104,7 @@ function StatCounter({ value, suffix, label, delay = 0, active }: {
   return (
     <div className="text-center group">
       <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-gold-300 leading-none tabular-nums">
-        {count}{suffix}
+        {count.toLocaleString('en-US')}{suffix}
       </p>
       <p className="text-white/80 text-xs sm:text-sm mt-1.5 font-medium">{label}</p>
     </div>
@@ -133,7 +133,7 @@ export default function WhyNabd() {
             لماذا تختار نبض؟
           </h2>
           <p className="section-subtitle">
-            نجمع بين الخبرة الطبية التمريضية والراحة المنزلية التامة
+            خبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي، وسجل يضم 9,853 حالة نجاح و98% رضا وتقييم 5.0 من 48 تقييمًا
           </p>
         </AnimatedSection>
 

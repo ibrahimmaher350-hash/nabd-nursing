@@ -20,7 +20,7 @@ const BADGE_COLORS = {
 
 function formatDate(dateStr: string) {
   const d = new Date(dateStr)
-  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' })
+  return d.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 export default function ServiceOfferBanner({ offer }: ServiceOfferBannerProps) {

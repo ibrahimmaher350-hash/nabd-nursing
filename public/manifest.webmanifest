@@ -1,13 +1,13 @@
 {
   "name": "نبض للتمريض المنزلي",
   "short_name": "نبض",
-  "description": "خدمات التمريض والرعاية الصحية المنزلية في دمياط",
+  "description": "نبض للتمريض المنزلي يقدم رعاية تمريضية وصحية منزلية موثوقة في مركز وبندر دمياط، بخبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي وسجل يضم 9,853 حالة نجاح.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
   "theme_color": "#0B122E",
   "orientation": "portrait-primary",
-  "lang": "ar-EG",
+  "lang": "ar-EG-u-nu-latn",
   "dir": "rtl",
   "categories": [
     "health",

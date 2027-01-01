@@ -4,16 +4,117 @@
  * All contact info, social links, and settings live here.
  */
 
+
+// ─── Single source of truth: confirmed facts, descriptions, links ───
+export const nabdFacts = {
+  coverageArea: 'مركز وبندر دمياط',
+  serviceAreaDisplay: 'منطقة الخدمة: مركز وبندر دمياط، محافظة دمياط، جمهورية مصر العربية',
+  coverage: 'نخدم مركز وبندر دمياط، وتصل خدمة الطوارئ خلال 5 دقائق داخل منطقة الخدمة.',
+  hours: 'الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل، وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة.',
+  experienceYears: 12,
+  experienceSince: 2014,
+  experienceDisplay: 'خبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي',
+  experienceDetail: 'خبرة في تمريض الحالات الحرجة والطوارئ، و12 عامًا من الخبرة في التمريض المنزلي',
+  experienceCounterDisplay: '12+ عامًا من الخبرة',
+  successfulCases: 9853,
+  successfulCasesDisplay: '9,853',
+  satisfactionPercent: 98,
+  ratingValue: '5.0',
+  ratingCount: 48,
+  priceMin: 100,
+  priceMax: 300,
+  priceRange: '100–300 جنيه',
+  pricing: 'تتراوح أسعار الخدمات بين 100 و300 جنيه بحسب نوع الخدمة وحالة المريض، ويُؤكد السعر النهائي قبل الزيارة، من دون رسوم انتقال داخل منطقة الخدمة.',
+  suppliesPricing: 'المستلزمات الطبية إن طُلب توفيرها تُحسب منفصلة بسعر الصيدلية ويُوضح ذلك قبل الزيارة.',
+} as const
+
+export const nabdDescriptions = {
+  short:
+    'نبض للتمريض المنزلي يقدم رعاية تمريضية وصحية منزلية موثوقة في مركز وبندر دمياط، بخبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي وسجل يضم 9,853 حالة نجاح.',
+  long:
+    'نبض للتمريض المنزلي يقدم رعاية تمريضية وصحية منزلية موثوقة في مركز وبندر دمياط، محافظة دمياط، جمهورية مصر العربية، بخبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي وسجل يضم 9,853 حالة نجاح و98% رضا وتقييم 5.0 من 48 تقييمًا. تشمل الخدمات جميع أنواع الحقن، وتركيب المحاليل الوريدية والكانيولا، وغيار الجروح، وتركيب وتغيير القسطرة البولية وأنبوب التغذية المعدية، وسحب عينات التحاليل من المنزل، وقياس ومتابعة العلامات الحيوية، ورعاية كبار السن والحالات المزمنة وما بعد العمليات، وتنظيم مواعيد الأدوية، وجلسات البخار، وإرشاد أهل المريض، وتوفير المستلزمات والأجهزة الطبية.',
+  seo:
+    'رعاية تمريضية منزلية موثوقة في مركز وبندر دمياط، محافظة دمياط، مصر: الحقن، والمحاليل الوريدية والكانيولا، وغيار الجروح، والقسطرة البولية، وسحب عينات التحاليل، ورعاية كبار السن. زيارات رسمية من 8 صباحًا حتى 12 منتصف الليل وطوارئ 24 ساعة تصل خلال 5 دقائق داخل منطقة الخدمة.',
+  services:
+    'اكتشف خدمات نبض للتمريض المنزلي في مركز وبندر دمياط، بوصف واضح لكل خدمة ومواعيد وأسعار تُؤكد قبل الزيارة.',
+  blog:
+    'مقالات ونصائح صحية من نبض للتمريض المنزلي في مركز وبندر دمياط، مرتبطة بخدمات التمريض والرعاية الصحية المنزلية.',
+  faq: 'كل ما تحتاج معرفته عن خدمات نبض للتمريض المنزلي والحجز المباشر عبر WhatsApp وساعات الزيارات والتغطية والأسعار.',
+} as const
+
+export const nabdOfficialLinks = {
+  website: 'https://nabd-nursing.vercel.app/',
+  reviews: 'https://nabd-nursing.vercel.app/reviews',
+  services: 'https://nabd-nursing.vercel.app/services',
+  medicalGuide: 'https://nabd-nursing.vercel.app/medical-guide',
+  blog: 'https://nabd-nursing.vercel.app/blog',
+  joinUs: 'https://nabd-nursing.vercel.app/join-us',
+  googleMaps: 'https://www.google.com/maps?cid=5325589470711852832',
+  googleReview: 'https://g.page/r/CSAvV01oS-hJEBM/review',
+  blogger: 'https://nabdhomenursing.blogspot.com/',
+  facebookPage: 'https://www.facebook.com/profile.php?id=61593884400330',
+  facebookGroup: 'https://www.facebook.com/groups/986227534378886/',
+  instagram: 'https://www.instagram.com/nabd.nursing/',
+  telegram: 'https://t.me/Ibrahim5k',
+  cezmaStore: 'https://cezma.com/store/nabd.nu',
+  whatsapp: 'https://wa.me/201001097896',
+} as const
+
+// روابط المؤسس الشخصية — ليست روابط كيان نبض ولا تدخل في sameAs الخاص بالعلامة.
+export const nabdFounderLinks = {
+  facebook: 'https://www.facebook.com/ibrahim.maher55',
+  linkedin: 'https://www.linkedin.com/in/ibrahim-maher-nursing',
+  portfolio: 'https://ibrahim-maher-portfolio.vercel.app/',
+} as const
+
+export const nabdOfficialSameAs = [
+  nabdOfficialLinks.facebookPage,
+  nabdOfficialLinks.facebookGroup,
+  nabdOfficialLinks.instagram,
+  nabdOfficialLinks.blogger,
+  nabdOfficialLinks.googleMaps,
+  nabdOfficialLinks.googleReview,
+  nabdOfficialLinks.cezmaStore,
+  nabdOfficialLinks.telegram,
+] as const
+
+export const nabdFounderSameAs = [
+  nabdFounderLinks.facebook,
+  nabdFounderLinks.linkedin,
+  nabdFounderLinks.portfolio,
+] as const
+
+
+export const nabdAreaServedSchema = {
+  '@type': 'AdministrativeArea',
+  name: 'مركز وبندر دمياط',
+  containedInPlace: {
+    '@type': 'AdministrativeArea',
+    name: 'محافظة دمياط',
+    containedInPlace: {
+      '@type': 'Country',
+      name: 'جمهورية مصر العربية',
+      identifier: 'EG',
+    },
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'مركز وبندر دمياط',
+    addressRegion: 'محافظة دمياط',
+    addressCountry: 'EG',
+  },
+} as const
+
 export const siteConfig = {
   // ─── Brand ───────────────────────────────────────────────
   brand: {
     name: 'نبض للتمريض المنزلي',
     shortName: 'نبض',
     tagline: 'رعايتك الصحية تبدأ من مكانك، ونحن أقرب إليك.',
-    description:
-      'خدمات التمريض والرعاية الصحية المنزلية في دمياط ومحيطها',
+    description: nabdDescriptions.short,
+    longDescription: nabdDescriptions.long,
     url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nabd-nursing.vercel.app',
-    locale: 'ar-EG',
+    locale: 'ar-EG-u-nu-latn',
     dir: 'rtl' as const,
     logo: '/logo.jpg',
     logoAlt: 'شعار نبض للتمريض المنزلي',
@@ -26,52 +127,43 @@ export const siteConfig = {
     whatsapp: '201001097896',
     whatsappUrl: 'https://wa.me/201001097896',
     callUrl: 'tel:+201001097896',
-    telegram: 'https://t.me/Ibrahim5k',
+    telegram: nabdOfficialLinks.telegram,
     email: null, // Not provided — do NOT invent
   },
 
   // ─── Location ────────────────────────────────────────────
   location: {
     governorate: 'دمياط',
-    primaryZone: 'مركز وبندر دمياط',
-    country: 'مصر',
+    primaryZone: nabdFacts.coverageArea,
+    country: 'جمهورية مصر العربية',
     countryCode: 'EG',
-    serviceAreas: [
-      'مركز وبندر دمياط',
-    ],
-    addressDisplay: 'مركز وبندر دمياط، مصر',
+    serviceAreas: [nabdFacts.coverageArea],
+    addressDisplay: 'مركز وبندر دمياط، محافظة دمياط، جمهورية مصر العربية',
+    footerLocation: 'دمياط، جمهورية مصر العربية',
   },
 
   // ─── Social & Official Links ──────────────────────────────
   social: {
-    // 📘 الصفحة الرسمية لنَبض للتمريض المنزلي
-    facebook: 'https://www.facebook.com/profile.php?id=61593884400330',
-    // 🔵 الملف الشخصي المسؤول عن نبض – إبراهيم ماهر
-    facebookProfile: 'https://www.facebook.com/share/19gZWtCPLc/',
-    // 👥 جروب نبض على فيسبوك
-    facebookGroup: 'https://www.facebook.com/share/g/1BmBygobMw/',
-    // 📝 مدونة نبض – Blogger
-    blogger: 'https://nabdhomenursing.blogspot.com/',
-    // 📍 نبض على Google
-    googleBusiness: 'https://www.google.com/maps?cid=5325589470711852832',
-    // ⭐ آراؤكم وتقييمكم على Google
-    googleReviews: 'https://g.page/r/CSAvV01oS-hJEAE/review',
-    // 🛒 متجر نبض على سيزما | Cezma
-    cezmaStore: 'https://cezma.com/store/nabd.nu',
-    // 💼 لينكدإن — إبراهيم ماهر (مؤسس نبض)
-    linkedin: 'https://www.linkedin.com/in/ibrahim-maher-nursing',
-    // ✈️ تليجرام
-    telegram: 'https://t.me/Ibrahim5k',
-    // 📲 واتساب
-    whatsapp: 'https://wa.me/201001097896',
+    facebook: nabdOfficialLinks.facebookPage,
+    facebookGroup: nabdOfficialLinks.facebookGroup,
+    instagram: nabdOfficialLinks.instagram,
+    blogger: nabdOfficialLinks.blogger,
+    googleBusiness: nabdOfficialLinks.googleMaps,
+    googleReviews: nabdOfficialLinks.googleReview,
+    cezmaStore: nabdOfficialLinks.cezmaStore,
+    telegram: nabdOfficialLinks.telegram,
+    whatsapp: nabdOfficialLinks.whatsapp,
+    // توافق خلفي فقط؛ روابط المؤسس منفصلة عن كيان نبض.
+    facebookProfile: nabdFounderLinks.facebook,
+    linkedin: nabdFounderLinks.linkedin,
+    portfolio: nabdFounderLinks.portfolio,
   },
 
   // ─── SEO ─────────────────────────────────────────────────
   seo: {
     defaultTitle: 'تمريض منزلي في دمياط | نبض للتمريض المنزلي — خدمات ومواعيد',
     titleTemplate: '%s | نبض للتمريض المنزلي',
-    defaultDescription:
-      'تمريض منزلي في دمياط: حقن، محاليل، غيار جروح، قسطرة، كانيولا، سحب عينات، ورعاية كبار السن داخل البيت. الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، وزيارات الطوارئ 24 ساعة — احجز على واتساب.',
+    defaultDescription: nabdDescriptions.seo,
     ogImage: '/og-image.jpg',
     twitterCard: 'summary_large_image' as const,
     keywords: [
@@ -80,57 +172,43 @@ export const siteConfig = {
       'تمريض منزلي دمياط',
       'رعاية كبار السن في المنزل',
       'غيار جروح في المنزل',
-      'تركيب قسطرة بولية في المنزل',
-      'تركيب كانيولا في المنزل',
-      'إعطاء حقن في المنزل',
-      'تركيب محاليل في المنزل',
-      'سحب عينات من المنزل',
-      'رعاية ما بعد العمليات في المنزل',
+      'تركيب وتغيير القسطرة البولية في المنزل',
+      'تركيب وتغيير الكانيولا في المنزل',
+      'جميع أنواع الحقن في المنزل',
+      'تركيب المحاليل الوريدية في المنزل',
+      'سحب عينات التحاليل من المنزل',
+      'الرعاية بعد العمليات في المنزل',
     ],
     googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'l78dxVeVWkvs_Lbx7Fyfxr-NXXjDRCzt37lx_OGSSnU',
     bingSiteVerification: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || null,
     adsenseId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || null, // e.g. ca-pub-XXXXXXXXXXXXXXXX
   },
 
-  // ─── Booking ─────────────────────────────────────────────
+  // ─── Direct WhatsApp booking ─────────────────────────────
   booking: {
-    enabled: true,
-    idPrefix: 'NB',
-    confirmationMessage:
-      'تم استلام طلب الحجز. سيتم التواصل معك لتأكيد الموعد.',
-    pricingNote: '',
-    suppliesNote: '',
-    emergencySurgeNote: '',
-    chronicDiscountNote: '',
+    channel: 'whatsapp' as const,
+    pricingNote: nabdFacts.pricing,
     emergencyNotice:
-      'في الحالات الطارئة أو الأعراض الخطيرة، اتصل بخدمات الطوارئ أو توجه لأقرب قسم طوارئ.',
-    sensitiveDataWarning:
-      'لا تكتب بيانات طبية شديدة الحساسية إلا عند الحاجة.',
+      'في الحالات الطارئة أو الأعراض الخطيرة، اتصل بالإسعاف 123 أو توجه لأقرب قسم طوارئ.',
   },
 
   // ─── Working Hours ────────────────────────────────────────
   workingHours: {
-    // Configurable from Admin — placeholder
-    display: null, // null = not displayed until configured
-    available247: false,
+    display: nabdFacts.hours,
+    available247: true,
   },
 
-  // ─── Notifications ────────────────────────────────────────
+  // ─── Optional offers/news notifications ─────────────────
   notifications: {
     enabled: true,
     permissionPrompt:
-      'فعّل الإشعارات لتصلك تذكيرات مواعيدك وتحديثات الحجز.',
-    reminderOffsets: [
-      { label: 'قبل 15 دقيقة', minutes: 15 },
-      { label: 'قبل ساعة', minutes: 60 },
-      { label: 'قبل يوم', minutes: 1440 },
-    ],
+      'فعّل الإشعارات اختياريًا لتصلك عروض نبض والجديد فقط. يمكنك إيقافها في أي وقت، ولا ترتبط بحجز أو موعد أو بيانات مريض.',
   },
 
   // ─── Blog ─────────────────────────────────────────────────
   blog: {
-    provider: 'blogger' as const, // Swappable: 'blogger' | 'firestore' | 'wordpress'
-    bloggerUrl: 'https://nabdhomenursing.blogspot.com',
+    provider: 'blogger' as const,
+    bloggerUrl: nabdOfficialLinks.blogger,
     blogId: null, // Set when Blogger API key is configured
     categories: [
       'صحة عامة',
@@ -160,9 +238,15 @@ export const siteConfig = {
     backgroundColor: '#0B122E',
     display: 'standalone' as const,
     startUrl: '/',
-    lang: 'ar-EG',
+    lang: 'ar-EG-u-nu-latn',
     dir: 'rtl' as const,
   },
+  facts: nabdFacts,
+  descriptions: nabdDescriptions,
+  officialLinks: nabdOfficialLinks,
+  founderLinks: nabdFounderLinks,
+  officialSameAs: nabdOfficialSameAs,
+  founderSameAs: nabdFounderSameAs,
 }
 
 // Helper: Generate WhatsApp URL with pre-filled message
@@ -180,9 +264,3 @@ export function getWhatsAppUrl(serviceName?: string): string {
   return `${base}?text=${msg}`
 }
 
-// Helper: Generate Booking ID
-export function generateBookingId(): string {
-  const timestamp = Date.now().toString(36).toUpperCase()
-  const random = Math.random().toString(36).substring(2, 5).toUpperCase()
-  return `${siteConfig.booking.idPrefix}-${timestamp}${random}`
-}

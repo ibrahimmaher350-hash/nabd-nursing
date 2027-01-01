@@ -56,7 +56,7 @@ export default function MedicalDisclaimerPage() {
 
               <p>
                 <strong className="text-navy-700">الخصوصية الطبية:</strong>{' '}
-                نلتزم بحماية بيانات المريض ونعاملها بسرية تامة وفق سياسة الخصوصية المعتمدة.
+                نلتزم بحماية بيانات المريض ونعاملها بسرية تامة وفق سياسة الخصوصية المنشورة.
               </p>
 
               <p>
@@ -72,7 +72,7 @@ export default function MedicalDisclaimerPage() {
             </div>
           </div>
         </section>
-      </main>
+      <p className="section-container pb-10 text-center text-sm text-slate-700">لحماية بياناتك راجع <a className="font-bold text-navy-800 underline" href="/privacy-policy">سياسة الخصوصية</a>. في الحالات المهددة للحياة اتصل بالإسعاف 123 فورًا.</p></main>
       <Footer />
     </>
   )

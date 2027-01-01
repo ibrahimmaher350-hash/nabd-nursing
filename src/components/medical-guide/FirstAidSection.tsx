@@ -25,7 +25,7 @@ import { siteConfig } from '@/data/siteConfig'
 const POPULAR_SEARCHES = [
   { label: 'شرقة واختناق 🫁', query: 'شرقة' },
   { label: 'إنعاش CPR ❤️', query: 'cpr' },
-  { label: 'بلع لسانه / إغماء 💫', query: 'اغماء' },
+  { label: 'إغماء / فقدان وعي 💫', query: 'اغماء' },
   { label: 'حروق ومياه سخنة 🔥', query: 'حرق' },
   { label: 'نزيف وجروح 🩸', query: 'نزيف' },
   { label: 'تشنجات وصرع ⚡', query: 'تشنج' },
@@ -81,7 +81,7 @@ export default function FirstAidSection() {
       <div className="bg-gradient-to-r from-red-600 via-red-500 to-rose-600 text-white p-3 sm:p-4 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
-          <span>طوارئ فورية خطيرة تهدد الحياة؟ اتصل بالإسعاف فوراً:</span>
+          <span>علامات خطر أو حالة تهدد الحياة؟ اتصل بالإسعاف 123 فورًا ولا تؤخر النقل:</span>
         </div>
         <div className="flex items-center gap-2">
           <a
@@ -104,13 +104,13 @@ export default function FirstAidSection() {
       <div className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm text-center">
         <div className="inline-flex items-center gap-1.5 bg-red-50 border border-red-200 text-red-800 px-3 py-1 rounded-full text-xs font-bold mb-3">
           <SparklesIcon className="w-3.5 h-3.5 text-red-500" />
-          <span>دليل الطوارئ التفاعلي المعتمد عالمياً والمبسط</span>
+          <span>دليل توعوي مبسط للإسعافات الأولية — لا يؤخر طلب الإسعاف</span>
         </div>
 
         <h2 className="text-xl sm:text-2xl font-black text-navy-800 mb-2">
           دليل <span className="text-red-600">الإسعافات الأولية</span> الذكي 🚑
         </h2>
-        <p className="text-xs sm:text-sm text-medical-muted max-w-xl mx-auto mb-5 leading-relaxed">
+        <p className="text-xs sm:text-sm text-slate-700 max-w-xl mx-auto mb-5 leading-relaxed">
           اكتب كلمة واحدة من الإصابة بالعامية المصرية (شرقة، حرق، إغماء، سكر، كسر)، وستظهر لك الخطوات فوراً مع مراعاة السن والرضع والحوامل.
         </p>
 
@@ -178,7 +178,7 @@ export default function FirstAidSection() {
       </div>
 
       {/* Counter */}
-      <div className="flex items-center justify-between text-xs text-medical-muted px-1">
+      <div className="flex items-center justify-between text-xs text-slate-700 px-1">
         <span>
           عدد البروتوكولات المتاحة: <strong className="text-navy-700">{filteredItems.length}</strong>
         </span>
@@ -196,7 +196,7 @@ export default function FirstAidSection() {
           <h3 className="text-lg font-black text-navy-700 mb-1">
             لم نجد حالة تطابق بحثك &quot;{searchQuery}&quot;
           </h3>
-          <p className="text-xs sm:text-sm text-medical-muted max-w-md mx-auto mb-4">
+          <p className="text-xs sm:text-sm text-slate-700 max-w-md mx-auto mb-4">
             جرب البحث بكلمات عامية أخرى مثل: (حرق، شرقة، جرح، سكر، مغمى عليه، دوخة، كسر).
           </p>
           <button
@@ -262,7 +262,7 @@ export default function FirstAidSection() {
                             ? 'إصابة عاجلة'
                             : 'إسعافات أولية'}
                         </span>
-                        <span className="text-[11px] text-medical-muted font-bold">
+                        <span className="text-[11px] text-slate-700 font-bold">
                           {item.categoryName}
                         </span>
                       </div>
@@ -270,7 +270,7 @@ export default function FirstAidSection() {
                       <h3 className="text-base sm:text-lg font-black text-navy-800 leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-medical-muted mt-1 line-clamp-2">
+                      <p className="text-xs sm:text-sm text-slate-700 mt-1 line-clamp-2">
                         {item.summary}
                       </p>
                     </div>

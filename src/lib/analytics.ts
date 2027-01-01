@@ -152,15 +152,6 @@ export const analytics = {
   clickCall: (source: string) =>
     trackEvent('click_call', { source }),
 
-  startBooking: (serviceId: string, serviceName: string) =>
-    trackEvent('start_booking', { service_id: serviceId, service_name: serviceName }),
-
-  submitBooking: (serviceId: string) =>
-    trackEvent('submit_booking', { service_id: serviceId }),
-
-  bookingSuccess: (bookingId: string, serviceId: string, price?: number) =>
-    trackEvent('booking_success', { booking_id: bookingId, service_id: serviceId, price }),
-
   search: (query: string) =>
     trackEvent('search', { query }),
 

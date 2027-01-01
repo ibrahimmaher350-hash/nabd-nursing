@@ -4,7 +4,10 @@
  * Adding a new service = adding an entry here only.
  */
 
+import { nabdFacts } from './siteConfig'
+
 export type ServiceCategory =
+  | 'التحاليل'
   | 'الحقن'
   | 'الجروح'
   | 'القسطرة'
@@ -49,10 +52,10 @@ export const services: NabdService[] = [
   // ── 1. الحقن ──────────────────────────────────────────────
   {
     id: 'home-injections',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'يشمل رسوم الزيارة والفحص المبدئي وسرعة الاستجابة. إعطاء الحقن وفق التوجيه الطبي مع الملاحظة المباشرة.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'home-injections',
     name: 'جميع أنواع الحقن',
     shortDescription: 'حقن عضل، وريد، تحت الجلد، لقاحات وأمصال داخل المنزل.',
@@ -107,10 +110,10 @@ export const services: NabdService[] = [
   // ── 2. المحاليل ───────────────────────────────────────────
   {
     id: 'iv-fluids',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'يتطلب البقاء ومتابعة المريض حتى استقرار المحلول، قياس العلامات الحيوية، وملاحظة أي حساسية أو تسريب وريدي.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'iv-fluids',
     name: 'تركيب المحاليل الوريدية',
     shortDescription: 'محاليل، مغذيات، دم ومشتقاته حسب الحالة والتوجيه الطبي.',
@@ -160,16 +163,16 @@ export const services: NabdService[] = [
   // ── 3. سحب عينات ─────────────────────────────────────────
   {
     id: 'home-sample-collection',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'سحب احترافي وسريع بدون ألم وحفظ العينات ونقلها بأمان لمعمل التحاليل المطلوب بدمياط.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'home-sample-collection',
     name: 'سحب عينات التحاليل من المنزل',
     shortDescription: 'سحب العينات المعملية من المنزل بالإجراءات المناسبة.',
     description:
       'نقدم خدمة سحب عينات التحاليل المعملية من منزل المريض والتعامل معها وفق الإجراءات الصحيحة لضمان دقة النتائج.',
-    category: 'الحقن',
+    category: 'التحاليل',
     icon: 'ClipboardDocumentListIcon',
     iconEmoji: '🧪',
     whoNeeds: [
@@ -211,10 +214,10 @@ export const services: NabdService[] = [
   // ── 4. غيار الجروح ────────────────────────────────────────
   {
     id: 'wound-care',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'للجروح البسيطة وجروح العمليات (حسب الاتساع). للجروح المعقدة (قرح الفراش والقدم السكري) بتعقيم صارم وخبرة سريرية.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'wound-care',
     name: 'غيار الجروح',
     shortDescription: 'جروح العمليات، القدم السكري، قرح الفراش، الحروق، وما بعد القلب المفتوح.',
@@ -270,10 +273,10 @@ export const services: NabdService[] = [
   // ── 5. قسطرة بولية ───────────────────────────────────────
   {
     id: 'urinary-catheter',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'إجراء معقم بالكامل بتقنية Aseptic Technique، تثبيت كيس جمع البول، وإرشاد أسرة المريض لكيفية العناية اليومية.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'urinary-catheter',
     name: 'تركيب وتغيير القسطرة البولية',
     shortDescription: 'تركيب وتغيير القسطرة البولية بأمان في المنزل.',
@@ -317,10 +320,10 @@ export const services: NabdService[] = [
   // ── 6. أنبوب تغذية (رايل) ──────────────────────────────
   {
     id: 'feeding-tube',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'يتطلب دقة وخبرة سريرية لضمان المسار الصحيح للأنبوبة واختبار المعدة بالسمّاعة وتجنب أي خطأ تنفسي.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'feeding-tube',
     name: 'تركيب أنبوب التغذية المعدية (الرايل)',
     shortDescription: 'تركيب وتغيير أنبوب التغذية المعدية بأمان.',
@@ -354,7 +357,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'تركيب أنبوب تغذية في المنزل دمياط | نبض',
+    seoTitle: 'تركيب أنبوب التغذية المعدية (الرايل) في المنزل بمركز وبندر دمياط | نبض للتمريض المنزلي',
     seoDescription:
       'خدمة تركيب أنبوب التغذية المعدية (الرايل) في المنزل في دمياط.',
     keywords: ['رايل في المنزل دمياط', 'أنبوب تغذية منزلي دمياط'],
@@ -364,10 +367,10 @@ export const services: NabdService[] = [
   // ── 7. كانيولا ───────────────────────────────────────────
   {
     id: 'cannula',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'تركيب كانيولا دقيق وفق مقاس الوريد المناسب واختبار سالكية الوريد وتثبيت احترافي مقاوم للحركة.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'cannula',
     name: 'تركيب وتغيير الكانيولا',
     shortDescription: 'تركيب وتغيير الكانيولا الوريدية بدقة واحترافية.',
@@ -407,10 +410,10 @@ export const services: NabdService[] = [
   // ── 8. قياس العلامات الحيوية ──────────────────────────────
   {
     id: 'vital-signs',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'فحص شامل ودقيق للضغط، السكر، النبض، نسبة الأكسجين، والحرارة مع تسجيل تقرير للحالة.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'vital-signs',
     name: 'قياس ومتابعة العلامات الحيوية',
     shortDescription: 'ضغط، سكر، نبض، أكسجين، حرارة، تنفس، رسم قلب.',
@@ -447,7 +450,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'قياس العلامات الحيوية في المنزل دمياط | نبض',
+    seoTitle: 'قياس ومتابعة العلامات الحيوية في المنزل بمركز وبندر دمياط | نبض للتمريض المنزلي',
     seoDescription:
       'قياس ومتابعة العلامات الحيوية في المنزل بدمياط — ضغط، سكر، أكسجين، رسم قلب.',
     keywords: ['قياس ضغط في المنزل دمياط', 'متابعة سكري في المنزل دمياط'],
@@ -457,10 +460,10 @@ export const services: NabdService[] = [
   // ── 9. رعاية كبار السن ───────────────────────────────────
   {
     id: 'elderly-care',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'شيفت تمريض 12 ساعة أو شيفت كامل 24 ساعة بمبيت. رعاية شخصية، علامات حيوية، وتنظيم أدوية.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'elderly-care',
     name: 'رعاية كبار السن',
     shortDescription: 'رعاية يومية ومتابعة منزلية لكبار السن.',
@@ -501,10 +504,10 @@ export const services: NabdService[] = [
   // ── 10. رعاية ما بعد العمليات ────────────────────────────
   {
     id: 'post-operative-care',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'متابعة الجروح الجراحية، تفريغ الدرانق، تسكين الألم بإشراف طبي، ومراقبة مؤشرات الالتهاب.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'post-operative-care',
     name: 'الرعاية بعد العمليات',
     shortDescription: 'متابعة المريض بعد العملية حتى التعافي وفق الخطة العلاجية.',
@@ -538,7 +541,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'رعاية ما بعد العمليات في المنزل دمياط | نبض',
+    seoTitle: 'الرعاية بعد العمليات في المنزل بمركز وبندر دمياط | نبض للتمريض المنزلي',
     seoDescription: 'خدمة متابعة ورعاية المريض بعد العمليات الجراحية في المنزل بدمياط.',
     keywords: ['رعاية بعد العملية دمياط', 'متابعة ما بعد العمليات دمياط'],
     whatsappMessage: 'مرحبًا، أريد حجز خدمة الرعاية بعد العمليات من نبض للتمريض المنزلي.',
@@ -547,10 +550,10 @@ export const services: NabdService[] = [
   // ── 11. تنظيم مواعيد الأدوية ──────────────────────────────
   {
     id: 'medication-management',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'فرز وتنظيم الأدوية في منسق دوائي أسبوعي وتدريب المرافقين على الجرعات والمواعيد والآثار الجانبية.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'medication-management',
     name: 'تنظيم مواعيد الأدوية',
     shortDescription: 'تنظيم وتذكير بمواعيد العلاج والإشراف التمريضي.',
@@ -590,10 +593,10 @@ export const services: NabdService[] = [
   // ── 12. جلسات البخار (نيبولايزر) ────────────────────────
   {
     id: 'nebulizer',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'جلسة نيبولايزر منزلية بمتابعة سريرية متخصصة للأصوات التنفسية وسرعة استقرار الحالة.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'nebulizer',
     name: 'جلسات البخار (Nebulizer)',
     shortDescription: 'جلسات البخار ومتابعة مرضى الجهاز التنفسي.',
@@ -636,10 +639,10 @@ export const services: NabdService[] = [
   // ── 13. رعاية الحالات المزمنة وقرح الفراش ─────────────
   {
     id: 'chronic-care',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'إجراء دقيق يتطلب مهارة عالية، تعقيم صارم، ومجهوداً أكبر. عناية متطورة بقرح الفراش، تنظيف موضعي، ومتابعة دورية.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'chronic-care',
     name: 'رعاية الحالات المزمنة وقرح الفراش',
     shortDescription: 'رعاية متخصصة للحالات المزمنة والوقاية من قرح الفراش وعلاجها.',
@@ -671,7 +674,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'رعاية الحالات المزمنة وقرح الفراش دمياط | نبض',
+    seoTitle: 'رعاية الحالات المزمنة وقرح الفراش بمركز وبندر دمياط | نبض للتمريض المنزلي',
     seoDescription: 'رعاية تمريضية متخصصة للحالات المزمنة وقرح الفراش في المنزل بدمياط.',
     keywords: ['قرح الفراش دمياط', 'رعاية حالات مزمنة دمياط'],
     whatsappMessage: 'مرحبًا، أريد الاستفسار عن رعاية الحالات المزمنة من نبض للتمريض المنزلي.',
@@ -680,10 +683,10 @@ export const services: NabdService[] = [
   // ── 14. إرشاد أهل المريض ─────────────────────────────────
   {
     id: 'family-education',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'تدريب عملي على نقل المريض، تقليب طريح الفراش، العناية بالجلد، والتعامل مع الأجهزة الطبية بأمان.',
-    targetZone: 'مركز وبندر دمياط',
+    targetZone: nabdFacts.coverageArea,
     slug: 'family-education',
     name: 'إرشاد أهل المريض',
     shortDescription: 'تعليم الأسرة أساسيات الرعاية المنزلية والمتابعة.',
@@ -716,7 +719,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'تعليم رعاية المرضى للأسرة دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'إرشاد أهل المريض بمركز وبندر دمياط | نبض للتمريض المنزلي',
     seoDescription: 'خدمة إرشاد وتعليم أسرة المريض أساسيات الرعاية التمريضية المنزلية بدمياط.',
     keywords: ['إرشاد أهل المريض دمياط', 'تعليم الرعاية المنزلية دمياط'],
     whatsappMessage: 'مرحبًا، أريد الاستفسار عن خدمة إرشاد أهل المريض من نبض.',
@@ -725,10 +728,10 @@ export const services: NabdService[] = [
   // ── 15. توفير المستلزمات والأجهزة الطبية ──────────────
   {
     id: 'medical-supplies',
-    priceRange: '',
+    priceRange: nabdFacts.priceRange,
     priceNote: '',
     executionNotes: 'توفير مباشر بسعر الشراء العادل مع تجربة وتشغيل الجهاز وشرح وتدريب عملي مجاني للمريض وأسرته.',
-    targetZone: 'مركز وبندر دمياط وكافة المحافظة',
+    targetZone: nabdFacts.coverageArea,
     slug: 'medical-supplies',
     name: 'توفير المستلزمات والأجهزة الطبية',
     shortDescription:
@@ -809,9 +812,10 @@ export const getAllCategories = (): ServiceCategory[] =>
 
 export const serviceCategories: ServiceCategory[] = [
   'الحقن',
+  'المحاليل',
   'الجروح',
   'القسطرة',
-  'المحاليل',
+  'التحاليل',
   'القياسات',
   'الرعاية',
   'الأجهزة والمستلزمات',
@@ -844,26 +848,36 @@ export interface PricingStrategy {
 
 export const pricingPolicy: PricingStrategy = {
   zonePricing: {
-    baseZone: 'مركز وبندر دمياط',
+    baseZone: nabdFacts.coverageArea,
     baseAreas: [
       'وسط دمياط (البندر)',
     ],
     extendedZones: [],
     additionalFee: '',
-    note: 'الأسعار الاسترشادية الأساسية مخصصة لمركز وبندر دمياط والمناطق القريبة، وتضاف رسوم انتقال إضافية للزيارات في المناطق الأبعد جغرافياً.',
+    note: nabdFacts.pricing,
   },
   suppliesPolicy: {
     title: 'فصل تكلفة المستلزمات الطبية عن الخدمة المهنية',
-    note: 'الأسعار المعلنة هي للخدمة المهنية والوقت والخبرة التمريضية والتعقيم الصارم فقط. في حال طلبت أسرة المريض توفير المستلزمات (شاش، قطن، سرنجات، بيتادين، محاليل، كانيولات)، يتم إضافتها لفاتورة الزيارة بسعر الصيدلية الفعلي بكل شفافية.',
+    note: 'الأسعار المعلنة للخدمة التمريضية المهنية. إذا طلبت الأسرة توفير المستلزمات الطبية، تُحسب منفصلة بسعر الصيدلية الفعلي ويُوضح ذلك قبل الزيارة.',
   },
   emergencyPolicy: {
     title: 'تسعير الطوارئ والزيارات خارج المواعيد',
-    surgeRate: '30% إلى 50%',
-    note: 'الطوارئ بتتنسق على واتساب خارج مواعيد الزيارات، وتضاف زيادة بنسبة 30% إلى 50% على أسعار الزيارات في أوقات الطوارئ المتأخرة كرسوم طوارئ وانتقال.',
+    surgeRate: '',
+    note: `${nabdFacts.hours} ${nabdFacts.coverage} ${nabdFacts.pricing}`,
   },
   chronicBundlesPolicy: {
     title: 'نظام الباقات المخفضة للحالات المزمنة',
-    discount: '10% إلى 15%',
-    note: 'للمرضى الذين يتطلبون رعاية مستمرة مثل الغيار اليومي لقرح الفراش أو كورسات الحقن المتصلة لعدة أيام أو المتابعة اليومية لكبار السن، نوفر باقات أسبوعية وشهرية بخصم 10% إلى 15%.',
+    discount: '',
+    note: 'للحالات التي تحتاج رعاية مستمرة يمكن تنسيق باقات أسبوعية أو شهرية، ويُتفق على تفاصيلها وسعرها قبل بدء الخدمة.',
   },
 }
+
+// ملخص موحد للاستخدام في Schema وllms والروابط الداخلية.
+export const activeServiceCatalog = services.filter((service) => service.active).map((service) => ({
+  slug: service.slug,
+  name: service.name,
+  category: service.category,
+  shortDescription: service.shortDescription,
+  description: service.description,
+  url: `/services/${service.slug}`,
+}))

@@ -59,11 +59,11 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
               </div>
 
               <h1 className="text-xl sm:text-2xl font-black text-navy-900 mb-2">
-                حجز موعد عبر واتساب
+                الحجز المباشر عبر WhatsApp
               </h1>
 
               <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                احجز خدمتك التمريضية الآن مباشرة وبأسرع وقت من خلال محادثة واتساب الرسمية مع فريق نبض.
+                لا يوجد نظام حجز أو مواعيد داخل الموقع. اضغط الزر لبدء محادثة WhatsApp الرسمية مع فريق نبض وتنسيق الزيارة مباشرة.
               </p>
 
               {selectedService && (
@@ -113,18 +113,17 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
                 <ol className="space-y-2 text-sm text-slate-700 list-decimal list-inside marker:font-black marker:text-gold-600 leading-relaxed">
                   <li>اختار الخدمة اللي محتاجها، أو ابعتلنا وصف الحالة.</li>
                   <li>ابعت على واتساب: الاسم، العنوان بالتفصيل، والوقت اللي يناسبك.</li>
-                  <li>بنأكدلك الموعد والسعر النهائي قبل الزيارة.</li>
-                  <li>الممرض بيوصل في الموعد، وبنتابع معاك بعد الزيارة على نفس المحادثة.</li>
+                  <li>نؤكد معك تفاصيل الزيارة والسعر النهائي في محادثة WhatsApp قبل الحضور.</li>
+                  <li>يصل فريق نبض في الوقت المتفق عليه في المحادثة، ويمكنك المتابعة على نفس المحادثة.</li>
                 </ol>
               </div>
 
               <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-start">
-                <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">مواعيد العمل</h2>
+                <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">ساعات الزيارات والطوارئ</h2>
                 <ul className="text-sm text-slate-700 leading-relaxed space-y-1">
-                  <li>الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</li>
-                  <li>زيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)</li>
-                  <li>واتساب 24 ساعة</li>
-                  <li>طوارئ تصلك في خلال ٥ دقايق</li>
+                  <li>الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل</li>
+                  <li>الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل، وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة</li>
+                  <li>نخدم مركز وبندر دمياط، وتصل خدمة الطوارئ خلال 5 دقائق داخل منطقة الخدمة</li>
                 </ul>
               </div>
 

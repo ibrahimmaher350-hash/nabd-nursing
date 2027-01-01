@@ -19,6 +19,8 @@ const TICKER_CSS = `
   /* LTR عشان المسار يبدأ من الشمال ويخرج من اليمين؛ كل عنصر جواه راجع RTL */
   direction: ltr;
   border-radius: 999px;
+  padding-inline: 0.75rem;
+  mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
   background: linear-gradient(90deg, #060917 0%, #0B122E 55%, #101A42 100%);
   border: 1px solid rgba(245, 158, 11, 0.28);
   box-shadow: 0 4px 14px rgba(6, 9, 23, 0.16);
@@ -54,7 +56,8 @@ const TICKER_CSS = `
   gap: 0.45rem;
   direction: rtl;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.5;
   font-weight: 700;
   color: #FDE68A;
   letter-spacing: 0;
@@ -65,6 +68,8 @@ const TICKER_CSS = `
   width: 5px;
   height: 5px;
   border-radius: 999px;
+  padding-inline: 0.75rem;
+  mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
   background: #F59E0B;
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14);
 }

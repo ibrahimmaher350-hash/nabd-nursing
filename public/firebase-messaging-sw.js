@@ -19,15 +19,15 @@ messaging.onBackgroundMessage(function (payload) {
   var title = n.title || 'نبض للتمريض المنزلي'
   var body = n.body || ''
   var data = (payload && payload.data) || {}
-  var url = data.bookingId ? '/booking?id=' + data.bookingId : '/'
+  var url = data.url || '/'
 
   return self.registration.showNotification(title, {
     body: body,
     icon: '/icons/icon-192.png',
     badge: '/icons/icon-72.png',
     dir: 'rtl',
-    lang: 'ar-EG',
-    data: { url: url, bookingId: data.bookingId || '' },
+    lang: 'ar-EG-u-nu-latn',
+    data: { url: url, type: data.type || 'offer_or_news' },
   })
 })
 

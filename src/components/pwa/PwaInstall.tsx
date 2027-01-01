@@ -13,7 +13,6 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice?: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
-const HIDDEN_PREFIXES = ['/app', '/admin', '/login', '/dashboard']
 
 export default function PwaInstall() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)
@@ -111,8 +110,6 @@ export default function PwaInstall() {
   useEffect(() => {
     const onPrompt = (event: Event) => {
       event.preventDefault()
-      const path = window.location.pathname
-      if (HIDDEN_PREFIXES.some((p) => path.startsWith(p))) return
       setDeferred(event as BeforeInstallPromptEvent)
       setVisible(true)
     }

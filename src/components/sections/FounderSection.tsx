@@ -42,11 +42,11 @@ export default function FounderSection() {
               <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700">
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-500">✓</span>
-                  <span>خبرة 12 عامًا في تمريض الحالات الحرجة والطوارئ</span>
+                  <span>خبرة في تمريض الحالات الحرجة والطوارئ، و12 عامًا من الخبرة في التمريض المنزلي</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-500">✓</span>
-                  <span>خبرة تزيد عن 10 سنوات في مجال التمريض المنزلي</span>
+                  <span>9,853 حالة نجاح</span>
                 </li>
               </ul>
 
@@ -71,7 +71,7 @@ export default function FounderSection() {
               {founderCertificates.length} شهادة
             </span>
           </div>
-          <p className="mb-5 text-xs leading-relaxed text-slate-500">
+          <p className="mb-5 text-xs leading-relaxed text-slate-600">
             سجل الشهادات والدورات — وتواريخ الإصدار لا تعني أن الشهادة سارية حاليًا.
           </p>
 
@@ -83,7 +83,7 @@ export default function FounderSection() {
                 <div key={group} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
                   <h4 className="mb-3 flex items-center justify-between text-sm font-black text-navy-900">
                     {group}
-                    <span className="text-[11px] font-bold text-slate-400">{items.length}</span>
+                    <span className="text-[11px] font-bold text-slate-600">{items.length}</span>
                   </h4>
                   <ul className="space-y-2.5">
                     {items.map((cert) => (
@@ -93,7 +93,7 @@ export default function FounderSection() {
                         </span>
                         <div className="min-w-0">
                           <p className="text-xs font-bold leading-snug text-navy-900">{cert.name}</p>
-                          <p className="mt-0.5 text-[11px] text-slate-500">
+                          <p className="mt-0.5 text-[11px] text-slate-600">
                             {cert.issuer} · {cert.hours ?? cert.date}
                           </p>
                         </div>

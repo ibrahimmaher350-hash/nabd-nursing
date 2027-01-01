@@ -17,15 +17,14 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import AnimatedSection from '@/components/ui/AnimatedSection'
-import { services } from '@/data/services'
-import { siteConfig } from '@/data/siteConfig'
+import { activeServiceCatalog, services } from '@/data/services'
+import { nabdAreaServedSchema, siteConfig } from '@/data/siteConfig'
 
 const PAGE_URL = 'https://nabd-nursing.vercel.app/nursing-damietta'
 
 export const metadata: Metadata = {
-  title: 'تمريض منزلي في دمياط | الخدمات والمواعيد — نبض',
-  description:
-    'تمريض منزلي في دمياط: حقن، محاليل، غيار جروح، قسطرة، كانيولا، سحب عينات، ورعاية كبار السن داخل البيت. زيارات رسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، وتغطية مركز وبندر دمياط. احجز على واتساب.',
+  title: 'تمريض منزلي في مركز وبندر دمياط — الخدمات والمواعيد',
+  description: siteConfig.descriptions.seo,
   keywords: [
     'تمريض منزلي دمياط',
     'تمريض منزلي في دمياط',
@@ -36,9 +35,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
-    title: 'تمريض منزلي في دمياط — الخدمات والمواعيد | نبض',
-    description:
-      'خدمات تمريض منزلي في دمياط وزيارات رسمية من 8:00 صباحًا حتى 12:00 منتصف الليل وطوارئ 24 ساعة، مع تغطية مركز وبندر دمياط والمناطق المحيطة.',
+    title: 'تمريض منزلي في مركز وبندر دمياط — الخدمات والمواعيد',
+    description: siteConfig.descriptions.seo,
     url: PAGE_URL,
     type: 'website',
   },
@@ -48,15 +46,15 @@ export const metadata: Metadata = {
 const pageFaqs = [
   {
     q: 'إيه الخدمات المتاحة للتمريض المنزلي في دمياط؟',
-    a: 'الخدمات المتاحة في نبض: الحقن، سحب عينات التحاليل، غيار الجروح، تركيب المحاليل الوريدية، تركيب الكانيولا، تركيب القسطرة البولية، تركيب أنبوب التغذية، ورعاية كبار السن والحالات المزمنة داخل البيت.',
+    a: `خدمات نبض الموحدة هي: ${activeServiceCatalog.map((service) => service.name).join('، ')}.`,
   },
   {
     q: 'بتغطوا أي مناطق في دمياط؟',
-    a: 'بنغطي مركز وبندر دمياط. للمناطق الأبعد بتتضاف رسوم انتقال بسيطة، وبتتقالك قبل الحجز.',
+    a: siteConfig.facts.coverage,
   },
   {
     q: 'إيه مواعيد الزيارات؟',
-    a: 'المواعيد الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل. وزيارات الطوارئ متاحة 24 ساعة في أي وقت، والجمعة طوارئ فقط.',
+    a: `${siteConfig.facts.hours} ${siteConfig.facts.coverage}`,
   },
   {
     q: 'إزاي أحجز ممرض منزلي في دمياط؟',
@@ -100,12 +98,18 @@ export default function NursingDamiettaPage() {
       '@type': 'MedicalBusiness',
       name: siteConfig.brand.name,
       telephone: siteConfig.contact.phoneE164,
-      areaServed: siteConfig.location.serviceAreas.map((area) => ({
-        '@type': 'Place',
-        name: `${area}، دمياط`,
+      areaServed: nabdAreaServedSchema,
+    },
+    areaServed: nabdAreaServedSchema,
+    description: siteConfig.descriptions.long,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'خدمات نبض للتمريض المنزلي',
+      itemListElement: activeServiceCatalog.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'MedicalProcedure', name: service.name, description: service.shortDescription, url: `https://nabd-nursing.vercel.app${service.url}` },
       })),
     },
-    areaServed: { '@type': 'City', name: 'دمياط' },
     url: PAGE_URL,
   }
 
@@ -139,10 +143,10 @@ export default function NursingDamiettaPage() {
 
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-bold backdrop-blur-md sm:text-xs">
               <MapPinIcon className="h-3.5 w-3.5 shrink-0 text-gold-400" />
-              تغطية مركز وبندر دمياط والمناطق المحيطة
+              تغطية {siteConfig.facts.coverageArea} فقط
             </span>
 
-            <h1 className="mt-4 text-[1.85rem] font-black !leading-[1.35] tracking-tight sm:text-4xl lg:text-[3rem]">
+            <h1 className="mt-4 text-[1.85rem] font-black !leading-[1.5] tracking-tight sm:text-4xl lg:text-[3rem]">
               تمريض منزلي في دمياط
               <span className="mt-1 block bg-gradient-to-r from-gold-300 via-gold-200 to-gold-400 bg-clip-text pb-1.5 text-transparent">
                 خدمات ومواعيد واضحة
@@ -150,8 +154,7 @@ export default function NursingDamiettaPage() {
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-              فريق نبض بيوصل لبيتك: حقن، محاليل، غيار جروح، قسطرة، وسحب عينات، ورعاية كبار السن — بمواعيد
-              من 8:00 ص حتى 12:00 م، وطوارئ 24 ساعة، وسعر بيتأكد قبل الزيارة.
+              {siteConfig.descriptions.long} {siteConfig.facts.hours} {siteConfig.facts.coverage}
             </p>
 
             <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
@@ -183,8 +186,7 @@ export default function NursingDamiettaPage() {
               خدمات التمريض المنزلي في دمياط
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-              الخدمة المهنية والتعقيم داخل مركز وبندر دمياط، والمستلزمات الطبية بتتحسب بسعر
-              الصيدلية الفعلي، والسعر النهائي بيتأكد قبل الزيارة.
+              {siteConfig.descriptions.services} {siteConfig.facts.pricing} {siteConfig.facts.suppliesPricing}
             </p>
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -233,7 +235,7 @@ export default function NursingDamiettaPage() {
               </div>
               <ul className="space-y-2 text-sm text-slate-700 leading-relaxed">
                 <li>المواعيد الرسمية: من 8:00 صباحًا حتى 12:00 منتصف الليل.</li>
-                <li>وزيارات الطوارئ متاحة 24 ساعة في أي وقت، والجمعة طوارئ فقط.</li>
+                <li>وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة.</li>
                 <li>زيارات منتظمة ممكنة حسب احتياج الحالة.</li>
               </ul>
             </AnimatedSection>
@@ -247,7 +249,7 @@ export default function NursingDamiettaPage() {
                 {siteConfig.location.serviceAreas.join(' · ')}
               </p>
               <p className="mt-2 text-[11px] text-slate-500 leading-relaxed">
-                المناطق الأبعد بيتم إضافة رسوم انتقال بسيطة، وبتتقالك قبل الحجز.
+                {siteConfig.facts.coverage}
               </p>
             </AnimatedSection>
           </div>

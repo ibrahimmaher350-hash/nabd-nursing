@@ -21,7 +21,7 @@ export default function FinalCTA() {
         <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-5 shadow-xs">
           <span className="w-2 h-2 rounded-full bg-gold-400 animate-ping" aria-hidden="true" />
           <span className="text-white text-xs sm:text-sm font-bold">
-            {settings.businessName || 'نبض للتمريض المنزلي'} · الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، وزيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)
+            {settings.businessName || 'نبض للتمريض المنزلي'} · الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل، وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة · نخدم مركز وبندر دمياط، وتصل خدمة الطوارئ خلال 5 دقائق داخل منطقة الخدمة
           </span>
         </div>
 
@@ -29,7 +29,7 @@ export default function FinalCTA() {
           هل تحتاج إلى ممرض منزلي الآن؟
         </h2>
         <p className="text-white/80 text-sm sm:text-base max-w-lg mx-auto mb-7 leading-relaxed">
-          تواصل معنا فوراً وسنقوم بتنسيق الزيارة التمريضية المناسبة لمنزلك بأعلى معايير الأمان والتعقيم.
+          تواصل معنا فوراً وسنقوم بتنسيق الزيارة التمريضية المناسبة لمنزلك بإجراءات أمان وتعقيم دقيقة.
         </p>
 
         {/* Buttons */}

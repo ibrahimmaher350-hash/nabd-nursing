@@ -7,6 +7,13 @@ import Link from 'next/link'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import { siteConfig } from '@/data/siteConfig'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'الصفحة غير موجودة',
+  description: 'الرابط المطلوب غير موجود. تصفح خدمات نبض للتمريض المنزلي في مركز وبندر دمياط.',
+  robots: { index: false, follow: true },
+}
 
 const quickLinks = [
   { href: '/',               label: 'الرئيسية',         icon: '🏠' },

@@ -69,7 +69,8 @@
 
   /* Typography scale */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-cairo font-bold leading-tight;
+    @apply font-cairo font-bold;
+    line-height: 1.45;
   }
 
   h1 { @apply text-2xl sm:text-3xl lg:text-5xl; }
@@ -100,7 +101,7 @@
   }
 
   .section-subtitle {
-    @apply text-medical-muted text-center mt-2 text-sm sm:text-base max-w-2xl mx-auto;
+    @apply text-slate-600 text-center mt-2 text-sm sm:text-base max-w-2xl mx-auto;
   }
 
   /* Premium card */
@@ -143,10 +144,10 @@
   /* WhatsApp button */
   .btn-whatsapp {
     @apply inline-flex items-center justify-center gap-2
-           bg-[#25D366] text-white font-bold rounded-2xl
+           bg-[#128C4B] text-white whitespace-nowrap font-bold rounded-2xl
            px-5 py-3 text-sm sm:text-base
            shadow-lg transition-all duration-200
-           hover:bg-[#1ebe5d] hover:scale-[1.02]
+           hover:bg-[#0F7A40] hover:scale-[1.02]
            active:scale-[0.98];
     min-height: 48px;
   }
@@ -154,10 +155,10 @@
   /* Call button */
   .btn-call {
     @apply inline-flex items-center justify-center gap-2
-           bg-gold-500 text-white font-bold rounded-2xl
+           bg-gold-600 text-white font-bold rounded-2xl whitespace-nowrap
            px-5 py-3 text-sm sm:text-base
            shadow-gold transition-all duration-200
-           hover:bg-gold-600 hover:scale-[1.02]
+           hover:bg-gold-700 hover:scale-[1.02]
            active:scale-[0.98];
     min-height: 48px;
   }
@@ -192,7 +193,7 @@
   .nabd-input {
     @apply w-full px-4 py-3 rounded-xl border border-medical-border
            bg-white text-medical-text text-base font-cairo
-           placeholder:text-medical-muted
+           placeholder:text-slate-500
            focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-transparent
            transition-shadow duration-200;
     min-height: 52px;

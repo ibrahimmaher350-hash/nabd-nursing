@@ -155,7 +155,7 @@ export default function PrescriptionsSection() {
       .join('\n\n')
 
   const copyPrescriptionText = async (item: Prescription) => {
-    const textToCopy = buildMedicinesOnlyText(item)
+    const textToCopy = 'تنبيه: مرجع تعليمي/مهني عام، لا يغني عن تقييم الطبيب أو وصف فردي. راجع الموانع والتداخلات والحمل والأطفال وكبار السن وقصور الكلى/الكبد قبل أي استخدام.\n\n' + buildMedicinesOnlyText(item)
 
     try {
       if (navigator?.clipboard?.writeText) {
@@ -170,7 +170,7 @@ export default function PrescriptionsSection() {
 
   const sharePrescriptionWhatsApp = (item: Prescription) => {
     // الأدوية بس في رسالة واتساب — من غير التشخيص ولا أي نص تاني
-    const message = buildMedicinesOnlyText(item)
+    const message = 'تنبيه: مرجع تعليمي/مهني عام، لا يغني عن تقييم الطبيب أو وصف فردي. راجع الموانع والتداخلات والحمل والأطفال وكبار السن وقصور الكلى/الكبد قبل أي استخدام.\n\n' + buildMedicinesOnlyText(item)
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank')
   }
 
@@ -212,7 +212,7 @@ export default function PrescriptionsSection() {
           أهم <span className="text-gold-600">الروشتات والأدوية الطبية</span> الشائعة ℞
         </h2>
         <p className="text-xs sm:text-sm text-medical-muted max-w-xl mx-auto mb-5 leading-relaxed">
-          دليلك المنظم لجميع الحالات الشائعة بالعامية المصرية؛ أدوية وجرعات واضحة، تشخيص سريع، وإمكانية نسخ الروشتة أو طلب ممرض نبض لتعليق المحاليل بالمنزل.
+          دليلك المنظم لجميع الحالات الشائعة بالعامية المصرية؛ أدوية وجرعات واضحة، تشخيص سريع، وإمكانية نسخ مع تنبيه السلامة أو طلب ممرض نبض لتعليق المحاليل بالمنزل.
         </p>
 
         {/* Search Input */}
@@ -533,12 +533,12 @@ export default function PrescriptionsSection() {
                           {isCopied ? (
                             <>
                               <CheckIcon className="w-4 h-4" />
-                              <span>تم نسخ الروشتة! ✅</span>
+                              <span>تم نسخ مع تنبيه السلامة! ✅</span>
                             </>
                           ) : (
                             <>
                               <DocumentDuplicateIcon className="w-4 h-4 text-slate-600" />
-                              <span>نسخ للصيدلية 📋</span>
+                              <span>نسخ مع تنبيه السلامة 📋</span>
                             </>
                           )}
                         </button>

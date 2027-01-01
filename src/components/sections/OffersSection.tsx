@@ -17,7 +17,7 @@ const BADGE_COLORS = {
 
 function formatDate(dateStr: string) {
   const d = new Date(dateStr)
-  return d.toLocaleDateString('ar-EG', { day: 'numeric', month: 'numeric', year: 'numeric' })
+  return d.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' })
 }
 
 function OfferCard({ offer }: { offer: NabdOffer }) {

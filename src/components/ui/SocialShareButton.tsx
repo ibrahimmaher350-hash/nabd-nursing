@@ -85,7 +85,7 @@ export default function SocialShareButton({
     }
 
     const delivery =
-      deliveryNote || 'توصيل سريع ورعاية تمريضية منزلية متخصصة لجميع مناطق دمياط.'
+      deliveryNote || 'توصيل سريع ورعاية تمريضية منزلية متخصصة لمركز وبندر دمياط.'
     text += `\n🛵 *التوصيل والرعاية المنزلية:* ${delivery}\n`
 
     text += `\n🔗 *رابط التفاصيل والطلب المباشر:*\n${fullUrl}\n`

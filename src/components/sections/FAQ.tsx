@@ -5,11 +5,17 @@
  */
 import { useState } from 'react'
 import { ChevronDownIcon, QuestionMarkCircleIcon } from '@heroicons/react/24/outline'
+import { siteConfig } from '@/data/siteConfig'
+import { activeServiceCatalog } from '@/data/services'
 
 const faqs = [
   {
-    q: 'هل الخدمة متاحة في كل مناطق دمياط؟',
-    a: 'نقدم خدماتنا داخل دمياط والمناطق التي يغطيها فريق نبض. تواصل معنا للتأكيد من منطقتك.',
+    q: 'ما خدمات نبض للتمريض المنزلي؟',
+    a: `خدمات نبض الموحدة هي: ${activeServiceCatalog.map((service) => service.name).join('، ')}.`,
+  },
+  {
+    q: 'ما نطاق تغطية نبض؟',
+    a: siteConfig.facts.coverage,
   },
   {
     q: 'هل يمكن حجز خدمة لأكثر من مرة في الأسبوع؟',
@@ -17,11 +23,11 @@ const faqs = [
   },
   {
     q: 'إيه مواعيد العمل؟',
-    a: 'الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل، وزيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط). واتساب 24 ساعة، وطوارئ تصلك في خلال ٥ دقايق.',
+    a: `${siteConfig.facts.hours} ${siteConfig.facts.coverage}`,
   },
   {
     q: 'ما هو سعر الخدمة؟',
-    a: 'السعر يحدد حسب نوع الإجراء التمريضي والحالة وموقع الزيارة المنزلية بدقة.',
+    a: `${siteConfig.facts.pricing} ${siteConfig.facts.suppliesPricing}`,
   },
   {
     q: 'هل يلزم وجود وصفة طبية؟',
@@ -29,7 +35,7 @@ const faqs = [
   },
   {
     q: 'هل بياناتي الطبية آمنة؟',
-    a: 'نعم، نلتزم بالخصوصية والسرية الطبية التامة ولا نشارك بياناتك مع أي طرف.',
+    a: 'نتعامل مع بياناتك بسرية ونستخدمها لتنسيق الخدمة فقط، وفق سياسة الخصوصية المنشورة على الموقع.',
   },
   {
     q: 'ماذا لو أردت تغيير الموعد؟',
@@ -127,7 +133,7 @@ export default function FAQ() {
               الأسئلة الشائعة
             </h2>
             <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5">
-              كل ما تحتاج معرفته عن خدمات التمريض المنزلي وطريقة الحجز والمواعيد
+              {siteConfig.descriptions.faq}
             </p>
 
             {/* Toggle Card Button */}
@@ -138,7 +144,7 @@ export default function FAQ() {
               aria-expanded={isExpanded}
             >
               <div className="flex items-center gap-2">
-                <span>{isExpanded ? 'إخفاء الأسئلة الشائعة' : 'اضغط هنا لعرض الأسئلة والإجابات (8 أسئلة)'}</span>
+                <span>{isExpanded ? 'إخفاء الأسئلة الشائعة' : 'اضغط هنا لعرض الأسئلة والإجابات ({faqs.length} أسئلة)'}</span>
               </div>
               <ChevronDownIcon
                 className={`w-5 h-5 text-gold-600 transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`}

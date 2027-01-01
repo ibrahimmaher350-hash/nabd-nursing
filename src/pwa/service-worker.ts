@@ -242,7 +242,7 @@ self.addEventListener('push', function (event) {
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-72.png',
       dir: 'rtl',
-      lang: 'ar-EG',
+      lang: 'ar-EG-u-nu-latn',
       data: data.data || {},
       actions: [
         { action: 'view', title: 'عرض التفاصيل' },
@@ -259,8 +259,7 @@ self.addEventListener('notificationclick', function (event) {
   if (event.action === 'close') return
 
   var data = event.notification.data || {}
-  var bookingId = data.bookingId
-  var url = bookingId ? '/booking?id=' + bookingId : '/'
+  var url = data.url || '/'
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {

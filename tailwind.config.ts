@@ -50,7 +50,7 @@ const config: Config = {
           warning: '#F59E0B',
           danger: '#EF4444',
           text: '#0F172A',
-          muted: '#64748B',
+          muted: '#475569',
           border: '#E2E8F0',
         },
         // Blood Bank Theme Tokens
@@ -66,7 +66,7 @@ const config: Config = {
           'purple-active': '#E8DEF8',
           'purple-light': '#EDE7F6',
           dark: '#1F2937',
-          muted: '#6B7280',
+          muted: '#4B5563',
           border: '#E5E7EB',
         },
         'blood-red': '#C0392B',
@@ -79,7 +79,7 @@ const config: Config = {
         'warning-orange': '#F39C12',
         'purple-active': '#E8DEF8',
         'text-dark': '#1F2937',
-        'text-muted': '#6B7280',
+        'text-muted': '#4B5563',
         'border-light': '#E5E7EB',
       },
       borderRadius: {

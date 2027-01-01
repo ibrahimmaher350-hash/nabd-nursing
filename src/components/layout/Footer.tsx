@@ -16,12 +16,13 @@ const footerLinks = {
     { href: '/services',                        label: 'خدمات التمريض 🩺' },
     { href: '/reviews',                         label: 'آراء عملائنا ⭐' },
     { href: '/about',                           label: 'من نحن 🏥' },
-            { href: '/medical-guide',                   label: 'الإسعافات والروشتات 🚑💊' },
-    { href: 'https://nabdhomenursing.blogspot.com/', label: 'المدونة الطبية ✍️', isExternal: true },
+            { href: '/medical-guide',                   label: 'الدليل التوعوي والإسعافات 🚑' },
+    { href: '/blog', label: 'المدونة الطبية ✍️', isExternal: false },
         { href: '/contact',                         label: 'تواصل معنا' },
   ],
   legal: [
     { href: '/medical-disclaimer', label: 'إخلاء المسؤولية الطبي' },
+    { href: '/privacy-policy', label: 'سياسة الخصوصية' },
   ],
 }
 
@@ -131,11 +132,11 @@ export default function Footer() {
               </div>
               <div>
                 <p className="font-extrabold text-lg leading-tight group-hover:text-gold-300 transition-colors">{settings.businessName || 'نبض للتمريض المنزلي'}</p>
-                <p className="text-white/60 text-sm">{siteConfig.location.addressDisplay}</p>
+                <p className="text-white/80 text-sm">{siteConfig.location.addressDisplay}</p>
               </div>
             </Link>
             <p className="text-white/70 text-sm leading-relaxed mb-5">
-              {siteConfig.brand.description}
+              {siteConfig.descriptions.short}
             </p>
             <p className="text-gold-300 text-sm font-semibold italic">
               {settings.tagline || siteConfig.brand.tagline}
@@ -195,10 +196,9 @@ export default function Footer() {
             <h3 className="font-bold text-base mb-3 text-white">الاتصال والحجز</h3>
 
             <ul className="mb-4 space-y-1 text-[12px] leading-relaxed text-white/75">
-              <li>الزيارات الرسمية من 8:00 صباحًا حتى 12:00 منتصف الليل</li>
-              <li>زيارات الطوارئ 24 ساعة (الجمعة طوارئ فقط)</li>
-              <li>واتساب 24 ساعة</li>
-              <li>طوارئ تصلك في خلال ٥ دقايق</li>
+              <li>{siteConfig.facts.hours}</li>
+              <li>{siteConfig.facts.serviceAreaDisplay}</li>
+              <li>{siteConfig.facts.coverage}</li>
             </ul>
 
             <div className="flex flex-col gap-2.5 mb-5">
@@ -214,7 +214,7 @@ export default function Footer() {
 
               {/* WhatsApp */}
               <a
-                href="https://wa.me/201001097896"
+                href={siteConfig.officialLinks.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-xs sm:text-sm font-semibold transition-colors"
@@ -226,7 +226,7 @@ export default function Footer() {
 
               {/* Telegram */}
               <a
-                href="https://t.me/Ibrahim5k"
+                href={siteConfig.officialLinks.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-xs sm:text-sm font-semibold transition-colors"
@@ -238,13 +238,13 @@ export default function Footer() {
 
             {/* Official Platforms */}
             <div>
-              <p className="text-xs text-white/50 mb-2.5 font-semibold uppercase tracking-wide">
+              <p className="text-xs text-white/75 mb-2.5 font-semibold uppercase tracking-wide">
                 منصات نبض الرسمية
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {/* Facebook Page */}
                 <a
-                  href="https://www.facebook.com/profile.php?id=61593884400330"
+                  href={siteConfig.officialLinks.facebookPage}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
@@ -254,21 +254,14 @@ export default function Footer() {
                   <span className="truncate">صفحة نبض</span>
                 </a>
 
-                {/* Responsible Profile */}
-                <a
-                  href="https://www.facebook.com/share/19gZWtCPLc/"
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
-                  aria-label="الملف الشخصي المسؤول عن نبض – إبراهيم ماهر"
-                >
-                  <UserIcon />
-                  <span className="truncate">إبراهيم ماهر</span>
+                {/* Instagram */}
+                <a href={siteConfig.officialLinks.instagram} target="_blank" rel="me noopener noreferrer" className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors" aria-label="إنستجرام نبض للتمريض المنزلي">
+                  <span aria-hidden="true">◎</span><span className="truncate">إنستجرام نبض</span>
                 </a>
 
                 {/* Facebook Group */}
                 <a
-                  href="https://www.facebook.com/share/g/1BmBygobMw/"
+                  href={siteConfig.officialLinks.facebookGroup}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
@@ -280,19 +273,19 @@ export default function Footer() {
 
                 {/* Blogger */}
                 <a
-                  href={siteConfig.social.blogger}
+                  href={siteConfig.officialLinks.blogger}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
-                  aria-label="مدونة نبض – Blogger"
+                  aria-label="مدونة نبض على Blogger"
                 >
                   <BlogIcon />
-                  <span className="truncate">مدونة نبض</span>
+                  <span className="truncate">Blogger نبض</span>
                 </a>
 
                 {/* Google Business */}
                 <a
-                  href="https://www.google.com/maps?cid=5325589470711852832"
+                  href={siteConfig.officialLinks.googleMaps}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
@@ -304,7 +297,7 @@ export default function Footer() {
 
                 {/* Google Reviews */}
                 <a
-                  href={siteConfig.social.googleReviews}
+                  href={siteConfig.officialLinks.googleReview}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30"
@@ -314,21 +307,14 @@ export default function Footer() {
                   <span className="truncate">التقييمات ⭐</span>
                 </a>
 
-                {/* LinkedIn */}
-                <a
-                  href={siteConfig.social.linkedin}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors col-span-2"
-                  aria-label="لينكدإن — إبراهيم ماهر، مؤسس نبض"
-                >
-                  <LinkedInIcon />
-                  <span className="truncate">لينكدإن — إبراهيم ماهر</span>
+                {/* Join us */}
+                <a href={siteConfig.officialLinks.joinUs} className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors" aria-label="انضم لفريق نبض">
+                  <UserIcon /><span className="truncate">انضم لفريق نبض</span>
                 </a>
 
                 {/* Cezma Store */}
                 <a
-                  href="https://cezma.com/store/nabd.nu"
+                  href={siteConfig.officialLinks.cezmaStore}
                   target="_blank"
                   rel="me noopener noreferrer"
                   className="flex items-center gap-1.5 p-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30 col-span-2"
@@ -337,6 +323,12 @@ export default function Footer() {
                   <StoreIcon />
                   <span>متجر نبض على سيزما (Cezma) 🛒</span>
                 </a>
+              </div>
+              <p className="text-xs text-white/60 mt-4 mb-2 font-semibold">روابط المؤسس الشخصية</p>
+              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/65">
+                <a href={siteConfig.founderLinks.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">فيسبوك إبراهيم ماهر</a>
+                <a href={siteConfig.founderLinks.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">لينكدإن</a>
+                <a href={siteConfig.founderLinks.portfolio} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">الموقع الشخصي</a>
               </div>
             </div>
           </div>
@@ -355,8 +347,8 @@ export default function Footer() {
       {/* ── Copyright ── */}
       <div className="border-t border-white/10">
         <div className="section-container py-4">
-          <p className="text-center text-white/40 text-xs">
-            © {currentYear} {siteConfig.brand.name} — جميع الحقوق محفوظة
+          <p className="text-center text-white/70 text-xs">
+            © {currentYear} {siteConfig.brand.name} — {siteConfig.location.footerLocation} — جميع الحقوق محفوظة
           </p>
         </div>
       </div>

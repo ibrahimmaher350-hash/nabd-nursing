@@ -3,6 +3,7 @@
  * components/sections/FacebookPostSection.tsx
  * قسم مبسط — زر فيسبوك فقط بدون تفاصيل زائدة
  */
+import { siteConfig } from '@/data/siteConfig'
 
 const FacebookIcon = () => (
   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -27,7 +28,7 @@ export default function FacebookPostSection() {
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
-              href="https://www.facebook.com/profile.php?id=61593884400330"
+              href={siteConfig.officialLinks.facebookPage}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#0c65d8] text-white font-bold px-6 py-3 rounded-2xl text-sm shadow-md active:scale-95 transition-all"
@@ -37,7 +38,7 @@ export default function FacebookPostSection() {
             </a>
 
             <a
-              href="https://www.facebook.com/share/g/1BmBygobMw/"
+              href={siteConfig.officialLinks.facebookGroup}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-white hover:bg-navy-50 text-navy-700 font-bold px-5 py-3 rounded-2xl text-sm border border-navy-200 active:scale-95 transition-all"

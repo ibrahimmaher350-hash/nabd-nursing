@@ -1,7 +1,7 @@
 /**
  * lib/providers/BloggerProvider.ts — نبض للتمريض المنزلي
  * Blogger API adapter — abstraction layer for blog content.
- * Swappable with Firestore/WordPress/Headless CMS in the future.
+ * Public blog content only; no patient or appointment data.
  */
 
 export interface BlogPost {
