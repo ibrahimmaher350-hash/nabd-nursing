@@ -134,11 +134,11 @@ export default function Header() {
             <div className="hidden lg:flex items-center gap-2.5">
               <a
                 href={getCallUrl()}
-                className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-extrabold text-navy-800 bg-slate-100 hover:bg-slate-200 px-3.5 py-2.5 rounded-full transition-all border border-slate-200"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs xl:text-sm font-extrabold text-navy-800 bg-slate-100 hover:bg-slate-200 px-3 xl:px-3.5 py-2.5 rounded-full transition-all border border-slate-200"
                 onClick={() => analytics.clickCall('header')}
               >
                 <PhoneIcon className="w-4 h-4 text-gold-600" />
-                <span dir="ltr">{settings.phone}</span>
+                <span dir="ltr" className="whitespace-nowrap tabular-nums">{settings.phone}</span>
               </a>
 
               <a
