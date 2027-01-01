@@ -98,7 +98,7 @@ export default function Header() {
             </Link>
 
             {/* ── Desktop Navigation Links ── */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="القائمة الرئيسية">
+            <nav className="hidden lg:flex min-w-0 items-center gap-0.5 xl:gap-1.5" aria-label="القائمة الرئيسية">
               {navLinks.map((link) =>
                 link.isExternal ? (
                   <a
@@ -145,7 +145,7 @@ export default function Header() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs xl:text-sm font-black text-white bg-[#25D366] hover:bg-[#1ebe5d] px-5 py-2.5 rounded-full shadow-[0_4px_16px_rgba(37,211,102,0.32)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.42)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs xl:text-sm font-black text-white bg-[#25D366] hover:bg-[#1ebe5d] px-5 py-2.5 rounded-full shadow-[0_4px_16px_rgba(37,211,102,0.32)] hover:shadow-[0_6px_20px_rgba(37,211,102,0.42)] hover:scale-[1.02] active:scale-[0.98] transition-all"
                 onClick={() => analytics.clickWhatsApp('header')}
               >
                 <span>احجز عبر واتساب</span>
