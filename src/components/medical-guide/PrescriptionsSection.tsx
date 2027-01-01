@@ -461,7 +461,7 @@ export default function PrescriptionsSection() {
       ) : (
         <div className="flex flex-col gap-4">
           {filteredPrescriptions.map((entry) => {
-            const prescription: any = details[entry.id] || entry
+            const prescription = (details[entry.id] || entry) as Prescription
             const isExpanded = expandedId === entry.id
             const isCopied = copiedId === prescription.id
 
@@ -510,17 +510,17 @@ export default function PrescriptionsSection() {
 
                       <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
                         <span className="text-[10px] text-slate-400 font-bold">أبرز الأدوية:</span>
-                        {prescription.medicines.slice(0, 3).map((med, mIdx) => (
+                        {entry.topMedicineNames.map((name, mIdx) => (
                           <span
                             key={mIdx}
                             className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-semibold border border-slate-200/60"
                           >
-                            💊 {med.tradeName.split('(')[0].trim()}
+                            💊 {name}
                           </span>
                         ))}
-                        {prescription.medicines.length > 3 && (
+                        {entry.medicineCount > 3 && (
                           <span className="text-[10px] text-navy-600 font-black">
-                            +{prescription.medicines.length - 3} أدوية أخرى
+                            +{entry.medicineCount - 3} أدوية أخرى
                           </span>
                         )}
                       </div>

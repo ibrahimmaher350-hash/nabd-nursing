@@ -17,6 +17,7 @@ import {
   SparklesIcon,
 } from '@heroicons/react/24/solid'
 import { firstAidIndex } from '@/data/firstAidIndex'
+import type { FirstAidItem } from '@/data/firstAidData'
 import { siteConfig } from '@/data/siteConfig'
 
 const FIRST_AID_CATEGORIES = [
@@ -297,7 +298,7 @@ export default function FirstAidSection() {
       ) : (
         <div className="flex flex-col gap-4">
           {filteredItems.map((entry) => {
-            const item: any = details[entry.id] || entry
+            const item = (details[entry.id] || entry) as FirstAidItem
             const isExpanded = expandedId === entry.id
             const currentAge = activeAgeGroup[item.id] || 'general'
             const selectedAgeProtocol = item.ageVariations?.find(
