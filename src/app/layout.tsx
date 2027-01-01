@@ -29,10 +29,11 @@ export const metadata: Metadata = {
     description: siteConfig.seo.defaultDescription,
     images: [
       {
-        url: '/og-image.jpg',
+        url: siteConfig.seo.ogImage,
         width: 1200,
         height: 630,
-        alt: siteConfig.brand.name,
+        alt: siteConfig.seo.ogImageAlt,
+        type: 'image/jpeg',
       },
     ],
   },
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: siteConfig.seo.defaultTitle,
     description: siteConfig.seo.defaultDescription,
-    images: ['/og-image.jpg'],
+    images: [{ url: siteConfig.seo.ogImage, alt: siteConfig.seo.ogImageAlt }],
   },
 
   // Robots
@@ -53,12 +54,39 @@ export const metadata: Metadata = {
       index: true,
       follow: true,
       'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
     },
+  },
+
+  applicationName: siteConfig.brand.name,
+  authors: [{ name: 'إبراهيم ماهر — نبض للتمريض المنزلي', url: nabdFounderLinks.portfolio }],
+  creator: siteConfig.brand.name,
+  publisher: siteConfig.brand.name,
+  category: 'health',
+  referrer: 'strict-origin-when-cross-origin',
+  formatDetection: { telephone: true, email: false, address: false },
+  alternates: {
+    // No root canonical: each page sets its own (see buildPageMetadata).
+    types: {
+      'text/plain': [
+        { url: '/llms.txt', title: 'LLMs.txt — نبض للتمريض المنزلي' },
+        { url: '/llms-full.txt', title: 'LLMs-full.txt — نبض للتمريض المنزلي' },
+      ],
+    },
+  },
+
+  // PWA على iPhone: عنوان الشاشة الرئيسية يطابق short_name في الـ manifest
+  appleWebApp: {
+    capable: true,
+    title: 'نبض',
+    statusBarStyle: 'black-translucent',
   },
 
   // Icons
   icons: {
     icon: [
+      { url: '/favicon.ico', sizes: 'any' },
       { url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
       { url: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
@@ -79,7 +107,11 @@ export const metadata: Metadata = {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || siteConfig.seo.googleSiteVerification || undefined,
     yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
     other: {
-      'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || siteConfig.seo.bingSiteVerification || '',
+      // Only emit the Bing token when one is actually configured —
+      // an empty msvalidate.01 meta is invalid.
+      ...((process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || siteConfig.seo.bingSiteVerification)
+        ? { 'msvalidate.01': (process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || siteConfig.seo.bingSiteVerification) as string }
+        : {}),
       'openai-business-profile': 'openai-business-profile=UmVddSW8WPOTf6JeXU9BLRp0qu3sthheIA-a7kvL71Y',
     },
   },
@@ -95,14 +127,16 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  // يطابق theme_color في الـ manifest، وcover لاستخدام safe-area في standalone
+  viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#1B2B6B' },
+    { media: '(prefers-color-scheme: light)', color: '#0B122E' },
     { media: '(prefers-color-scheme: dark)',  color: '#0B122E' },
   ],
 }
 
 // ── JSON-LD Structured Data ───────────────────────────────────
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nabd-nursing.vercel.app'
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nabd-nursing.vercel.app').replace(/\/$/, '')
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -112,14 +146,29 @@ const organizationSchema = {
   alternateName: ['نبض', 'Nabd Nursing', 'نبض للتمريض المنزلي بدمياط'],
   description: nabdDescriptions.long,
   url: SITE_URL,
+  slogan: siteConfig.brand.tagline,
   logo: {
     '@type': 'ImageObject',
     url: `${SITE_URL}/logo.jpg`,
-    width: '512',
-    height: '512',
+    width: 1024,
+    height: 1024,
   },
-  image: `${SITE_URL}/images/nabd-hero-poster.jpg`,
+  image: [
+    `${SITE_URL}${siteConfig.seo.ogImage}`,
+    `${SITE_URL}/images/nabd-hero-poster.jpg`,
+  ],
   telephone: siteConfig.contact.phoneE164,
+  priceRange: `${nabdFacts.priceMin}-${nabdFacts.priceMax} EGP`,
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      telephone: siteConfig.contact.phoneE164,
+      contactType: 'customer service',
+      areaServed: 'EG',
+      availableLanguage: ['ar-EG'],
+      url: siteConfig.officialLinks.whatsapp,
+    },
+  ],
   currenciesAccepted: 'EGP',
   paymentAccepted: 'Cash, Vodafone Cash, InstaPay',
   address: {
@@ -150,12 +199,38 @@ const organizationSchema = {
     'PrimaryCare',
     'Geriatric',
   ],
+  knowsAbout: activeServiceCatalog.map((service) => service.name),
   availableService: activeServiceCatalog.map((service) => ({
     '@type': 'MedicalProcedure',
     name: service.name,
     description: service.shortDescription,
     url: `${SITE_URL}${service.url}`,
   })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'خدمات نبض للتمريض المنزلي',
+    url: `${SITE_URL}/services`,
+    itemListElement: activeServiceCatalog.map((service) => ({
+      '@type': 'Offer',
+      url: `${SITE_URL}${service.url}`,
+      priceCurrency: 'EGP',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: nabdFacts.priceMin,
+        maxPrice: nabdFacts.priceMax,
+        priceCurrency: 'EGP',
+        description: nabdFacts.pricing,
+      },
+      availability: 'https://schema.org/InStock',
+      areaServed: nabdAreaServedSchema,
+      itemOffered: {
+        '@type': 'MedicalProcedure',
+        name: service.name,
+        description: service.shortDescription,
+        url: `${SITE_URL}${service.url}`,
+      },
+    })),
+  },
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: nabdFacts.ratingValue,
@@ -196,8 +271,10 @@ const websiteSchema = {
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   name: siteConfig.brand.name,
-  url: SITE_URL,
+  alternateName: ['نبض', 'Nabd Nursing'],
+  url: `${SITE_URL}/`,
   inLanguage: 'ar-EG-u-nu-latn',
+  publisher: { '@id': `${SITE_URL}/#organization` },
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -221,7 +298,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="ar"
+      lang="ar-EG"
       dir="rtl"
       suppressHydrationWarning
     >
@@ -269,30 +346,21 @@ export default function RootLayout({
         <meta name="geo.placename" content="دمياط" />
         <meta name="geo.position" content="31.4165;31.8133" />
         <meta name="ICBM" content="31.4165, 31.8133" />
-        <meta name="format-detection" content="telephone=yes" />
+                {/* apple-* تأتي من metadata.appleWebApp أعلاه حتى لا تتكرر */}
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="apple-mobile-web-app-title" content="نبض للتمريض" />
 
         {/* Facebook Algorithm Compliance */}
         {process.env.NEXT_PUBLIC_FB_APP_ID && (
           <meta property="fb:app_id" content={process.env.NEXT_PUBLIC_FB_APP_ID} />
         )}
-        <meta property="article:author" content={nabdFounderLinks.facebook} />
+        {/* og:*, twitter:*, robots, googlebot and author come from the
+            Metadata API above and per-page buildPageMetadata — do not
+            repeat them here or Facebook/Google see duplicate tags. */}
         <meta property="article:publisher" content={nabdOfficialLinks.facebookPage} />
-        <meta property="og:locale" content="ar_EG" />
-        <meta property="og:site_name" content="نبض للتمريض المنزلي — دمياط" />
-        <meta property="og:type" content="website" />
-        <meta name="author" content="إبراهيم ماهر — نبض للتمريض المنزلي" />
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        <meta name="googlebot" content="index, follow" />
-        <meta name="rating" content="general" />
-        <meta name="revisit-after" content="7 days" />
-        <meta name="language" content="Arabic" />
 
         {/* AI & LLM Search Engine Discovery */}
         <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLMs-full.txt" />
         <link rel="help" href="/llms.txt" />
 
         {/* Preconnect for performance */}
@@ -300,7 +368,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
         />
         <link rel="dns-prefetch" href="https://wa.me" />
       </head>

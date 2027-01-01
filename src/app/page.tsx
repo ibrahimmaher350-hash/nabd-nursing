@@ -15,14 +15,17 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 import FacebookPostSection from '@/components/sections/FacebookPostSection'
 import FAQ from '@/components/sections/FAQ'
 import FinalCTA from '@/components/sections/FinalCTA'
+import OfficialLinksBlock from '@/components/sections/OfficialLinksBlock'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { siteConfig } from '@/data/siteConfig'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: siteConfig.seo.defaultTitle,
   description: siteConfig.seo.defaultDescription,
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/' },
-}
+  path: '/',
+  keywords: siteConfig.seo.keywords,
+})
 
 // Revalidate every hour
 export const revalidate = 3600
@@ -68,6 +71,9 @@ export default async function HomePage() {
         <AnimatedSection direction="up" amount={0.2}>
           <FinalCTA />
         </AnimatedSection>
+
+        {/* 12. روابط نبض الرسمية */}
+        <OfficialLinksBlock />
       </main>
 
       <Footer />

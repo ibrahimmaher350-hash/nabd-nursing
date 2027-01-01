@@ -30,6 +30,15 @@
 - الهاتف وWhatsApp: 01001097896 — https://wa.me/201001097896
 - تنبيه طبي: محتوى الدليل والمدونة توعوي/مهني عام ولا يغني عن تقييم الطبيب أو وصف فردي؛ في الحالات المهددة للحياة اتصل بالإسعاف 123.
 
+## صفحات الموقع
+- [تمريض منزلي في مركز وبندر دمياط](https://nabd-nursing.vercel.app/nursing-damietta): الخدمات والأسعار والمواعيد ومنطقة التغطية والأسئلة الشائعة.
+- [الحجز عبر WhatsApp](https://nabd-nursing.vercel.app/booking): الحجز مباشرة عبر WhatsApp فقط؛ لا يوجد نظام حجز أو مواعيد أو سجل مرضى على الموقع.
+- [توصيات المرضى](https://nabd-nursing.vercel.app/medical-guide/patient-recommendations): 31 قسمًا من الإرشادات المبسطة للمرضى وأسرهم ضمن الدليل الطبي.
+- [من نحن](https://nabd-nursing.vercel.app/about): نبذة عن نبض للتمريض المنزلي وخبرته ومنطقة خدمته.
+- [تواصل معنا](https://nabd-nursing.vercel.app/contact): الهاتف وWhatsApp ومنصات نبض الرسمية.
+- [إخلاء المسؤولية الطبي](https://nabd-nursing.vercel.app/medical-disclaimer): حدود المحتوى التوعوي والرعاية المنزلية.
+- [خريطة الموقع](https://nabd-nursing.vercel.app/sitemap.xml): كل الصفحات والخدمات القابلة للفهرسة.
+
 ## روابط نبض الرسمية
 - الموقع: https://nabd-nursing.vercel.app/
 - الخدمات: https://nabd-nursing.vercel.app/services
@@ -52,5 +61,7 @@
 - فيسبوك: https://www.facebook.com/ibrahim.maher55
 - لينكدإن: https://www.linkedin.com/in/ibrahim-maher-nursing
 - الموقع الشخصي: https://ibrahim-maher-portfolio.vercel.app/
+
+## حدود الحجز والبيانات
 - الحجز: مباشر عبر WhatsApp فقط على https://wa.me/201001097896. لا يوجد على الموقع نظام حجز داخلي أو جدول مواعيد أو سجل مرضى أو كود مريض.
 - الإشعارات: اختيارية بموافقة صريحة لعروض نبض والجديد فقط، ويمكن إيقافها في أي وقت، ولا ترتبط بحجز أو موعد أو بيانات مريض.

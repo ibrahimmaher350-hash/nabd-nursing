@@ -1,10 +1,14 @@
 import type { Metadata } from 'next'
 import PatientRecommendationsClient from '@/components/medical-guide/PatientRecommendationsClient'
+import { siteConfig } from '@/data/siteConfig'
+import { buildPageMetadata, webPageSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'توصيات المرضى — الدليل الطبي | نبض للتمريض المنزلي بدمياط',
-  description:
-    'دليل توصيات المرضى من نبض للتمريض المنزلي بدمياط: 31 قسمًا تغطي الرعاية المركزة والحساسية والسكر والضغط والقلب والكلى والسرطان والرعاية التلطيفية والجروح والقسطرة والتغذية بالأنبوب والوقاية من السقوط وغيرها.',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'توصيات المرضى — الدليل الطبي بدمياط',
+  description: siteConfig.descriptions.patientRecommendations,
+  path: '/medical-guide/patient-recommendations',
+  type: 'article',
   keywords: [
     'توصيات المرضى',
     'دليل طبي للمرضى',
@@ -14,17 +18,14 @@ export const metadata: Metadata = {
     'العناية بمرضى السرطان في المنزل',
     'الوقاية من قرح الفراش',
   ],
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/medical-guide/patient-recommendations' },
-  openGraph: {
-    title: 'توصيات المرضى | نبض للتمريض المنزلي — دمياط',
-    description:
-      'إرشادات مبسطة للمرضى وأسرهم في 31 قسمًا: الرعاية المركزة، الحساسية، السكر، الضغط، القلب، الكلى، السرطان، الرعاية التلطيفية، الجروح، القسطرة، التغذية بالأنبوب، السقوط وغيرها.',
-    url: 'https://nabd-nursing.vercel.app/medical-guide/patient-recommendations',
-    type: 'article',
-  },
-}
+})
 
 
 export default function PatientRecommendationsPage() {
-  return <PatientRecommendationsClient />
+  return (
+    <>
+      <JsonLd data={webPageSchema({ type: 'MedicalWebPage', name: 'توصيات المرضى — الدليل الطبي | نبض للتمريض المنزلي', description: siteConfig.descriptions.patientRecommendations, path: '/medical-guide/patient-recommendations', breadcrumb: [{ name: 'الرئيسية', path: '/' }, { name: 'الدليل الطبي', path: '/medical-guide' }, { name: 'توصيات المرضى', path: '/medical-guide/patient-recommendations' }] })} />
+      <PatientRecommendationsClient />
+    </>
+  )
 }

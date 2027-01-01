@@ -17,6 +17,7 @@ import ServiceOfferBanner from '@/components/ui/ServiceOfferBanner'
 import MedicalSuppliesView from '@/components/services/MedicalSuppliesView'
 import SocialShareButton from '@/components/ui/SocialShareButton'
 import { nabdAreaServedSchema, siteConfig, getWhatsAppUrl } from '@/data/siteConfig'
+import { absoluteUrl, buildPageMetadata } from '@/lib/seo'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -31,41 +32,17 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const service = getServiceBySlug(slug)
-  if (!service) return {}
+  if (!service || !service.active) {
+    return { title: 'الخدمة غير موجودة', robots: { index: false, follow: true } }
+  }
 
-  const isMedicalSupplies = slug === 'medical-supplies'
-  const ogImageUrl = isMedicalSupplies ? '/vivachek.png' : '/og-image.jpg'
-  const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nabd-nursing.vercel.app'
-  const pageUrl = `${BASE_URL}/services/${slug}`
-
-  return {
+  return buildPageMetadata({
     title: service.seoTitle,
     description: service.seoDescription,
+    path: `/services/${slug}`,
     keywords: service.keywords,
-    alternates: { canonical: pageUrl },
-    openGraph: {
-      title: service.seoTitle,
-      description: service.seoDescription,
-      url: pageUrl,
-      siteName: siteConfig.brand.name,
-      locale: 'ar_EG',
-      type: 'website',
-      images: [
-        {
-          url: ogImageUrl,
-          width: isMedicalSupplies ? 800 : 1200,
-          height: isMedicalSupplies ? 800 : 630,
-          alt: service.name,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: service.seoTitle,
-      description: service.seoDescription,
-      images: [ogImageUrl],
-    },
-  }
+    imageAlt: `${service.name} — نبض للتمريض المنزلي بمركز وبندر دمياط`,
+  })
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -78,16 +55,44 @@ export default async function ServicePage({ params }: Props) {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': `${absoluteUrl(`/services/${slug}`)}#service`,
     name: service.name,
     description: service.description,
-    provider: {
-      '@type': 'LocalBusiness',
-      name: siteConfig.brand.name,
-      telephone: siteConfig.contact.phoneE164,
-      areaServed: nabdAreaServedSchema,
-    },
+    url: absoluteUrl(`/services/${slug}`),
+    image: absoluteUrl(siteConfig.seo.ogImage),
+    provider: { '@id': `${absoluteUrl('/')}#organization` },
     areaServed: nabdAreaServedSchema,
     serviceType: service.category,
+    category: service.category,
+    audience: { '@type': 'PeopleAudience', audienceType: 'مرضى الرعاية المنزلية وعائلاتهم في مركز وبندر دمياط' },
+    hoursAvailable: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+        opens: '08:00',
+        closes: '00:00',
+        description: siteConfig.facts.hours,
+      },
+    ],
+    offers: {
+      '@type': 'Offer',
+      url: absoluteUrl(`/services/${slug}`),
+      priceCurrency: 'EGP',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: siteConfig.facts.priceMin,
+        maxPrice: siteConfig.facts.priceMax,
+        priceCurrency: 'EGP',
+        description: siteConfig.facts.pricing,
+      },
+      availability: 'https://schema.org/InStock',
+      areaServed: nabdAreaServedSchema,
+      seller: { '@id': `${absoluteUrl('/')}#organization` },
+    },
+    isRelatedTo: services
+      .filter((s) => s.active && s.slug !== slug)
+      .slice(0, 4)
+      .map((s) => ({ '@type': 'Service', name: s.name, url: absoluteUrl(`/services/${s.slug}`) })),
   }
 
   const faqSchema = service.faq.length > 0 ? {
@@ -100,14 +105,13 @@ export default async function ServicePage({ params }: Props) {
     })),
   } : null
 
-  const BASE_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nabd-nursing.vercel.app'
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: BASE_SITE_URL },
-      { '@type': 'ListItem', position: 2, name: 'الخدمات', item: `${BASE_SITE_URL}/services` },
-      { '@type': 'ListItem', position: 3, name: service.name, item: `${BASE_SITE_URL}/services/${slug}` },
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'الخدمات', item: absoluteUrl('/services') },
+      { '@type': 'ListItem', position: 3, name: service.name, item: absoluteUrl(`/services/${slug}`) },
     ],
   }
 
@@ -192,7 +196,7 @@ export default async function ServicePage({ params }: Props) {
                   title={service.name}
                   description={service.shortDescription}
                   url={`/services/${slug}`}
-                  image={slug === 'medical-supplies' ? '/vivachek.png' : '/og-image.jpg'}
+                  image={siteConfig.seo.ogImage}
                   variant="button"
                   buttonText="مشاركة الخدمة 📢"
                   className="bg-white/10 hover:bg-white/20 text-white border-white/30 px-6 py-3.5 w-full sm:w-auto"

@@ -22,7 +22,7 @@ interface SocialShareButtonProps {
   title: string
   description: string
   url: string // relative or absolute
-  image?: string // e.g. '/vivachek.png' or '/og-image.jpg'
+  image?: string // e.g. '/og-image-1200x630.jpg'
   variant?: 'button' | 'icon' | 'compact' | 'ghost'
   buttonText?: string
   className?: string
@@ -39,7 +39,7 @@ export default function SocialShareButton({
   title,
   description,
   url,
-  image = '/og-image.jpg',
+  image = '/og-image-1200x630.jpg',
   variant = 'button',
   buttonText = 'مشاركة',
   className = '',
@@ -284,9 +284,10 @@ export default function SocialShareButton({
                   <div className="relative aspect-[1.91/1] w-full bg-slate-200 flex items-center justify-center overflow-hidden">
                     <Image
                       src={image}
-                      alt={title}
+                      alt={`${title} — نبض للتمريض المنزلي`}
                       width={450}
                       height={235}
+                      sizes="450px"
                       className="object-cover w-full h-full"
                     />
                     <div className="absolute top-2 start-2 bg-navy-900/85 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-md backdrop-blur-xs">

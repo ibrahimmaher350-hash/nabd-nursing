@@ -25,8 +25,12 @@ function BlogCard({ post }: { post: BlogPost }) {
           <img
             src={post.thumbnail}
             alt={`صورة مقال: ${post.title}`}
+            width={640}
+            height={400}
             className="w-full h-full object-cover"
             loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
           />
         ) : (
           <div className="flex flex-col items-center gap-2 text-navy-400">

@@ -3,18 +3,13 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import { siteConfig } from '@/data/siteConfig'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'سياسة الخصوصية',
   description: 'سياسة خصوصية نبض للتمريض المنزلي بمركز وبندر دمياط: الحجز المباشر عبر WhatsApp، وعدم وجود نظام مواعيد أو سجل مرضى على الموقع، وإشعارات العروض الاختيارية.',
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/privacy-policy' },
-  openGraph: {
-    title: 'سياسة الخصوصية',
-    description: 'كيف يتعامل نبض للتمريض المنزلي مع التواصل عبر WhatsApp والانضمام للفريق وإشعارات العروض والجديد.',
-    url: 'https://nabd-nursing.vercel.app/privacy-policy',
-    type: 'website',
-  },
-}
+  path: '/privacy-policy',
+})
 
 const sections = [
   {

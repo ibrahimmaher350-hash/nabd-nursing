@@ -5,16 +5,19 @@ import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import { PhoneIcon, ArrowRightIcon } from '@heroicons/react/24/solid'
 import { siteConfig } from '@/data/siteConfig'
+import { buildPageMetadata, webPageSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'تواصل معنا',
-  description: `${siteConfig.descriptions.short} تواصل عبر الهاتف أو واتساب أو منصات نبض الرسمية.`,
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/contact' },
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'تواصل مع نبض للتمريض المنزلي في دمياط',
+  description: siteConfig.descriptions.contact,
+  path: '/contact',
+})
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={webPageSchema({ type: 'ContactPage', name: 'تواصل مع نبض للتمريض المنزلي في دمياط', description: siteConfig.descriptions.contact, path: '/contact', breadcrumb: [{ name: 'الرئيسية', path: '/' }, { name: 'تواصل معنا', path: '/contact' }] })} />
       <Header />
 
       <main id="main-content" className="min-h-[85vh] bg-medical-gray pb-24 sm:pb-16">

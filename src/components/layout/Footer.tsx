@@ -13,16 +13,35 @@ import { useSettings } from '@/context/SettingsContext'
 
 const footerLinks = {
   main: [
-    { href: '/services',                        label: 'خدمات التمريض 🩺' },
-    { href: '/reviews',                         label: 'آراء عملائنا ⭐' },
-    { href: '/about',                           label: 'من نحن 🏥' },
-            { href: '/medical-guide',                   label: 'الدليل التوعوي والإسعافات 🚑' },
-    { href: '/blog', label: 'المدونة الطبية ✍️', isExternal: false },
-        { href: '/contact',                         label: 'تواصل معنا' },
+    { href: '/services', label: 'خدمات التمريض المنزلي 🩺' },
+    { href: '/nursing-damietta', label: 'تمريض منزلي في مركز وبندر دمياط' },
+    { href: '/booking', label: 'الحجز المباشر عبر WhatsApp' },
+    { href: '/medical-guide', label: 'الدليل التوعوي والإسعافات 🚑' },
+    {
+      href: '/medical-guide/patient-recommendations',
+      label: 'توصيات المرضى — الدليل الطبي',
+    },
+    { href: '/reviews', label: 'آراء عملائنا ⭐' },
+    { href: '/blog', label: 'المدونة الصحية ✍️', isExternal: false },
+    { href: '/about', label: 'من نحن 🏥' },
+    { href: '/join-us', label: 'انضم لفريق نبض' },
+    { href: '/contact', label: 'تواصل معنا' },
   ],
   legal: [
     { href: '/medical-disclaimer', label: 'إخلاء المسؤولية الطبي' },
     { href: '/privacy-policy', label: 'سياسة الخصوصية' },
+  ],
+  // Official Nabd channels only (founder personal links live on /about).
+  // rel="me" ties them to this site for Google/Meta/AI entity matching.
+  official: [
+    { href: siteConfig.officialLinks.facebookPage, label: 'صفحة فيسبوك الرسمية' },
+    { href: siteConfig.officialLinks.facebookGroup, label: 'مجموعة فيسبوك' },
+    { href: siteConfig.officialLinks.instagram, label: 'إنستجرام' },
+    { href: siteConfig.officialLinks.blogger, label: 'أرشيف المدونة على Blogger' },
+    { href: siteConfig.officialLinks.googleMaps, label: 'نبض على Google Maps' },
+    { href: siteConfig.officialLinks.googleReview, label: 'تقييم نبض على Google' },
+    { href: siteConfig.officialLinks.telegram, label: 'Telegram' },
+    { href: siteConfig.officialLinks.cezmaStore, label: 'متجر نبض على Cezma' },
   ],
 }
 
@@ -121,6 +140,21 @@ export default function Footer() {
                   >
                     {link.label}
                   </Link>
+                </li>
+              ))}
+            </ul>
+            <h3 className="font-bold text-base mt-6 mb-4 text-white">منصات نبض الرسمية</h3>
+            <ul className="flex flex-col gap-2.5" role="list">
+              {footerLinks.official.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="text-white/70 hover:text-gold-300 text-sm transition-colors duration-200"
+                  >
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>

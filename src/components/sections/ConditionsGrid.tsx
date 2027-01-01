@@ -154,7 +154,7 @@ export default function ConditionsGrid() {
 /**
  * هيدر أزرق متقلّب تلقائيًا — يعرض خدمات نبض الـ15 بنفس أسلوب بلوك الرعاية الممتدة:
  * شارة تصنيف + عنوان كبير + وصف قصير + 4 نقاط + حجز واتساب وتفاصيل الخدمة.
- * يتوقف مؤقتًا عند اللمس/المرور/التركيز، ويحترم تقليل الحركة.
+ * يبدأ تلقائيًا فور فتح الصفحة ويستمر؛ لا يتوقف إلا مؤقتًا أثناء تفاعل مباشر ثم يستأنف.
  */
 export function HomeCareBlock() {
   const { getWhatsAppUrl, isServiceActive } = useSettings()
@@ -176,12 +176,12 @@ export function HomeCareBlock() {
   )
 
   useEffect(() => {
-    if (reduceMotion || paused || pool.length <= 1) return
+    if (paused || pool.length <= 1) return
     const timer = setInterval(() => {
       setIndex((i) => (i + 1) % pool.length)
-    }, 4200)
+    }, 3600)
     return () => clearInterval(timer)
-  }, [paused, reduceMotion, pool.length])
+  }, [paused, pool.length])
 
   useEffect(
     () => () => {
@@ -190,13 +190,10 @@ export function HomeCareBlock() {
     []
   )
 
-  const pause = () => {
+  const pauseBriefly = () => {
     if (resumeTimer.current) clearTimeout(resumeTimer.current)
     setPaused(true)
-  }
-  const resume = () => {
-    if (resumeTimer.current) clearTimeout(resumeTimer.current)
-    resumeTimer.current = setTimeout(() => setPaused(false), 1800)
+    resumeTimer.current = setTimeout(() => setPaused(false), 2500)
   }
 
   if (pool.length === 0) return null
@@ -210,12 +207,8 @@ export function HomeCareBlock() {
       aria-labelledby="home-care-heading"
       aria-roledescription="carousel"
       aria-label="خدمات نبض للتمريض المنزلي"
-      onMouseEnter={pause}
-      onMouseLeave={resume}
-      onTouchStart={pause}
-      onTouchEnd={resume}
-      onFocusCapture={pause}
-      onBlurCapture={resume}
+      onPointerDown={pauseBriefly}
+      onFocusCapture={pauseBriefly}
     >
       <div className="section-container">
         <div className="mb-5 flex items-center justify-between gap-3">

@@ -4,12 +4,13 @@
 import type { Metadata } from 'next'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'إخلاء المسؤولية الطبي',
-  description: 'إخلاء المسؤولية الطبي والاشتراطات الصحية لخدمات نبض للتمريض المنزلي بدمياط.',
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/medical-disclaimer' },
-}
+  description: 'إخلاء المسؤولية الطبي والاشتراطات الصحية لخدمات نبض للتمريض المنزلي بمركز وبندر دمياط: المحتوى توعوي عام ولا يغني عن فحص الطبيب، وفي الطوارئ اتصل بالإسعاف 123.',
+  path: '/medical-disclaimer',
+})
 
 export default function MedicalDisclaimerPage() {
   return (

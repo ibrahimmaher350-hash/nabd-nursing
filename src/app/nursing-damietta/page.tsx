@@ -19,12 +19,14 @@ import FloatingActions from '@/components/layout/FloatingActions'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { activeServiceCatalog, services } from '@/data/services'
 import { nabdAreaServedSchema, siteConfig } from '@/data/siteConfig'
+import { buildPageMetadata } from '@/lib/seo'
 
 const PAGE_URL = 'https://nabd-nursing.vercel.app/nursing-damietta'
 
-export const metadata: Metadata = {
-  title: 'تمريض منزلي في مركز وبندر دمياط — الخدمات والمواعيد',
-  description: siteConfig.descriptions.seo,
+export const metadata: Metadata = buildPageMetadata({
+  title: 'تمريض منزلي في مركز وبندر دمياط — الخدمات والأسعار والمواعيد',
+  description: siteConfig.descriptions.nursingDamietta,
+  path: '/nursing-damietta',
   keywords: [
     'تمريض منزلي دمياط',
     'تمريض منزلي في دمياط',
@@ -33,14 +35,7 @@ export const metadata: Metadata = {
     'حقن في البيت دمياط',
     'رعاية كبار السن دمياط',
   ],
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: 'تمريض منزلي في مركز وبندر دمياط — الخدمات والمواعيد',
-    description: siteConfig.descriptions.seo,
-    url: PAGE_URL,
-    type: 'website',
-  },
-}
+})
 
 // أسئلة الصفحة — كلها مبنية على معلومات الموقع نفسها
 const pageFaqs = [

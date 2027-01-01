@@ -6,6 +6,8 @@ import FloatingActions from '@/components/layout/FloatingActions'
 import { testimonialsData } from '@/data/testimonialsData'
 import { siteConfig } from '@/data/siteConfig'
 import AnimatedNumber from '@/components/ui/AnimatedNumber'
+import { buildPageMetadata, webPageSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 import {
   StarIcon,
   ShieldCheckIcon,
@@ -16,15 +18,16 @@ import {
   ArrowRightIcon,
 } from '@heroicons/react/24/solid'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'آراء وتقييمات مرضانا وعائلاتهم — دمياط',
-  description: `آراء وتقييمات نبض للتمريض المنزلي في مركز وبندر دمياط: ${siteConfig.facts.ratingValue} من ${siteConfig.facts.ratingCount} تقييمًا و${siteConfig.facts.satisfactionPercent}% رضا.`,
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/reviews' },
-}
+  description: `آراء وتقييمات نبض للتمريض المنزلي في مركز وبندر دمياط: ${siteConfig.facts.ratingValue} من ${siteConfig.facts.ratingCount} تقييمًا و${siteConfig.facts.satisfactionPercent}% رضا و${siteConfig.facts.successfulCasesDisplay} حالة نجاح.`,
+  path: '/reviews',
+})
 
 export default function ReviewsPage() {
   return (
     <>
+      <JsonLd data={webPageSchema({ name: 'آراء وتقييمات مرضانا وعائلاتهم — نبض للتمريض المنزلي', description: siteConfig.descriptions.short, path: '/reviews', breadcrumb: [{ name: 'الرئيسية', path: '/' }, { name: 'آراء العملاء', path: '/reviews' }] })} />
       <Header />
 
       <main id="main-content" className="min-h-screen bg-slate-50 pb-24 sm:pb-20">

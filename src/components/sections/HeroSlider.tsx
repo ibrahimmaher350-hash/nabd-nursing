@@ -94,9 +94,10 @@ export default function HeroSlider() {
             <div className="absolute inset-x-0 top-0 h-[42%] sm:hidden">
               <Image
                 src="/images/nurse-band.webp"
-                alt=""
+                alt="ممرض نبض للتمريض المنزلي في مركز وبندر دمياط"
                 fill
                 priority
+                fetchPriority="high"
                 sizes="100vw"
                 className="object-cover object-[50%_4%]"
               />
@@ -105,10 +106,10 @@ export default function HeroSlider() {
             <Image
               src="/images/nurse-cutout.webp"
               alt=""
+              aria-hidden="true"
               width={340}
               height={820}
-              priority
-              sizes="30vw"
+              sizes="(max-width: 640px) 1px, 340px"
               className="pointer-events-none absolute bottom-0 end-0 hidden h-[118%] w-auto max-w-none object-contain object-top sm:block"
             />
 

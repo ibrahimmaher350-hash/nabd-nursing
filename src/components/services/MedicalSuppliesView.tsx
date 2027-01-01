@@ -89,9 +89,10 @@ export default function MedicalSuppliesView() {
                 <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-gradient-to-b from-slate-50 to-white flex items-center justify-center">
                   <Image
                     src={featured.image}
-                    alt={featured.name}
+                    alt={`${featured.name} — مستلزمات طبية من نبض للتمريض المنزلي بدمياط`}
                     width={450}
                     height={450}
+                    sizes="(max-width: 768px) 100vw, 450px"
                     className="object-contain w-full h-full p-2 group-hover:scale-105 transition-transform duration-300"
                     priority
                   />

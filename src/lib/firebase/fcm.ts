@@ -7,9 +7,11 @@ import { getMessagingInstance, VAPID_KEY } from './config'
 
 async function getRegistration() {
   if (!('serviceWorker' in navigator)) return undefined
-  const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js')
-  await navigator.serviceWorker.ready
-  return registration
+  // Scope خاص بـ FCM (الافتراضي لدى Firebase): التسجيل على '/' كان يطرد
+  // الـ service worker الرئيسي (/sw.js) المسؤول عن PWA والـ offline، والعكس.
+  return navigator.serviceWorker.register('/firebase-messaging-sw.js', {
+    scope: '/firebase-cloud-messaging-push-scope',
+  })
 }
 
 async function getCurrentToken(): Promise<string | null> {

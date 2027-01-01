@@ -16,6 +16,7 @@ import { analytics } from '@/lib/analytics'
 import { useSettings } from '@/context/SettingsContext'
 import TickerBar from '@/components/layout/TickerBar'
 import NotificationButton, { NotificationNote } from '@/components/ui/NotificationPrompt'
+import { PwaInstallButton } from '@/components/pwa/PwaInstall'
 
 interface NavLinkItem {
   href: string
@@ -25,7 +26,8 @@ interface NavLinkItem {
 }
 
 const navLinks: NavLinkItem[] = [
-  { href: '/#services',      label: 'خدماتنا',              badge: null },
+  { href: '/services',       label: 'خدماتنا',              badge: null },
+  { href: '/nursing-damietta', label: 'تمريض منزلي في دمياط', badge: null },
   { href: '/reviews',        label: 'آراء العملاء',          badge: null },
   { href: '/medical-guide',  label: 'الدليل الطبي',          badge: null },
   { href: '/about',         label: 'من نحن',               badge: null },
@@ -130,6 +132,7 @@ export default function Header() {
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* ── Desktop Action Buttons ── */}
             <div className="hidden lg:flex items-center gap-2.5">
+              <PwaInstallButton variant="header-pill" />
               <a
                 href={getCallUrl()}
                 className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs xl:text-sm font-extrabold text-navy-800 bg-slate-100 hover:bg-slate-200 px-3.5 py-2.5 rounded-full transition-all border border-slate-200"
@@ -156,6 +159,7 @@ export default function Header() {
 
             {/* ── Mobile Action Icons ── */}
             <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
+              <PwaInstallButton variant="header-icon" />
               <a
                 href={getCallUrl()}
                 className="flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gold-50 text-gold-600 border border-gold-200 shadow-xs"
@@ -253,6 +257,7 @@ export default function Header() {
 
           {/* أزرار الحجز في آخر القائمة */}
           <div className="flex flex-col gap-2 border-t border-slate-200 bg-slate-50 px-4 py-4">
+            <PwaInstallButton variant="menu" onAction={closeMenu} />
             <a
               href={getWhatsAppUrl()}
               target="_blank"

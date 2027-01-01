@@ -51,11 +51,12 @@ export default function NursePromo() {
             <div className="relative w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border border-white/15">
               <Image
                 src="/nabd-hero.jpg"
-                alt="ممرض نبض للتمريض المنزلي"
+                alt="ممرض نبض للتمريض المنزلي بمركز وبندر دمياط — رعاية صحية في منزلك"
                 width={500}
                 height={500}
+                sizes="(max-width: 768px) 100vw, 500px"
                 className="w-full h-auto object-cover"
-                quality={90}
+                quality={80}
               />
               <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-950/90 to-transparent p-4">
                 <div className="flex items-center gap-2">

@@ -1,69 +1,122 @@
 {
-  "name": "نبض للتمريض المنزلي",
-  "short_name": "نبض",
-  "description": "نبض للتمريض المنزلي يقدم رعاية تمريضية وصحية منزلية موثوقة في مركز وبندر دمياط، بخبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي وسجل يضم 9,853 حالة نجاح.",
-  "start_url": "/",
-  "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#0B122E",
-  "orientation": "portrait-primary",
-  "lang": "ar-EG-u-nu-latn",
-  "dir": "rtl",
   "categories": [
     "health",
     "medical"
   ],
+  "description": "نبض للتمريض المنزلي يقدم رعاية تمريضية وصحية منزلية موثوقة في مركز وبندر دمياط، بخبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي وسجل يضم 9,853 حالة نجاح.",
+  "dir": "rtl",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "icons": [
     {
-      "src": "/icons/icon-72.png",
+      "purpose": "any",
       "sizes": "72x72",
+      "src": "/icons/icon-72.png",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-96.png",
+      "purpose": "any",
       "sizes": "96x96",
+      "src": "/icons/icon-96.png",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-128.png",
+      "purpose": "any",
       "sizes": "128x128",
+      "src": "/icons/icon-128.png",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-144.png",
+      "purpose": "any",
       "sizes": "144x144",
+      "src": "/icons/icon-144.png",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-152.png",
+      "purpose": "any",
       "sizes": "152x152",
+      "src": "/icons/icon-152.png",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-192.png",
+      "purpose": "any",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icons/icon-384.png",
-      "sizes": "384x384",
+      "src": "/icons/icon-192.png",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "/icons/icon-192-maskable.png",
+      "type": "image/png"
     },
     {
-      "src": "/icons/icon-512-maskable.png",
+      "purpose": "any",
+      "sizes": "384x384",
+      "src": "/icons/icon-384.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "src": "/icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/icons/icon-512-maskable.png",
+      "type": "image/png"
     }
   ],
-  "screenshots": [],
-  "related_applications": [],
-  "prefer_related_applications": false
+  "id": "/",
+  "lang": "ar-EG-u-nu-latn",
+  "name": "نبض للتمريض المنزلي",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "scope": "/",
+  "screenshots": [
+    {
+      "form_factor": "wide",
+      "label": "نبض للتمريض المنزلي — رعاية صحية في منزلك بمركز وبندر دمياط",
+      "sizes": "1200x630",
+      "src": "/og-image-1200x630.jpg",
+      "type": "image/jpeg"
+    }
+  ],
+  "short_name": "نبض",
+  "shortcuts": [
+    {
+      "description": "احجز زيارة تمريض منزلي عبر واتساب",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "/icons/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "احجز زيارة",
+      "short_name": "احجز",
+      "url": "/booking?source=pwa-shortcut"
+    },
+    {
+      "description": "تصفح خدمات نبض للتمريض المنزلي",
+      "icons": [
+        {
+          "sizes": "192x192",
+          "src": "/icons/icon-192.png",
+          "type": "image/png"
+        }
+      ],
+      "name": "خدماتنا",
+      "short_name": "الخدمات",
+      "url": "/services?source=pwa-shortcut"
+    }
+  ],
+  "start_url": "/?source=pwa",
+  "theme_color": "#0B122E"
 }

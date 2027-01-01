@@ -13,6 +13,14 @@ export const metadata: Metadata = {
   title: 'الصفحة غير موجودة',
   description: 'الرابط المطلوب غير موجود. تصفح خدمات نبض للتمريض المنزلي في مركز وبندر دمياط.',
   robots: { index: false, follow: true },
+  openGraph: {
+    type: 'website',
+    locale: 'ar_EG',
+    siteName: siteConfig.brand.name,
+    title: 'الصفحة غير موجودة | نبض للتمريض المنزلي',
+    description: 'الرابط المطلوب غير موجود. تصفح خدمات نبض للتمريض المنزلي في مركز وبندر دمياط.',
+    images: [{ url: siteConfig.seo.ogImage, width: 1200, height: 630, alt: siteConfig.seo.ogImageAlt }],
+  },
 }
 
 const quickLinks = [

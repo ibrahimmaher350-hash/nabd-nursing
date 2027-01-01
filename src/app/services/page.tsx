@@ -7,21 +7,43 @@ import FloatingActions from '@/components/layout/FloatingActions'
 import ServicesFilter from '@/components/services/ServicesFilter'
 import { siteConfig } from '@/data/siteConfig'
 import { activeServiceCatalog, pricingPolicy } from '@/data/services'
+import { absoluteUrl, buildPageMetadata, webPageSchema } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'خدمات التمريض المنزلي — مركز وبندر دمياط',
   description: siteConfig.descriptions.services,
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/services' },
-}
+  path: '/services',
+  keywords: siteConfig.seo.keywords,
+})
 
 // Structured data for services page
-const servicesPageSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'خدمات نبض للتمريض المنزلي',
-  description: siteConfig.descriptions.services,
-  url: siteConfig.officialLinks.services,
-}
+const servicesPageSchema = [
+  webPageSchema({
+    type: 'CollectionPage',
+    name: 'خدمات التمريض المنزلي — مركز وبندر دمياط | نبض للتمريض المنزلي',
+    description: siteConfig.descriptions.services,
+    path: '/services',
+    breadcrumb: [
+      { name: 'الرئيسية', path: '/' },
+      { name: 'الخدمات', path: '/services' },
+    ],
+  }),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${absoluteUrl('/services')}#services`,
+    name: 'خدمات نبض للتمريض المنزلي',
+    description: siteConfig.descriptions.services,
+    url: absoluteUrl('/services'),
+    numberOfItems: activeServiceCatalog.length,
+    itemListElement: activeServiceCatalog.map((service, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: service.name,
+      url: absoluteUrl(service.url),
+    })),
+  },
+]
 
 
 export default function ServicesPage() {

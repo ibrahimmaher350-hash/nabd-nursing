@@ -7,16 +7,19 @@ import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import { siteConfig, getWhatsAppUrl } from '@/data/siteConfig'
 import FounderSection from '@/components/sections/FounderSection'
+import { buildPageMetadata, webPageSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'من نحن',
-  description: siteConfig.descriptions.long,
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/about' },
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'من نحن — تمريض منزلي في مركز وبندر دمياط',
+  description: siteConfig.descriptions.about,
+  path: '/about',
+})
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={webPageSchema({ type: 'AboutPage', name: 'من نحن — نبض للتمريض المنزلي', description: siteConfig.descriptions.about, path: '/about', breadcrumb: [{ name: 'الرئيسية', path: '/' }, { name: 'من نحن', path: '/about' }] })} />
       <Header />
       <main id="main-content">
         {/* Hero */}

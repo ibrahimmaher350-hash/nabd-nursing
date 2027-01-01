@@ -7,13 +7,14 @@ import BlogSection from '@/components/sections/BlogSection'
 import { getBlogProvider } from '@/lib/providers/BloggerProvider'
 import { ArrowRightIcon } from '@heroicons/react/24/solid'
 import { siteConfig } from '@/data/siteConfig'
+import { buildPageMetadata, webPageSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'المدونة الصحية',
-  openGraph: { title: 'المدونة الصحية', description: siteConfig.descriptions.blog, url: siteConfig.officialLinks.blog, type: 'website' },
+export const metadata: Metadata = buildPageMetadata({
+  title: 'المدونة الصحية للتمريض المنزلي في دمياط',
   description: siteConfig.descriptions.blog,
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/blog' },
-}
+  path: '/blog',
+})
 
 export const revalidate = 3600
 
@@ -23,6 +24,7 @@ export default async function BlogPage() {
 
   return (
     <>
+      <JsonLd data={webPageSchema({ type: 'CollectionPage', name: 'المدونة الصحية — نبض للتمريض المنزلي', description: siteConfig.descriptions.blog, path: '/blog', breadcrumb: [{ name: 'الرئيسية', path: '/' }, { name: 'المدونة الصحية', path: '/blog' }] })} />
       <Header />
       <main id="main-content">
         <section className="bg-gradient-primary py-8 sm:py-12">

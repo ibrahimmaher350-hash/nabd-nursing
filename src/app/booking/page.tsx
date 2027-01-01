@@ -13,12 +13,14 @@ import { services } from '@/data/services'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { siteConfig } from '@/data/siteConfig'
 import BookingWhatsAppCta from '@/components/booking/BookingWhatsAppCta'
+import { buildPageMetadata, webPageSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 
-export const metadata: Metadata = {
-  title: 'حجز خدمة تمريضية',
-  description: 'احجز خدمتك التمريضية المنزلية مباشرة وبكل سهولة عبر محادثة واتساب الرسمية.',
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/booking' },
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'حجز تمريض منزلي في دمياط عبر WhatsApp',
+  description: siteConfig.descriptions.booking,
+  path: '/booking',
+})
 
 interface BookingPageProps {
   searchParams: { service?: string }
@@ -30,6 +32,7 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
 
   return (
     <>
+      <JsonLd data={webPageSchema({ name: 'حجز تمريض منزلي في دمياط عبر WhatsApp — نبض للتمريض المنزلي', description: siteConfig.descriptions.booking, path: '/booking', breadcrumb: [{ name: 'الرئيسية', path: '/' }, { name: 'الحجز عبر WhatsApp', path: '/booking' }] })} />
       <Header />
       <main id="main-content">
         <section className="bg-slate-50 py-8 sm:py-14">

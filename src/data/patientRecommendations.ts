@@ -28,7 +28,7 @@ export interface GuideSection {
 export const guideMeta = {
   title: "دليل توصيات المرضى",
   brand: "نبض للتمريض المنزلي",
-  intro: "إرشادات مبسطة للمرضى وأسرهم للاستخدام اليومي في البيت أو أثناء المتابعة، مبنية على توصيات طبية حديثة وخبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي. تاريخ آخر مراجعة: 1 يناير 2027.",
+  intro: "إرشادات مبسطة للمرضى وأسرهم للاستخدام اليومي في البيت أو أثناء المتابعة، مبنية على توصيات طبية حديثة وخبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي.",
   emergency: "في الطوارئ المهددة للحياة اتصل بالإسعاف 123 أولًا، ثم بممرضك المفضل\n\"م/إبراهيم ماهر\" 01001097896",
   disclaimer: "هذا الدليل للتوعية العامة وليس بديلًا عن فحص الطبيب أو خطة العلاج الفردية.\n الأطفال والحوامل وكبار السن الضعاف ومرضى نقص المناعة أو القلب أو الكلى يحتاجون احتياطات خاصة يحددها الطبيب. التزم دائمًا بتعليمات طبيبك.",
   nurseName: 'م/إبراهيم ماهر',
@@ -90,7 +90,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: Surviving Sepsis Campaign Guidelines (2021). PADIS Guidelines for Pain, Agitation/Sedation, Delirium, Immobility and Sleep Disruption in Adult ICU Patients (2018). SHEA/IDSA/APIC Strategies to Prevent Ventilator-Associated Pneumonia (2022). ESPEN Practical Guideline: Clinical Nutrition in the Intensive Care Unit (2023). NICE CG83: Rehabilitation after critical illness. WHO: Hand hygiene. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: Surviving Sepsis Campaign Guidelines (2021). PADIS Guidelines for Pain, Agitation/Sedation, Delirium, Immobility and Sleep Disruption in Adult ICU Patients (2018). SHEA/IDSA/APIC Strategies to Prevent Ventilator-Associated Pneumonia (2022). ESPEN Practical Guideline: Clinical Nutrition in the Intensive Care Unit (2023). NICE CG83: Rehabilitation after critical illness. WHO: Hand hygiene.",
   },
   {
     n: 2,
@@ -153,7 +153,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: World Allergy Organization Anaphylaxis Guidance (2020). NICE NG258: Anaphylaxis — assessment and referral after emergency treatment (May 2026), period of observation recommendations 1.1.7–1.1.9. Resuscitation Council UK: Emergency Treatment of Anaphylactic Reactions (2021). WHO and EAACI Anaphylaxis Guidelines (2021/2023). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: World Allergy Organization Anaphylaxis Guidance (2020). NICE NG258: Anaphylaxis — assessment and referral after emergency treatment (May 2026), period of observation recommendations 1.1.7–1.1.9. Resuscitation Council UK: Emergency Treatment of Anaphylactic Reactions (2021). WHO and EAACI Anaphylaxis Guidelines (2021/2023).",
   },
   {
     n: 3,
@@ -211,7 +211,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: American Diabetes Association: Standards of Care in Diabetes—2026, Glycemic Goals, Hypoglycemia and Older Adults sections (recommendations 6.15 and 6.16). International Diabetes Federation: Guideline for Managing Older People with Type 2 Diabetes. WHO: Diabetes fact sheet. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: American Diabetes Association: Standards of Care in Diabetes—2026, Glycemic Goals, Hypoglycemia and Older Adults sections (recommendations 6.15 and 6.16). International Diabetes Federation: Guideline for Managing Older People with Type 2 Diabetes. WHO: Diabetes fact sheet.",
   },
   {
     n: 4,
@@ -269,7 +269,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: AHA/ASA Guideline for Prevention of Stroke in Patients With Stroke and TIA (2021). 2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke (2026). WHO: Stroke fact sheet. ESO Guidelines on stroke prevention. NHS: Nosebleeds (https://www.nhs.uk/conditions/nosebleed/). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: AHA/ASA Guideline for Prevention of Stroke in Patients With Stroke and TIA (2021). 2026 AHA/ASA Guideline for the Early Management of Patients With Acute Ischemic Stroke (2026). WHO: Stroke fact sheet. ESO Guidelines on stroke prevention. NHS: Nosebleeds (https://www.nhs.uk/conditions/nosebleed/).",
   },
   {
     n: 5,
@@ -321,7 +321,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: NHS: What to do if someone has a seizure (fit). NICE NG217: Epilepsies in children, young people and adults (2022). WHO: Epilepsy fact sheet (February 2024). Epilepsy Action: Seizures lasting longer than 5 minutes. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: NHS: What to do if someone has a seizure (fit). NICE NG217: Epilepsies in children, young people and adults (2022). WHO: Epilepsy fact sheet (February 2024). Epilepsy Action: Seizures lasting longer than 5 minutes.",
   },
   {
     n: 6,
@@ -376,7 +376,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults (Circulation 2025; doi 10.1161/CIR.0000000000001356) — replaces the 2017 guideline. 2024 ESC Guidelines for the Management of Elevated Blood Pressure and Hypertension. WHO Guideline for the Pharmacological Treatment of Hypertension in Adults (2021). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults (Circulation 2025; doi 10.1161/CIR.0000000000001356) — replaces the 2017 guideline. 2024 ESC Guidelines for the Management of Elevated Blood Pressure and Hypertension. WHO Guideline for the Pharmacological Treatment of Hypertension in Adults (2021).",
   },
   {
     n: 7,
@@ -422,7 +422,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: ESC Guidelines for Heart Failure (2021) and 2023 Focused Update. AHA/ACC/HFSA Guideline for Heart Failure (2022). WHO Guideline: Sodium intake for adults and children (2012). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: ESC Guidelines for Heart Failure (2021) and 2023 Focused Update. AHA/ACC/HFSA Guideline for Heart Failure (2022). WHO Guideline: Sodium intake for adults and children (2012).",
   },
   {
     n: 8,
@@ -469,7 +469,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: GINA Global Strategy for Asthma Management and Prevention (2026 update). GOLD Global Strategy for COPD (2026 report). WHO fact sheets: Asthma and COPD. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: GINA Global Strategy for Asthma Management and Prevention (2026 update). GOLD Global Strategy for COPD (2026 report). WHO fact sheets: Asthma and COPD.",
   },
   {
     n: 9,
@@ -519,7 +519,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (blood pressure target and SGLT2 inhibitors). KDOQI Clinical Practice Guideline for Nutrition in CKD (2020 update). KDOQI Vascular Access Guideline (2019). WHO: Salt reduction fact sheet. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD (blood pressure target and SGLT2 inhibitors). KDOQI Clinical Practice Guideline for Nutrition in CKD (2020 update). KDOQI Vascular Access Guideline (2019). WHO: Salt reduction fact sheet.",
   },
   {
     n: 10,
@@ -577,7 +577,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: ASCO/IDSA Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy (2018). ESMO Clinical Practice Guidelines: Supportive and Palliative Care. MASCC/ESMO Antiemetic Guideline (2016, updated 2023). ESPEN Practical Guideline: Clinical Nutrition in Cancer (2021). MASCC/ISOO Clinical Practice Guidelines for Mucositis (2020). WHO Guidelines for Cancer Pain in Adults and Adolescents (2018). CDC: Preventing Infections in Cancer Patients. NIOSH/ACS: Safe handling of body fluids after chemotherapy. INS Infusion Therapy Standards of Practice (vascular access care). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: ASCO/IDSA Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy (2018). ESMO Clinical Practice Guidelines: Supportive and Palliative Care. MASCC/ESMO Antiemetic Guideline (2016, updated 2023). ESPEN Practical Guideline: Clinical Nutrition in Cancer (2021). MASCC/ISOO Clinical Practice Guidelines for Mucositis (2020). WHO Guidelines for Cancer Pain in Adults and Adolescents (2018). CDC: Preventing Infections in Cancer Patients. NIOSH/ACS: Safe handling of body fluids after chemotherapy. INS Infusion Therapy Standards of Practice (vascular access care).",
   },
   {
     n: 11,
@@ -626,7 +626,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: NICE NG99: Brain tumours (primary) and brain metastases in adults. EANO Guidelines on the Diagnosis and Treatment of Diffuse Gliomas of Adulthood (2021). NCCN Guidelines: Central Nervous System Cancers. EANO/ESMO guidance on palliative care in neuro-oncology. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: NICE NG99: Brain tumours (primary) and brain metastases in adults. EANO Guidelines on the Diagnosis and Treatment of Diffuse Gliomas of Adulthood (2021). NCCN Guidelines: Central Nervous System Cancers. EANO/ESMO guidance on palliative care in neuro-oncology.",
   },
   {
     n: 12,
@@ -674,7 +674,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: EASL Clinical Practice Guidelines: Management of Hepatocellular Carcinoma. Baveno VII: Renewing Consensus in Portal Hypertension (2022). AASLD Guidance on Hepatocellular Carcinoma. EASL Guideline on Decompensated Cirrhosis. WHO: Hepatitis B and C fact sheets. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: EASL Clinical Practice Guidelines: Management of Hepatocellular Carcinoma. Baveno VII: Renewing Consensus in Portal Hypertension (2022). AASLD Guidance on Hepatocellular Carcinoma. EASL Guideline on Decompensated Cirrhosis. WHO: Hepatitis B and C fact sheets.",
   },
   {
     n: 13,
@@ -722,7 +722,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: NICE NG151: Colorectal cancer. ESMO Clinical Practice Guidelines: Metastatic Colorectal Cancer (2023). ASCRS Clinical Practice Guidelines for Ostomy Surgery. WHO: Cancer pain relief. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: NICE NG151: Colorectal cancer. ESMO Clinical Practice Guidelines: Metastatic Colorectal Cancer (2023). ASCRS Clinical Practice Guidelines for Ostomy Surgery. WHO: Cancer pain relief.",
   },
   {
     n: 14,
@@ -770,7 +770,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: ATA Guidelines for Thyroid Nodules and Differentiated Thyroid Cancer (2015). ATA Guidelines for Medullary Thyroid Carcinoma. ETA 2025 Guidelines on Levothyroxine. ATA Statement on Post-thyroidectomy Hypocalcemia. ETA/SNMMI advice on radioactive iodine safety. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: ATA Guidelines for Thyroid Nodules and Differentiated Thyroid Cancer (2015). ATA Guidelines for Medullary Thyroid Carcinoma. ETA 2025 Guidelines on Levothyroxine. ATA Statement on Post-thyroidectomy Hypocalcemia. ETA/SNMMI advice on radioactive iodine safety.",
   },
   {
     n: 15,
@@ -819,7 +819,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: NCCN Guidelines: Acute Myeloid Leukemia, Acute Lymphoblastic Leukemia, B-Cell Lymphomas. ESMO Clinical Practice Guidelines: Haematological Malignancies. ASCO/IDSA Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy (2018). CDC: Preventing Infections in People With Cancer. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: NCCN Guidelines: Acute Myeloid Leukemia, Acute Lymphoblastic Leukemia, B-Cell Lymphomas. ESMO Clinical Practice Guidelines: Haematological Malignancies. ASCO/IDSA Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy (2018). CDC: Preventing Infections in People With Cancer.",
   },
   {
     n: 16,
@@ -869,7 +869,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: ESMO Clinical Practice Guidelines: Bone Sarcomas (2021). NCCN Guidelines: Bone Cancer. NICE NG12: Suspected cancer — recognition and referral (bone sarcoma). WHO: Cancer pain relief. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: ESMO Clinical Practice Guidelines: Bone Sarcomas (2021). NCCN Guidelines: Bone Cancer. NICE NG12: Suspected cancer — recognition and referral (bone sarcoma). WHO: Cancer pain relief.",
   },
   {
     n: 17,
@@ -918,7 +918,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO Guidelines for the Pharmacological and Radiotherapeutic Management of Cancer Pain in Adults and Adolescents (2018). WHO Integrating Palliative Care and Symptom Relief into Primary Health Care (2018). Lancet Commission on Global Access to Palliative Care and Pain Control (2018). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO Guidelines for the Pharmacological and Radiotherapeutic Management of Cancer Pain in Adults and Adolescents (2018). WHO Integrating Palliative Care and Symptom Relief into Primary Health Care (2018). Lancet Commission on Global Access to Palliative Care and Pain Control (2018).",
   },
   {
     n: 18,
@@ -977,7 +977,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: NPIAP/EPUAP/PPPIA International Guideline: Prevention and Treatment of Pressure Ulcers/Injuries, 4th edition (2025), recommendation R7 on repositioning. WHO: Ageing and health. Cochrane reviews on repositioning and pressure-relieving surfaces. Care of Burns in Scotland (NHS Scotland): How to avoid hot water bottle burns and scalds (October 2024). Diabetes UK: Cold weather and diabetes — hot water bottle and neuropathy advice. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: NPIAP/EPUAP/PPPIA International Guideline: Prevention and Treatment of Pressure Ulcers/Injuries, 4th edition (2025), recommendation R7 on repositioning. WHO: Ageing and health. Cochrane reviews on repositioning and pressure-relieving surfaces. Care of Burns in Scotland (NHS Scotland): How to avoid hot water bottle burns and scalds (October 2024). Diabetes UK: Cold weather and diabetes — hot water bottle and neuropathy advice.",
   },
   {
     n: 19,
@@ -1025,7 +1025,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: IWGDF Guidelines on the Prevention and Management of Diabetes-related Foot Disease (2023). NICE NG19: Diabetic foot problems (2019). WUWHS Consensus Document on Wound Infection (2022). NPIAP/EPUAP/PPPIA Pressure Injury Guideline, 4th edition (2025). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: IWGDF Guidelines on the Prevention and Management of Diabetes-related Foot Disease (2023). NICE NG19: Diabetic foot problems (2019). WUWHS Consensus Document on Wound Infection (2022). NPIAP/EPUAP/PPPIA Pressure Injury Guideline, 4th edition (2025).",
   },
   {
     n: 20,
@@ -1074,7 +1074,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: CDC/HICPAC Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009). IDSA Guideline on Catheter-Associated UTI (2009). EAU Guidelines on Urological Infections (2025). SHEA/IDSA/APIC Strategies to Prevent CAUTI (2022). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: CDC/HICPAC Guideline for Prevention of Catheter-Associated Urinary Tract Infections (2009). IDSA Guideline on Catheter-Associated UTI (2009). EAU Guidelines on Urological Infections (2025). SHEA/IDSA/APIC Strategies to Prevent CAUTI (2022).",
   },
   {
     n: 21,
@@ -1122,7 +1122,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: ESPEN Practical Guideline: Clinical Nutrition in Neurology (2018). ASPEN Safe Practices for Enteral Nutrition Therapy (2017). ESSD and EUGMS White Paper on Oropharyngeal Dysphagia in Older Persons (2016). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: ESPEN Practical Guideline: Clinical Nutrition in Neurology (2018). ASPEN Safe Practices for Enteral Nutrition Therapy (2017). ESSD and EUGMS White Paper on Oropharyngeal Dysphagia in Older Persons (2016).",
   },
   {
     n: 22,
@@ -1171,7 +1171,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO Diarrhoeal disease fact sheet and Oral Rehydration Salts guidance. ESPEN Guideline on Clinical Nutrition and Hydration in Geriatrics (2019). Surviving Sepsis Campaign International Guidelines (2021). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO Diarrhoeal disease fact sheet and Oral Rehydration Salts guidance. ESPEN Guideline on Clinical Nutrition and Hydration in Geriatrics (2019). Surviving Sepsis Campaign International Guidelines (2021).",
   },
   {
     n: 23,
@@ -1220,7 +1220,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO Global Guidelines for the Prevention of Surgical Site Infection (2016, 2018). CDC Guideline for the Prevention of Surgical Site Infection (2017). ERAS Society Guidelines for Perioperative Care. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO Global Guidelines for the Prevention of Surgical Site Infection (2016, 2018). CDC Guideline for the Prevention of Surgical Site Infection (2017). ERAS Society Guidelines for Perioperative Care.",
   },
   {
     n: 24,
@@ -1276,7 +1276,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: American Thyroid Association Guidelines for Hypothyroidism (2014) and Hyperthyroidism (2016). ETA 2025 Guidelines for the use of levothyroxine sodium preparations in monotherapy (Eur Thyroid J 2025). WHO: Iodine and thyroid fact sheets. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: American Thyroid Association Guidelines for Hypothyroidism (2014) and Hyperthyroidism (2016). ETA 2025 Guidelines for the use of levothyroxine sodium preparations in monotherapy (Eur Thyroid J 2025). WHO: Iodine and thyroid fact sheets.",
   },
   {
     n: 25,
@@ -1323,7 +1323,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: ACG Clinical Guideline: Treatment of Helicobacter pylori Infection (2024). ACG Guideline for Diagnosis and Management of GERD (2022). ACG Guideline: Upper GI and Ulcer Bleeding (2021). Maastricht VI/Florence Consensus Report (2022). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: ACG Clinical Guideline: Treatment of Helicobacter pylori Infection (2024). ACG Guideline for Diagnosis and Management of GERD (2022). ACG Guideline: Upper GI and Ulcer Bleeding (2021). Maastricht VI/Florence Consensus Report (2022).",
   },
   {
     n: 26,
@@ -1370,7 +1370,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO Global Report on Falls Prevention in Older Age (2007). World Guidelines for Falls Prevention and Management for Older Adults (2022). CDC STEADI: Stopping Elderly Accidents, Deaths and Injuries. تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO Global Report on Falls Prevention in Older Age (2007). World Guidelines for Falls Prevention and Management for Older Adults (2022). CDC STEADI: Stopping Elderly Accidents, Deaths and Injuries.",
   },
   {
     n: 27,
@@ -1418,7 +1418,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO Global Action Plan on the Public Health Response to Dementia 2017–2025, extended to 2031 by the Seventy-eighth World Health Assembly (WHA78(23), May 2025). WHO Guidelines on Risk Reduction of Cognitive Decline and Dementia (2019). NICE NG97: Dementia (2018). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO Global Action Plan on the Public Health Response to Dementia 2017–2025, extended to 2031 by the Seventy-eighth World Health Assembly (WHA78(23), May 2025). WHO Guidelines on Risk Reduction of Cognitive Decline and Dementia (2019). NICE NG97: Dementia (2018).",
   },
   {
     n: 28,
@@ -1466,7 +1466,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO Medication Without Harm: Global Patient Safety Challenge (2017). WHO Medication Safety in Polypharmacy (2019). AGS Beers Criteria for Potentially Inappropriate Medication Use in Older Adults (2023). MedlinePlus: Levothyroxine (https://medlineplus.gov/druginfo/meds/a682461.html). NHS: Levothyroxine (https://www.nhs.uk/medicines/levothyroxine/). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO Medication Without Harm: Global Patient Safety Challenge (2017). WHO Medication Safety in Polypharmacy (2019). AGS Beers Criteria for Potentially Inappropriate Medication Use in Older Adults (2023). MedlinePlus: Levothyroxine (https://medlineplus.gov/druginfo/meds/a682461.html). NHS: Levothyroxine (https://www.nhs.uk/medicines/levothyroxine/).",
   },
   {
     n: 29,
@@ -1517,7 +1517,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO recommendations on maternal health: guidelines approved by the WHO Guidelines Review Committee, 2nd edition (2025). WHO recommendations on antenatal care for a positive pregnancy experience (2016, eight contacts model). WHO: Getting the health services you need during pregnancy (2022). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO recommendations on maternal health: guidelines approved by the WHO Guidelines Review Committee, 2nd edition (2025). WHO recommendations on antenatal care for a positive pregnancy experience (2016, eight contacts model). WHO: Getting the health services you need during pregnancy (2022).",
   },
   {
     n: 30,
@@ -1567,7 +1567,7 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO recommendations: intrapartum care for a positive childbirth experience (2018). WHO recommendations on maternal and newborn care for a positive postnatal experience (2022). WHO: Getting the health services you need after childbirth (2022). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO recommendations: intrapartum care for a positive childbirth experience (2018). WHO recommendations on maternal and newborn care for a positive postnatal experience (2022). WHO: Getting the health services you need after childbirth (2022).",
   },
   {
     n: 31,
@@ -1616,6 +1616,6 @@ export const guideSections: GuideSection[] = [
         ],
       },
     ],
-    refs: "المراجع العلمية: WHO: Breastfeeding — questions and answers (2024). WHO recommendations on maternal and newborn care for a positive postnatal experience (2022). WHO recommendations: intrapartum care for a positive childbirth experience (2018). تاريخ المراجعة: 1 يناير 2027.",
+    refs: "المراجع العلمية: WHO: Breastfeeding — questions and answers (2024). WHO recommendations on maternal and newborn care for a positive postnatal experience (2022). WHO recommendations: intrapartum care for a positive childbirth experience (2018).",
   },
 ]

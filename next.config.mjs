@@ -3,11 +3,21 @@
 const nextConfig = {
   reactStrictMode: true,
   trailingSlash: false,
+  compress: true,
+  poweredByHeader: false,
+  generateEtags: true,
+  experimental: {
+    // Tree-shake icon/animation barrels so pages ship less JS.
+    optimizePackageImports: ['@heroicons/react', 'lucide-react', 'framer-motion'],
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },
   images: {
     formats: ['image/avif', 'image/webp'],
+    deviceSizes: [360, 414, 640, 768, 1024, 1280, 1536],
+    imageSizes: [56, 96, 128, 220, 340, 450, 500],
+    minimumCacheTTL: 31536000,
     remotePatterns: [
       {
         protocol: 'https',
@@ -26,6 +36,9 @@ const nextConfig = {
   // Permanent 301 Redirects for SEO & Clean Navigation
   async redirects() {
     return [
+      { source: '/home', destination: '/', permanent: true },
+      { source: '/index', destination: '/', permanent: true },
+      { source: '/index.html', destination: '/', permanent: true },
       {
         source: '/first-aid',
         destination: '/medical-guide',
@@ -100,16 +113,12 @@ const nextConfig = {
             value: 'strict-origin-when-cross-origin',
           },
           {
-            key: 'X-Robots-Tag',
-            value: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-          },
-          {
             key: 'openai-business-profile',
             value: 'openai-business-profile=UmVddSW8WPOTf6JeXU9BLRp0qu3sthheIA-a7kvL71Y',
           },
         ],
       },
-      // API routes are never indexed.
+      // API routes and the offline fallback are never indexed.
       {
         source: '/api/:path*',
         headers: [
@@ -117,6 +126,45 @@ const nextConfig = {
             key: 'X-Robots-Tag',
             value: 'noindex, nofollow, noarchive',
           },
+        ],
+      },
+      {
+        source: '/offline',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive',
+          },
+        ],
+      },
+      // Long-lived caching for static brand assets (filenames are stable;
+      // the share image is versioned by name).
+      {
+        source: '/(icons|images)/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/og-image-1200x630.jpg',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        source: '/(llms.txt|llms-full.txt)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, s-maxage=86400',
+          },
+          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
         ],
       },
     ]

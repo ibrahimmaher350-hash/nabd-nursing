@@ -5,6 +5,8 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import { siteConfig } from '@/data/siteConfig'
+import { buildPageMetadata, webPageSchema } from '@/lib/seo'
+import JsonLd from '@/components/seo/JsonLd'
 
 const FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdyT3OVdZzQlmh79HGhGx3XcSXTv8tsPFcvVWVEla_VRlcYEA/viewform'
@@ -31,23 +33,17 @@ const WHATSAPP_INQUIRY_URL = `https://wa.me/${siteConfig.contact.whatsapp}?text=
   'السلام عليكم، لدي استفسار بخصوص التقديم للانضمام إلى فريق نبض للتمريض المنزلي.'
 )}`
 
-export const metadata: Metadata = {
-  title: 'انضم لفريقنا',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'انضم لفريق نبض للتمريض المنزلي',
   description:
     'التقديم الإلكتروني للانضمام إلى فريق نبض للتمريض المنزلي بدمياط — نموذج التقديم، المستندات المطلوبة، والتواصل عبر واتساب.',
-  alternates: { canonical: 'https://nabd-nursing.vercel.app/join-us' },
-  openGraph: {
-    title: 'انضم لفريقنا',
-    description:
-      'نشكركم على اهتمامكم بالانضمام إلى فريق نبض للتمريض المنزلي. قدّم الآن عبر نموذج التقديم الإلكتروني.',
-    url: 'https://nabd-nursing.vercel.app/join-us',
-    type: 'website',
-  },
-}
+  path: '/join-us',
+})
 
 export default function JoinUsPage() {
   return (
     <>
+      <JsonLd data={webPageSchema({ name: 'انضم لفريق نبض للتمريض المنزلي', description: 'التقديم الإلكتروني للانضمام إلى فريق نبض للتمريض المنزلي بدمياط — نموذج التقديم، المستندات المطلوبة، والتواصل عبر واتساب.', path: '/join-us', breadcrumb: [{ name: 'الرئيسية', path: '/' }, { name: 'انضم لفريقنا', path: '/join-us' }] })} />
       <Header />
 
       <main id="main-content" className="min-h-[85vh] bg-medical-gray pb-24 sm:pb-16">
