@@ -14,8 +14,10 @@ const TICKER_CSS = `
   display: flex;
   align-items: center;
   height: 2rem;
+  width: 100%;
   max-width: 100%;
   overflow: hidden;
+  overflow: clip;
   /* LTR عشان المسار يبدأ من الشمال ويخرج من اليمين؛ كل عنصر جواه راجع RTL */
   direction: ltr;
   border-radius: 999px;

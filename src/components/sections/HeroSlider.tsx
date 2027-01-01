@@ -266,14 +266,18 @@ function ServiceFlipCard() {
     [pool.length]
   )
 
-  // تبديل تلقائي كل 4 ثوانٍ — يتوقف مع تقليل الحركة أو الإيقاف المؤقت
+  // تبديل تلقائي كل 3.2 ثانية — يتوقف مع تقليل الحركة أو الإيقاف المؤقت
   useEffect(() => {
     if (reduceMotion || paused || pool.length <= 1) return
     const timer = setInterval(() => {
       setIndex((i) => (i + 1) % pool.length)
-    }, 4000)
+    }, 3200)
     return () => clearInterval(timer)
   }, [paused, reduceMotion, pool.length])
+
+  useEffect(() => () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current)
+  }, [])
 
   const pause = () => {
     if (resumeTimer.current) clearTimeout(resumeTimer.current)
@@ -289,7 +293,7 @@ function ServiceFlipCard() {
 
   return (
     <div
-      className="relative z-10 mt-4 sm:-mt-10"
+      className="relative z-10 mx-auto mt-3 w-full max-w-3xl sm:-mt-8"
       onMouseEnter={pause}
       onMouseLeave={resume}
       onTouchStart={pause}
@@ -299,18 +303,18 @@ function ServiceFlipCard() {
       aria-roledescription="carousel"
       aria-label="خدمات تمريضية منزلية"
     >
-      <div className="flex items-stretch gap-2 sm:gap-3">
+      <div className="flex items-stretch gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={() => go(index - 1)}
           aria-label="الخدمة السابقة"
-          className="flex w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/90 bg-white text-navy-800 shadow-[0_4px_16px_rgba(11,27,61,0.08)] transition hover:border-gold-300 hover:text-gold-700 active:scale-95 sm:w-12"
+          className="flex w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-navy-800 shadow-[0_4px_16px_rgba(11,27,61,0.08)] transition hover:border-gold-300 hover:text-gold-700 active:scale-95 sm:w-10"
         >
           <ChevronRightIcon className="h-5 w-5" aria-hidden="true" />
         </button>
 
         {/* الكارت الواحد — ارتفاع ثابت عشان مفيش قفزة أثناء التقليب */}
-        <div className="min-h-[118px] flex-1 [perspective:900px] sm:min-h-[112px]">
+        <div className="min-h-[82px] min-w-0 flex-1 [perspective:900px] sm:min-h-[88px]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={service.id}
@@ -324,23 +328,23 @@ function ServiceFlipCard() {
               <Link
                 href={`/services/${service.slug}`}
                 onClick={() => analytics.viewService(service.id, service.name)}
-                className="flex h-full items-center gap-3.5 rounded-3xl border border-slate-200/90 bg-white px-4 py-3.5 shadow-[0_10px_32px_rgba(11,27,61,0.14)] transition-colors hover:border-gold-300 sm:gap-5 sm:px-6"
+                className="flex h-full items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white px-3 py-2.5 shadow-[0_8px_24px_rgba(11,27,61,0.12)] transition-colors hover:border-gold-300 sm:gap-3.5 sm:px-4"
                 aria-label={`${service.name} — تفاصيل الخدمة والحجز`}
               >
                 <span
-                  className="icon-motion flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-navy-100 bg-navy-50 text-3xl sm:h-16 sm:w-16"
+                  className="icon-motion flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-navy-100 bg-navy-50 text-2xl sm:h-12 sm:w-12"
                   aria-hidden="true"
                 >
                   {service.iconEmoji}
                 </span>
                 <span className="min-w-0 flex-1 text-start">
-                  <span className="block truncate text-sm font-black text-navy-900 sm:text-lg">
+                  <span className="block truncate text-[13px] font-black text-navy-900 sm:text-base">
                     {service.name}
                   </span>
-                  <span className="mt-0.5 line-clamp-2 block text-[11.5px] leading-relaxed text-slate-600 sm:text-[13px]">
+                  <span className="mt-0.5 line-clamp-1 block text-[11px] leading-relaxed text-slate-600 sm:line-clamp-2 sm:text-xs">
                     {service.shortDescription}
                   </span>
-                  <span className="mt-1.5 flex flex-wrap items-center gap-2">
+                  <span className="mt-1 flex flex-wrap items-center gap-2">
                     {service.priceRange && (
                       <span
                         dir="ltr"
@@ -363,18 +367,18 @@ function ServiceFlipCard() {
           type="button"
           onClick={() => go(index + 1)}
           aria-label="الخدمة التالية"
-          className="flex w-10 shrink-0 items-center justify-center rounded-2xl border border-slate-200/90 bg-white text-navy-800 shadow-[0_4px_16px_rgba(11,27,61,0.08)] transition hover:border-gold-300 hover:text-gold-700 active:scale-95 sm:w-12"
+          className="flex w-8 shrink-0 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-navy-800 shadow-[0_4px_16px_rgba(11,27,61,0.08)] transition hover:border-gold-300 hover:text-gold-700 active:scale-95 sm:w-10"
         >
           <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
       {/* مؤشر التقدم */}
-      <div className="mt-2.5 flex items-center justify-center gap-2.5" aria-hidden="true">
+      <div className="mt-1.5 flex items-center justify-center gap-2" aria-hidden="true">
         <span className="text-[10.5px] font-bold tabular-nums text-white/70">
           {index + 1} / {pool.length}
         </span>
-        <span className="h-1 w-24 overflow-hidden rounded-full bg-white/20">
+        <span className="h-1 w-20 overflow-hidden rounded-full bg-white/20">
           <span
             className="block h-full rounded-full bg-gold-400 transition-all duration-500 motion-reduce:transition-none"
             style={{ width: `${((index + 1) / pool.length) * 100}%` }}

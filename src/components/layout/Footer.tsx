@@ -33,66 +33,6 @@ const WhatsAppIcon = () => (
   </svg>
 )
 
-// Facebook SVG icon
-const FacebookIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-  </svg>
-)
-
-// Google icon
-const GoogleIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-    <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-    <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-    <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-  </svg>
-)
-
-// Blog icon
-const BlogIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
-
-// Telegram icon
-const TelegramIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
-  </svg>
-)
-
-// Star / Review icon
-const StarIcon = () => (
-  <svg className="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path fillRule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clipRule="evenodd" />
-  </svg>
-)
-
-// User icon
-const UserIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path fillRule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clipRule="evenodd" />
-  </svg>
-)
-
-// Store icon
-const StoreIcon = () => (
-  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path fillRule="evenodd" d="M7.5 5.25a3 3 0 0 1 6 0v.75H18A2.25 2.25 0 0 1 20.25 8.25v10.5A2.25 2.25 0 0 1 18 21H6a2.25 2.25 0 0 1-2.25-2.25V8.25A2.25 2.25 0 0 1 6 6h4.5v-.75Zm1.5.75v-.75a1.5 1.5 0 0 1 3 0V6h-3Z" clipRule="evenodd" />
-  </svg>
-)
-
-function LinkedInIcon() {
-  return (
-    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/>
-    </svg>
-  )
-}
-
 export default function Footer() {
   const currentYear = new Date().getFullYear()
   const { settings } = useSettings()
@@ -186,145 +126,31 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact + Social */}
-          {/* Contact + All Official Platforms */}
+          {/* Contact + booking — مختصر: واتساب واتصال ومواعيد أساسية فقط */}
           <div>
             <h3 className="font-bold text-base mb-3 text-white">الاتصال والحجز</h3>
-
-            <ul className="mb-4 space-y-1 text-[12px] leading-relaxed text-white/75">
-              <li>{siteConfig.facts.hours}</li>
-              <li>{siteConfig.facts.coverage}</li>
-            </ul>
-
-            <div className="flex flex-col gap-2.5 mb-5">
-              {/* Phone */}
+            <p className="mb-4 text-[12px] leading-relaxed text-white/75">
+              الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل، وخدمة الطوارئ متاحة 24 ساعة.
+            </p>
+            <div className="flex flex-col gap-2.5">
+              <a
+                href={siteConfig.officialLinks.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-sm font-semibold transition-colors"
+                onClick={() => analytics.clickWhatsApp('footer')}
+              >
+                <WhatsAppIcon />
+                <span>مراسلة نبض عبر واتساب</span>
+              </a>
               <a
                 href={siteConfig.contact.callUrl}
                 className="flex items-center gap-2 text-white/90 hover:text-gold-300 text-sm font-semibold transition-colors"
                 onClick={() => analytics.clickCall('footer')}
               >
                 <PhoneIcon className="w-4 h-4 text-gold-400 shrink-0" aria-hidden="true" />
-                <span>01001097896</span>
+                <span dir="ltr">01001097896</span>
               </a>
-
-              {/* WhatsApp */}
-              <a
-                href={siteConfig.officialLinks.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-xs sm:text-sm font-semibold transition-colors"
-                onClick={() => analytics.clickWhatsApp('footer')}
-              >
-                <WhatsAppIcon />
-                <span>مراسلة نبض عبر واتساب</span>
-              </a>
-
-              {/* Telegram */}
-              <a
-                href={siteConfig.officialLinks.telegram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-xs sm:text-sm font-semibold transition-colors"
-              >
-                <TelegramIcon />
-                <span>Telegram</span>
-              </a>
-            </div>
-
-            {/* Official Platforms */}
-            <div>
-              <p className="text-xs text-white/75 mb-2.5 font-semibold uppercase tracking-wide">
-                منصات نبض الرسمية
-              </p>
-              <div className="grid grid-cols-2 gap-2">
-                {/* Facebook Page */}
-                <a
-                  href={siteConfig.officialLinks.facebookPage}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
-                  aria-label="الصفحة الرسمية لنَبض للتمريض المنزلي"
-                >
-                  <FacebookIcon />
-                  <span className="truncate">صفحة نبض</span>
-                </a>
-
-                {/* Instagram */}
-                <a href={siteConfig.officialLinks.instagram} target="_blank" rel="me noopener noreferrer" className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors" aria-label="إنستجرام نبض للتمريض المنزلي">
-                  <span aria-hidden="true">◎</span><span className="truncate">إنستجرام نبض</span>
-                </a>
-
-                {/* Facebook Group */}
-                <a
-                  href={siteConfig.officialLinks.facebookGroup}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
-                  aria-label="جروب نبض على فيسبوك"
-                >
-                  <FacebookIcon />
-                  <span className="truncate">جروب نبض</span>
-                </a>
-
-                {/* Blogger */}
-                <a
-                  href={siteConfig.officialLinks.blogger}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
-                  aria-label="مدونة نبض على Blogger"
-                >
-                  <BlogIcon />
-                  <span className="truncate">Blogger نبض</span>
-                </a>
-
-                {/* Google Business */}
-                <a
-                  href={siteConfig.officialLinks.googleMaps}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
-                  aria-label="نبض على Google"
-                >
-                  <GoogleIcon />
-                  <span className="truncate">على Google</span>
-                </a>
-
-                {/* Google Reviews */}
-                <a
-                  href={siteConfig.officialLinks.googleReview}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30"
-                  aria-label="آراؤكم وتقييمكم على Google"
-                >
-                  <StarIcon />
-                  <span className="truncate">التقييمات ⭐</span>
-                </a>
-
-                {/* Join us */}
-                <a href={siteConfig.officialLinks.joinUs} className="flex items-center gap-1.5 p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors" aria-label="انضم لفريق نبض">
-                  <UserIcon /><span className="truncate">انضم لفريق نبض</span>
-                </a>
-
-                {/* Cezma Store */}
-                <a
-                  href={siteConfig.officialLinks.cezmaStore}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                  className="flex items-center gap-1.5 p-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-300 text-xs font-medium transition-colors border border-gold-500/30 col-span-2"
-                  aria-label="متجر نبض على سيزما | Cezma"
-                >
-                  <StoreIcon />
-                  <span>متجر نبض على سيزما (Cezma) 🛒</span>
-                </a>
-              </div>
-              <p className="text-xs text-white/60 mt-4 mb-2 font-semibold">روابط المؤسس الشخصية</p>
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-white/65">
-                <a href={siteConfig.founderLinks.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">فيسبوك إبراهيم ماهر</a>
-                <a href={siteConfig.founderLinks.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">لينكدإن</a>
-                <a href={siteConfig.founderLinks.portfolio} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">الموقع الشخصي</a>
-              </div>
             </div>
           </div>
         </div>

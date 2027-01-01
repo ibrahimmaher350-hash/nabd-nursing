@@ -23,8 +23,8 @@ function getVariants(direction: Direction, duration: number): Variants {
   const initial: Record<string, string | number> = { opacity: 1 }
   if (direction === 'up')    initial.y = 32
   if (direction === 'down')  initial.y = -32
-  if (direction === 'left')  initial.x = 48
-  if (direction === 'right') initial.x = -48
+  if (direction === 'left')  initial.x = 20
+  if (direction === 'right') initial.x = -20
   return {
     hidden: initial,
     visible: {
@@ -82,7 +82,7 @@ export const fadeInUp: Variants = {
 }
 
 export const fadeInLeft: Variants = {
-  hidden: { opacity: 1, x: 16 },
+  hidden: { opacity: 1, x: 12 },
   visible: {
     opacity: 1,
     x: 0,
@@ -91,7 +91,7 @@ export const fadeInLeft: Variants = {
 }
 
 export const fadeInRight: Variants = {
-  hidden: { opacity: 1, x: -16 },
+  hidden: { opacity: 1, x: -12 },
   visible: {
     opacity: 1,
     x: 0,

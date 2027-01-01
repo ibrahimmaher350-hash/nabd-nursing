@@ -5,6 +5,9 @@
  */
 
 import Link from 'next/link'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { services as allServices } from '@/data/services'
 import { ChevronLeftIcon } from '@heroicons/react/24/outline'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { useSettings } from '@/context/SettingsContext'
@@ -149,68 +152,166 @@ export default function ConditionsGrid() {
 }
 
 /**
- * رعاية كبار السن وطريحي الفراش في البيت — بلوك بمميزات + دعوة للحجز
+ * هيدر أزرق متقلّب تلقائيًا — يعرض خدمات نبض الـ15 بنفس أسلوب بلوك الرعاية الممتدة:
+ * شارة تصنيف + عنوان كبير + وصف قصير + 4 نقاط + حجز واتساب وتفاصيل الخدمة.
+ * يتوقف مؤقتًا عند اللمس/المرور/التركيز، ويحترم تقليل الحركة.
  */
 export function HomeCareBlock() {
-  const { getWhatsAppUrl, getCallUrl, settings } = useSettings()
+  const { getWhatsAppUrl, isServiceActive } = useSettings()
+  const pool = useMemo(
+    () => allServices.filter((service) => isServiceActive(service.id, service.active)),
+    [isServiceActive]
+  )
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const reduceMotion = useReducedMotion()
+  const resumeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const features = [
-    { emoji: '🔄', title: 'تغيير الوضعية', text: 'حسب تعليمات الطبيب لتقليل قرح الفراش.' },
-    { emoji: '🧼', title: 'نظافة شخصية', text: 'حمام سريري وترتيب المريض بأمان.' },
-    { emoji: '🥣', title: 'تغذية ومتابعة', text: 'مساندة في التغذية وشرب السوائل.' },
-    { emoji: '📋', title: 'تسجيل الحالة', text: 'قياس العلامات الحيوية ومتابعة تطور الجرح.' },
-  ]
+  const go = useCallback(
+    (next: number) => {
+      if (pool.length === 0) return
+      setIndex(((next % pool.length) + pool.length) % pool.length)
+    },
+    [pool.length]
+  )
+
+  useEffect(() => {
+    if (reduceMotion || paused || pool.length <= 1) return
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % pool.length)
+    }, 4200)
+    return () => clearInterval(timer)
+  }, [paused, reduceMotion, pool.length])
+
+  useEffect(
+    () => () => {
+      if (resumeTimer.current) clearTimeout(resumeTimer.current)
+    },
+    []
+  )
+
+  const pause = () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current)
+    setPaused(true)
+  }
+  const resume = () => {
+    if (resumeTimer.current) clearTimeout(resumeTimer.current)
+    resumeTimer.current = setTimeout(() => setPaused(false), 1800)
+  }
+
+  if (pool.length === 0) return null
+  const service = pool[index % pool.length]
+  const points = (service.whatWeOffer.length > 0 ? service.whatWeOffer : [service.shortDescription]).slice(0, 4)
 
   return (
-    <section id="home-care" className="bg-gradient-primary py-12 text-white sm:py-16" aria-labelledby="home-care-heading">
+    <section
+      id="home-care"
+      className="overflow-x-clip bg-gradient-primary py-10 text-white sm:py-14"
+      aria-labelledby="home-care-heading"
+      aria-roledescription="carousel"
+      aria-label="خدمات نبض للتمريض المنزلي"
+      onMouseEnter={pause}
+      onMouseLeave={resume}
+      onTouchStart={pause}
+      onTouchEnd={resume}
+      onFocusCapture={pause}
+      onBlurCapture={resume}
+    >
       <div className="section-container">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <AnimatedSection direction="up">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold">
-              رعاية ممتدة
+        <div className="mb-5 flex items-center justify-between gap-3">
+          <p className="text-xs font-black tracking-wide text-gold-300">خدمات نبض في البيت</p>
+          <div className="flex items-center gap-2" aria-hidden="true">
+            <span className="text-[11px] font-bold tabular-nums text-white/75">
+              {index + 1} / {pool.length}
             </span>
-            <h2 id="home-care-heading" className="mt-3 text-2xl font-extrabold leading-snug sm:text-3xl">
-              كبار السن وطريحي الفراش…
-              <span className="block text-gold-300">رعاية متكاملة في البيت</span>
-            </h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/80">
-              زيارات منتظمة للمتابعة والوقاية من المضاعفات، مع تعليم أهل المريض طريقة التعامل اليومية،
-              وتنسيق مع الطبيب المعالج عند الحاجة.
-            </p>
+            <span className="h-1 w-20 overflow-hidden rounded-full bg-white/20 sm:w-28">
+              <span
+                className="block h-full rounded-full bg-gold-400 transition-all duration-500 motion-reduce:transition-none"
+                style={{ width: `${((index + 1) / pool.length) * 100}%` }}
+              />
+            </span>
+          </div>
+        </div>
 
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
-              <a
-                href={getWhatsAppUrl('رعاية كبار السن')}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => analytics.clickWhatsApp('home_care_block')}
-                className="btn-whatsapp justify-center py-3.5 px-6 text-sm active:scale-95"
-              >
-                اطلب زيارة تمريضية
-              </a>
-              <a
-                href={getCallUrl()}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/20"
-              >
-                <span dir="ltr">{settings.phone}</span>
-              </a>
-            </div>
-          </AnimatedSection>
+        <div className="[perspective:1000px]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={service.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 16, rotateX: 6 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -12, rotateX: -6 }}
+              transition={{ duration: reduceMotion ? 0.01 : 0.45, ease: [0.25, 0.46, 0.45, 0.94] }}
+              style={{ transformOrigin: '50% 55%' }}
+              className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12"
+            >
+              <div className="min-w-0">
+                <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-bold">
+                  <span className="icon-motion shrink-0 text-sm" aria-hidden="true">{service.iconEmoji}</span>
+                  <span className="truncate">{service.category}</span>
+                </span>
+                <h2 id="home-care-heading" className="mt-3 break-words text-2xl font-extrabold leading-snug sm:text-3xl">
+                  {service.name}
+                  <span className="block text-gold-300">رعاية متكاملة في البيت</span>
+                </h2>
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/80">
+                  {service.shortDescription}
+                </p>
 
-          <AnimatedSection direction="up" delay={0.1}>
-            <div className="grid grid-cols-2 gap-3">
-              {features.map((feature) => (
-                <div
-                  key={feature.title}
-                  className="rounded-2xl border border-white/12 bg-white/[0.07] p-4 backdrop-blur-sm"
-                >
-                  <span className="icon-motion inline-block text-xl" aria-hidden="true">{feature.emoji}</span>
-                  <h3 className="mt-2 text-sm font-bold text-white">{feature.title}</h3>
-                  <p className="mt-1 text-[11.5px] leading-relaxed text-white/70">{feature.text}</p>
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                  <a
+                    href={getWhatsAppUrl(service.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => analytics.clickWhatsApp('rotating_services_header')}
+                    className="btn-whatsapp justify-center px-6 py-3.5 text-sm active:scale-95"
+                  >
+                    احجز الخدمة عبر واتساب
+                  </a>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    onClick={() => analytics.viewService(service.id, service.name)}
+                    className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/20"
+                  >
+                    تفاصيل الخدمة
+                    <ChevronLeftIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </Link>
                 </div>
-              ))}
-            </div>
-          </AnimatedSection>
+              </div>
+
+              <div className="grid min-w-0 grid-cols-2 gap-2.5 sm:gap-3">
+                {points.map((point) => (
+                  <div
+                    key={point}
+                    className="min-w-0 rounded-2xl border border-white/10 bg-white/[0.07] p-3.5 backdrop-blur-sm sm:p-4"
+                  >
+                    <span className="icon-motion inline-block text-lg" aria-hidden="true">{service.iconEmoji}</span>
+                    <p className="mt-1.5 line-clamp-3 break-words text-[12px] font-bold leading-relaxed text-white sm:text-[13px]">
+                      {point}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="mt-6 flex items-center justify-center gap-2">
+          <button
+            type="button"
+            onClick={() => go(index - 1)}
+            aria-label="الخدمة السابقة"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 active:scale-95"
+          >
+            <ChevronLeftIcon className="h-4 w-4 rotate-180" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(index + 1)}
+            aria-label="الخدمة التالية"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition hover:bg-white/20 active:scale-95"
+          >
+            <ChevronLeftIcon className="h-4 w-4" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

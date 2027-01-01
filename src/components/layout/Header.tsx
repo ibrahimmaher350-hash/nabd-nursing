@@ -80,17 +80,17 @@ export default function Header() {
               : 'bg-white/95 backdrop-blur-sm shadow-[0_6px_25px_rgba(11,27,61,0.08)] border border-slate-100 py-3 sm:py-3.5 px-4 sm:px-6'
           }`}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex min-w-0 items-center justify-between gap-2">
 
             {/* ── اسم الموقع نص بدل صورة اللوجو ── */}
             <Link
               href="/"
-              className="flex items-center gap-2 shrink-0 group"
+              className="flex min-w-0 items-center gap-2 group"
               aria-label={`${siteConfig.brand.name} — الصفحة الرئيسية`}
               title="نبض للتمريض المنزلي"
               onClick={closeMenu}
             >
-              <span className="flex items-center h-10 sm:h-11 text-[15px] sm:text-lg font-black text-navy-900 leading-none whitespace-nowrap group-hover:text-gold-600 transition-colors">
+              <span className="flex h-10 min-w-0 items-center truncate text-[14px] font-black leading-none text-navy-900 transition-colors group-hover:text-gold-600 sm:h-11 sm:text-lg">
                 نبض للتمريض المنزلي
               </span>
             </Link>
@@ -127,7 +127,7 @@ export default function Header() {
             </nav>
 
             {/* ── الأزرار على الشمال: الإشعارات + اتصل + واتساب + القائمة ── */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* ── Desktop Action Buttons ── */}
             <div className="hidden lg:flex items-center gap-2.5">
               <a

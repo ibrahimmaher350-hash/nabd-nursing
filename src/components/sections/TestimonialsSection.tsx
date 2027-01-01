@@ -55,7 +55,7 @@ export default function TestimonialsSection() {
         </AnimatedSection>
 
         {/* كروت الآراء — سحب أفقي على الموبايل وشبكة على الشاشات الكبيرة */}
-        <div className="-mx-4 mb-3 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+        <div className="mb-3 flex max-w-full snap-x snap-mandatory gap-3.5 overflow-x-auto overscroll-x-contain px-0 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {featuredReviews.map((item) => (
             <article
               key={item.id}

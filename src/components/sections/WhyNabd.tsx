@@ -34,7 +34,7 @@ const features = [
   {
     emoji: '⚡',
     title: 'استجابة طوارئ سريعة',
-    description: 'تصل خدمة الطوارئ خلال 5 دقائق في حالات الطوارئ فقط داخل نطاق الخدمة.',
+    description: 'في حالات الطوارئ داخل نطاق خدمتنا، نسعى للوصول إليك خلال 5 دقائق.',
     color: 'from-gold-50 to-gold-50 border-gold-100',
     iconBg: 'bg-gold-100',
   },
