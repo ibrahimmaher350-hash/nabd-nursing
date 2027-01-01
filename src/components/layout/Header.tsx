@@ -24,7 +24,7 @@ interface NavLinkItem {
 }
 
 const navLinks: NavLinkItem[] = [
-  { href: '/#services',      label: 'خدماتنا',              badge: null },
+  { href: '/services',      label: 'خدماتنا',              badge: null },
   { href: '/reviews',        label: 'آراء العملاء',          badge: '5.0' },
   { href: '/medical-guide',  label: 'الدليل الطبي',          badge: null },
   { href: '/about',         label: 'من نحن',               badge: null },

@@ -97,7 +97,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'حقن منزلية في دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'حقن منزلية في دمياط',
     seoDescription:
       'خدمة إعطاء الحقن في المنزل في دمياط — حقن عضل ووريد وتحت الجلد ولقاحات بواسطة مقدم خدمة مؤهل.',
     keywords: ['حقن منزلية دمياط', 'إعطاء حقن في المنزل', 'ممرض للحقن دمياط'],
@@ -150,7 +150,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'تركيب محاليل وريدية في المنزل دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'تركيب محاليل وريدية في المنزل دمياط',
     seoDescription:
       'خدمة تركيب المحاليل الوريدية في المنزل في دمياط بواسطة مقدم خدمة مؤهل.',
     keywords: ['محاليل وريدية في المنزل دمياط', 'تركيب محاليل دمياط'],
@@ -201,7 +201,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'سحب تحاليل من المنزل في دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'سحب تحاليل من المنزل في دمياط',
     seoDescription:
       'خدمة سحب عينات التحاليل من المنزل في دمياط بواسطة مقدم خدمة مؤهل.',
     keywords: ['سحب عينات من المنزل دمياط', 'تحاليل في المنزل دمياط'],
@@ -256,7 +256,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'غيار جروح في المنزل دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'غيار جروح في المنزل دمياط',
     seoDescription:
       'خدمة غيار الجروح المنزلية في دمياط — جروح العمليات، القدم السكري، قرح الفراش والحروق.',
     keywords: [
@@ -307,7 +307,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'تركيب قسطرة بولية في المنزل دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'تركيب قسطرة بولية في المنزل دمياط',
     seoDescription:
       'خدمة تركيب وتغيير القسطرة البولية في المنزل في دمياط.',
     keywords: ['قسطرة بولية في المنزل دمياط', 'تركيب قسطرة دمياط'],
@@ -398,7 +398,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'تركيب كانيولا في المنزل دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'تركيب كانيولا في المنزل دمياط',
     seoDescription: 'خدمة تركيب وتغيير الكانيولا الوريدية في المنزل في دمياط.',
     keywords: ['كانيولا في المنزل دمياط', 'تركيب كانيولا دمياط'],
     whatsappMessage: 'مرحبًا، أريد حجز خدمة تركيب الكانيولا من نبض للتمريض المنزلي.',
@@ -492,7 +492,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'رعاية كبار السن في المنزل دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'رعاية كبار السن في المنزل دمياط',
     seoDescription: 'خدمة رعاية كبار السن في المنزل في دمياط بمتابعة يومية واهتمام.',
     keywords: ['رعاية كبار السن دمياط', 'ممرض لكبار السن دمياط'],
     whatsappMessage: 'مرحبًا، أريد الاستفسار عن خدمة رعاية كبار السن من نبض للتمريض المنزلي.',
@@ -581,7 +581,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'تنظيم أدوية كبار السن دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'تنظيم أدوية كبار السن دمياط',
     seoDescription: 'خدمة تنظيم مواعيد الأدوية والإشراف عليها في المنزل بدمياط.',
     keywords: ['تنظيم أدوية المنزل دمياط', 'متابعة أدوية دمياط'],
     whatsappMessage: 'مرحبًا، أريد الاستفسار عن خدمة تنظيم مواعيد الأدوية من نبض.',
@@ -627,7 +627,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'جلسات بخار في المنزل دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'جلسات بخار في المنزل دمياط',
     seoDescription: 'خدمة جلسات البخار (Nebulizer) في المنزل بدمياط لمرضى الجهاز التنفسي.',
     keywords: ['نيبولايزر في المنزل دمياط', 'جلسات بخار دمياط'],
     whatsappMessage: 'مرحبًا، أريد حجز جلسة بخار (Nebulizer) من نبض للتمريض المنزلي.',
@@ -716,7 +716,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: true,
-    seoTitle: 'تعليم رعاية المرضى للأسرة دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'تعليم رعاية المرضى للأسرة دمياط',
     seoDescription: 'خدمة إرشاد وتعليم أسرة المريض أساسيات الرعاية التمريضية المنزلية بدمياط.',
     keywords: ['إرشاد أهل المريض دمياط', 'تعليم الرعاية المنزلية دمياط'],
     whatsappMessage: 'مرحبًا، أريد الاستفسار عن خدمة إرشاد أهل المريض من نبض.',
@@ -778,7 +778,7 @@ export const services: NabdService[] = [
     ],
     active: true,
     bookingEnabled: false, // Contact first
-    seoTitle: 'جهاز سكر فيفا تشيك ومستلزمات طبية دمياط | نبض للتمريض المنزلي',
+    seoTitle: 'جهاز سكر فيفا تشيك ومستلزمات طبية دمياط',
     seoDescription:
       'اطلب جهاز قياس السكر فيفا تشيك إنو مع 10 شرائط هدية وتوصيل منزلي بدمياط، مع أجهزة الضغط ومستلزمات الجروح المعقمة.',
     keywords: [
