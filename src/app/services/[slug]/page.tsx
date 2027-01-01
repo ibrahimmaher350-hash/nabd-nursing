@@ -371,11 +371,9 @@ export default async function ServicePage({ params }: Props) {
                 <div className="nabd-card p-5 lg:sticky lg:top-24">
                   <div className="flex items-center justify-between mb-3">
                     <h3 className="font-bold text-navy-700 text-base">احجز هذه الخدمة</h3>
-                    {service.priceRange ? (
-                      <span dir="ltr" className="inline-block text-xs font-black text-navy-950 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-300">
-                        {service.priceRange}
-                      </span>
-                    ) : null}
+                    <span dir="ltr" className="inline-block text-xs font-black text-navy-950 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-300">
+                      {service.priceRange || `من ${siteConfig.facts.priceFrom} إلى ${siteConfig.facts.priceTo} جنيه`}
+                    </span>
                   </div>
 
                   <div className="bg-slate-50 p-3 rounded-2xl border border-slate-200/90 text-xs text-slate-700 mb-4 space-y-1.5">
@@ -383,11 +381,9 @@ export default async function ServicePage({ params }: Props) {
                       <span>📍</span>
                       <span>{service.targetZone || 'مركز وبندر دمياط'}</span>
                     </p>
-                    {service.priceNote ? (
-                      <p className="leading-relaxed text-[11px] text-slate-500">
-                        {service.priceNote}
-                      </p>
-                    ) : null}
+                    <p className="leading-relaxed text-[11px] text-slate-500">
+                      {service.priceNote || siteConfig.facts.priceNote}
+                    </p>
                   </div>
 
                   <div className="flex flex-col gap-2.5">

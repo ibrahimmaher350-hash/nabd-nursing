@@ -84,6 +84,17 @@ export default function JoinUsPage() {
               <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
                 فرصة للعمل ضمن نخبة فريق نبض للتمريض المنزلي في محافظتك وجنب بيتك «جميع محافظات مصر»
               </p>
+              <p className="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto mt-2">
+                التوظيف على مستوى الجمهورية، أما زيارات المرضى فداخل مركز وبندر دمياط فقط.
+              </p>
+              <a
+                href="https://wa.me/?text=%D8%A7%D9%86%D8%B6%D9%85%20%D9%84%D9%81%D8%B1%D9%8A%D9%82%20%D9%86%D8%A8%D8%B6%20%D9%84%D9%84%D8%AA%D9%85%D8%B1%D9%8A%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%B2%D9%84%D9%8A%20https%3A%2F%2Fnabd-nursing.vercel.app%2Fjoin-us"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 mt-4 bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-bold px-4 py-2 rounded-full transition-colors"
+              >
+                📤 شارك صفحة الوظائف مع زميل
+              </a>
             </div>
           </div>
         </section>
