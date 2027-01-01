@@ -16,11 +16,19 @@ import {
   ChevronUpIcon,
   SparklesIcon,
 } from '@heroicons/react/24/solid'
-import {
-  firstAidDatabase,
-  FIRST_AID_CATEGORIES,
-} from '@/data/firstAidData'
+import { firstAidIndex } from '@/data/firstAidIndex'
 import { siteConfig } from '@/data/siteConfig'
+
+const FIRST_AID_CATEGORIES = [
+  { id: 'all', name: 'الكل (140 بروتوكولاً)' },
+  { id: 'cpr_breathing', name: 'الإنعاش والتنفس والشرقة' },
+  { id: 'bleeding_wounds', name: 'النزيف والجروح والبتر' },
+  { id: 'burns_poison', name: 'الحروق والتسمم واللدغات' },
+  { id: 'trauma_bones', name: 'الكسور وإصابات الرأس والعظام' },
+  { id: 'medical_critical', name: 'الجلطات والإغماء والسكر والتشنجات' },
+  { id: 'special_groups', name: 'طوارئ الأطفال والحوامل وكبار السن' },
+  { id: 'procedures_safety', name: 'الإجراءات والحوادث وحقيبة الإسعاف' },
+] as const
 
 const POPULAR_SEARCHES = [
   { label: 'شرقة واختناق 🫁', query: 'شرقة' },
@@ -64,18 +72,29 @@ const SEVERITY_FILTERS = [
 export default function FirstAidSection() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  const [expandedId, setExpandedId] = useState<string | null>(firstAidDatabase[0]?.id || null)
+  const [expandedId, setExpandedId] = useState<string | null>(null)
   const [activeAgeGroup, setActiveAgeGroup] = useState<Record<string, string>>({})
   const [severityFilter, setSeverityFilter] = useState<string>('all')
+  // التفاصيل الكاملة تُحمَّل فقط عند فتح بروتوكول (الفهرس وحده في الحزمة الأولى)
+  const [details, setDetails] = useState<Record<string, any>>({})
+
+  const loadDetails = (id: string) => {
+    if (details[id]) return
+    import('@/data/firstAidData').then((mod) => {
+      const found = mod.firstAidDatabase.find((x) => x.id === id)
+      if (found) setDetails((prev) => ({ ...prev, [id]: found }))
+    })
+  }
 
   // رابط مباشر لكل بروتوكول: /medical-guide#cpr يفتح البروتوكول نفسه
   useEffect(() => {
     const openFromHash = () => {
       const id = window.location.hash.replace('#', '').trim()
       if (!id) return
-      const found = firstAidDatabase.find((item) => item.id === id)
+      const found = firstAidIndex.find((item) => item.id === id)
       if (found) {
         setExpandedId(found.id)
+        loadDetails(found.id)
         setSelectedCategory('all')
         setSeverityFilter('all')
         setSearchQuery('')
@@ -92,7 +111,7 @@ export default function FirstAidSection() {
   const filteredItems = useMemo(() => {
     const q = normalizeArabic(searchQuery)
 
-    return firstAidDatabase.filter((item) => {
+    return firstAidIndex.filter((item) => {
       if (selectedCategory !== 'all' && item.category !== selectedCategory) {
         return false
       }
@@ -102,7 +121,7 @@ export default function FirstAidSection() {
       if (!q) return true
 
       const haystack = normalizeArabic(
-        [item.title, item.summary, item.categoryName, item.redFlags, ...item.egyptianKeywords, ...item.generalSteps, ...item.donts].join(' ')
+        [item.title, item.summary, item.categoryName, item.redFlags, ...item.egyptianKeywords].join(' ')
       )
       if (haystack.includes(q)) return true
       // كل كلمة في البحث لازم تتحقق، عشان البحث بكلمتين يشتغل صح
@@ -111,7 +130,11 @@ export default function FirstAidSection() {
   }, [searchQuery, selectedCategory, severityFilter])
 
   const toggleExpand = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id))
+    setExpandedId((prev) => {
+      const next = prev === id ? null : id
+      if (next) loadDetails(next)
+      return next
+    })
   }
 
   const setItemAge = (itemId: string, age: string) => {
@@ -273,8 +296,9 @@ export default function FirstAidSection() {
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          {filteredItems.map((item) => {
-            const isExpanded = expandedId === item.id
+          {filteredItems.map((entry) => {
+            const item: any = details[entry.id] || entry
+            const isExpanded = expandedId === entry.id
             const currentAge = activeAgeGroup[item.id] || 'general'
             const selectedAgeProtocol = item.ageVariations?.find(
               (v) => v.ageGroup === currentAge
@@ -282,8 +306,8 @@ export default function FirstAidSection() {
 
             return (
               <article
-                key={item.id}
-                id={`protocol-${item.id}`}
+                key={entry.id}
+                id={`protocol-${entry.id}`}
                 className={`nabd-card scroll-mt-24 bg-white border transition-all overflow-hidden ${
                   item.severity === 'critical'
                     ? 'border-red-200/80 shadow-md hover:border-red-300'
@@ -292,7 +316,7 @@ export default function FirstAidSection() {
               >
                 {/* Header */}
                 <div
-                  onClick={() => toggleExpand(item.id)}
+                  onClick={() => toggleExpand(entry.id)}
                   className="p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer select-none hover:bg-slate-50/70 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
@@ -350,7 +374,7 @@ export default function FirstAidSection() {
                       onClick={(e) => {
                         e.stopPropagation()
                         const url = `${window.location.origin}${window.location.pathname}#${item.id}`
-                        window.history.replaceState(null, '', `#${item.id}`)
+                        window.history.replaceState(null, '', `#${entry.id}`)
                         navigator.clipboard?.writeText(url).catch(() => {})
                       }}
                       className="text-[10px] font-bold text-navy-500 hover:text-navy-800 border border-slate-200 rounded-full px-2 py-0.5"
@@ -368,7 +392,13 @@ export default function FirstAidSection() {
                 </div>
 
                 {/* Expanded Content */}
-                {isExpanded && (
+                {isExpanded && !details[entry.id] && (
+                  <div className="p-4 text-xs font-bold text-slate-500 border-t border-medical-border">
+                    بيتم تحميل خطوات البروتوكول…
+                  </div>
+                )}
+
+                {isExpanded && details[entry.id] && (
                   <div className="p-4 sm:p-6 border-t border-medical-border bg-white flex flex-col gap-5">
                     {/* Age Variations */}
                     {item.ageVariations && item.ageVariations.length > 0 && (

@@ -84,15 +84,6 @@ export function trackEvent(eventName: AnalyticsEventName, params?: EventParams):
         })
         break
 
-      case 'booking_success':
-        fbTrack('Purchase', {
-          content_name: params?.service_id || 'تم الحجز بنجاح',
-          content_ids: params?.service_id ? [params.service_id] : undefined,
-          value: params?.price || 150,
-          currency: 'EGP',
-        })
-        break
-
       case 'click_whatsapp':
         fbTrack('Lead', {
           content_name: params?.service_name || 'طلب تواصل واتساب',

@@ -4,6 +4,8 @@
  * Swappable with Firestore/WordPress/Headless CMS in the future.
  */
 
+import sanitizeHtml from 'sanitize-html'
+
 export interface BlogPost {
   id: string
   title: string
@@ -127,15 +129,29 @@ function stripTags(html: string): string {
   return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
-/** ينضّف HTML المدونة قبل عرضه داخل الموقع */
+/** ينضّف HTML المدونة بقائمة سماح صارمة (sanitize-html) قبل عرضه داخل الموقع */
 export function sanitizeBlogHtml(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
-    .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
-    .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
-    .replace(/javascript:/gi, '')
+  return sanitizeHtml(html, {
+    allowedTags: [
+      'p', 'br', 'hr', 'h2', 'h3', 'h4', 'strong', 'b', 'em', 'i', 'u',
+      'ul', 'ol', 'li', 'blockquote', 'a', 'img', 'figure', 'figcaption',
+      'table', 'thead', 'tbody', 'tr', 'th', 'td',
+    ],
+    allowedAttributes: {
+      a: ['href'],
+      img: ['src', 'alt', 'width', 'height', 'loading'],
+      th: ['colspan', 'rowspan'],
+      td: ['colspan', 'rowspan'],
+    },
+    allowedSchemes: ['https'],
+    allowedSchemesByTag: { img: ['https'] },
+    allowProtocolRelative: false,
+    disallowedTagsMode: 'discard',
+    transformTags: {
+      a: sanitizeHtml.simpleTransform('a', { rel: 'noopener noreferrer nofollow', target: '_blank' }),
+      img: sanitizeHtml.simpleTransform('img', { loading: 'lazy' }),
+    },
+  })
 }
 
 interface FeedEntry {
@@ -150,6 +166,20 @@ interface FeedEntry {
   link?: { rel: string; href: string }[]
 }
 
+function safeThumbnail(url?: string): string | undefined {
+  if (!url) return undefined
+  try {
+    const u = new URL(url)
+    if (u.protocol !== 'https:') return undefined
+    const host = u.hostname.toLowerCase()
+    const ok = ['bp.blogspot.com', 'googleusercontent.com', 'blogspot.com', 'blogger.googleusercontent.com']
+    if (!ok.some((h) => host === h || host.endsWith(`.${h}`))) return undefined
+    return url.replace('/s72-c/', '/s640/')
+  } catch {
+    return undefined
+  }
+}
+
 function mapEntry(entry: FeedEntry): BlogPostFull {
   const rawId = entry.id.$t
   const id = rawId.includes('post-') ? rawId.split('post-').pop()! : rawId
@@ -161,7 +191,7 @@ function mapEntry(entry: FeedEntry): BlogPostFull {
     title: entry.title.$t,
     url: alt,
     summary,
-    thumbnail: entry.media$thumbnail?.url?.replace('/s72-c/', '/s640/'),
+    thumbnail: safeThumbnail(entry.media$thumbnail?.url),
     publishedAt: entry.published.$t,
     labels: entry.category?.map((c) => c.term) ?? [],
     author: entry.author?.[0]?.name.$t,
@@ -169,10 +199,25 @@ function mapEntry(entry: FeedEntry): BlogPostFull {
   }
 }
 
+const ALLOWED_FEED_HOSTS = ['nabdhomenursing.blogspot.com', 'www.nabdhomenursing.blogspot.com', 'blogspot.com', 'www.blogspot.com']
+
+function isAllowedBlogUrl(blogUrl: string): boolean {
+  try {
+    const u = new URL(blogUrl)
+    if (u.protocol !== 'https:') return false
+    const host = u.hostname.toLowerCase()
+    return ALLOWED_FEED_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))
+  } catch {
+    return false
+  }
+}
+
 export async function getFeedPosts(blogUrl: string, count = 9): Promise<BlogPostFull[]> {
+  if (!isAllowedBlogUrl(blogUrl)) return []
   try {
     const res = await fetch(`${blogUrl.replace(/\/$/, '')}/feeds/posts/default?alt=json&max-results=${count}`, {
       next: { revalidate: 1800 },
+      signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return []
     const data = await res.json()
@@ -184,6 +229,6 @@ export async function getFeedPosts(blogUrl: string, count = 9): Promise<BlogPost
 }
 
 export async function getFeedPost(blogUrl: string, id: string): Promise<BlogPostFull | null> {
-  const posts = await getFeedPosts(blogUrl, 50)
+  const posts = await getFeedPosts(blogUrl, 150)
   return posts.find((p) => p.id === id) ?? null
 }

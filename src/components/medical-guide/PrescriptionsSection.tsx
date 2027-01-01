@@ -20,11 +20,11 @@ import {
   ArrowPathIcon,
 } from '@heroicons/react/24/solid'
 import {
-  prescriptionsDatabase,
+  prescriptionsIndex,
   PRESCRIPTION_CATEGORIES,
   ABDOMINAL_PAIN_DIAGNOSTIC_GUIDE,
-  Prescription,
-} from '@/data/prescriptionsData'
+} from '@/data/prescriptionsIndex'
+import type { Prescription } from '@/data/prescriptionsData'
 import { siteConfig } from '@/data/siteConfig'
 
 const SMART_SYMPTOM_PICKERS = [
@@ -99,14 +99,24 @@ const POPULAR_COMPLAINTS = [
 export default function PrescriptionsSection() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  const [expandedId, setExpandedId] = useState<string | null>(prescriptionsDatabase[0]?.id || null)
+  const [expandedId, setExpandedId] = useState<string | null>(null)
+  // الأدوية والجرعات تُحمَّل فقط عند فتح الروشتة (الفهرس وحده في الحزمة الأولى)
+  const [details, setDetails] = useState<Record<string, Prescription>>({})
+
+  const loadDetails = (id: string) => {
+    if (details[id]) return
+    import('@/data/prescriptionsData').then((mod) => {
+      const found = mod.prescriptionsDatabase.find((x) => x.id === id)
+      if (found) setDetails((prev) => ({ ...prev, [id]: found }))
+    })
+  }
   const [showAbdominalGuide, setShowAbdominalGuide] = useState<boolean>(false)
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   const filteredPrescriptions = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
 
-    return prescriptionsDatabase.filter((item) => {
+    return prescriptionsIndex.filter((item) => {
       if (selectedCategory !== 'all' && item.category !== selectedCategory) {
         return false
       }
@@ -119,19 +129,18 @@ export default function PrescriptionsSection() {
         item.titleArabic.toLowerCase().includes(q) ||
         item.titleEnglish.toLowerCase().includes(q)
       const diagnosisMatch = item.diagnosisSummary.toLowerCase().includes(q)
-      const medicineMatch = item.medicines.some(
-        (m) =>
-          m.tradeName.toLowerCase().includes(q) ||
-          m.genericName.toLowerCase().includes(q) ||
-          m.purpose.toLowerCase().includes(q)
-      )
+      const medicineMatch = item.topMedicineNames.some((name) => name.toLowerCase().includes(q))
 
       return complaintMatch || titleMatch || diagnosisMatch || medicineMatch
     })
   }, [searchQuery, selectedCategory])
 
   const toggleExpand = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id))
+    setExpandedId((prev) => {
+      const next = prev === id ? null : id
+      if (next) loadDetails(next)
+      return next
+    })
   }
 
   const getWhatsAppUrl = (text: string) => {
@@ -446,18 +455,19 @@ export default function PrescriptionsSection() {
             }}
             className="bg-navy-800 text-white px-5 py-2.5 rounded-xl text-xs font-bold shadow hover:bg-navy-900"
           >
-            عرض جميع الروشتات ({prescriptionsDatabase.length} حالة)
+            عرض جميع الروشتات ({prescriptionsIndex.length} حالة)
           </button>
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          {filteredPrescriptions.map((prescription) => {
-            const isExpanded = expandedId === prescription.id
+          {filteredPrescriptions.map((entry) => {
+            const prescription: any = details[entry.id] || entry
+            const isExpanded = expandedId === entry.id
             const isCopied = copiedId === prescription.id
 
             return (
               <article
-                key={prescription.id}
+                key={entry.id}
                 className={`bg-white rounded-3xl border transition-all overflow-hidden ${
                   isExpanded
                     ? 'border-navy-400 shadow-xl ring-2 ring-navy-100'
@@ -466,7 +476,7 @@ export default function PrescriptionsSection() {
               >
                 {/* Header */}
                 <div
-                  onClick={() => toggleExpand(prescription.id)}
+                  onClick={() => toggleExpand(entry.id)}
                   className="p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer select-none transition-colors hover:bg-slate-50/70"
                 >
                   <div className="flex items-start gap-3 min-w-0">
@@ -535,7 +545,13 @@ export default function PrescriptionsSection() {
                 </div>
 
                 {/* Expanded Rx Body */}
-                {isExpanded && (
+                {isExpanded && !details[entry.id] && (
+                  <div className="p-4 text-xs font-bold text-slate-500 border-t border-slate-200">
+                    بيتم تحميل الأدوية والجرعات…
+                  </div>
+                )}
+
+                {isExpanded && details[entry.id] && (
                   <div className="p-4 sm:p-6 border-t border-slate-200 bg-slate-50/50 flex flex-col gap-5">
                     {/* Quick Actions Bar */}
                     <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
