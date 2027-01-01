@@ -4,7 +4,7 @@
  * قسم دليل الإسعافات الأولية التفاعلي الذكي
  */
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import {
   MagnifyingGlassIcon,
   XMarkIcon,
@@ -41,31 +41,74 @@ const POPULAR_SEARCHES = [
   { label: 'شنطة الإسعاف 🧰', query: 'شنطة' },
 ]
 
+/** تطبيع النص العربي: يشيل التشكيل ويوحّد الهمزات والتاء المربوطة والياء */
+function normalizeArabic(input: string): string {
+  return input
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/[ىئ]/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+const SEVERITY_FILTERS = [
+  { id: 'all', label: 'كل المستويات' },
+  { id: 'critical', label: '🚨 طوارئ قصوى' },
+  { id: 'urgent', label: '⚠️ إصابة عاجلة' },
+  { id: 'moderate', label: 'ℹ️ إسعافات أولية' },
+] as const
+
 export default function FirstAidSection() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
   const [expandedId, setExpandedId] = useState<string | null>(firstAidDatabase[0]?.id || null)
   const [activeAgeGroup, setActiveAgeGroup] = useState<Record<string, string>>({})
+  const [severityFilter, setSeverityFilter] = useState<string>('all')
+
+  // رابط مباشر لكل بروتوكول: /medical-guide#cpr يفتح البروتوكول نفسه
+  useEffect(() => {
+    const openFromHash = () => {
+      const id = window.location.hash.replace('#', '').trim()
+      if (!id) return
+      const found = firstAidDatabase.find((item) => item.id === id)
+      if (found) {
+        setExpandedId(found.id)
+        setSelectedCategory('all')
+        setSeverityFilter('all')
+        setSearchQuery('')
+        setTimeout(() => {
+          document.getElementById(`protocol-${found.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }, 150)
+      }
+    }
+    openFromHash()
+    window.addEventListener('hashchange', openFromHash)
+    return () => window.removeEventListener('hashchange', openFromHash)
+  }, [])
 
   const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
+    const q = normalizeArabic(searchQuery)
 
     return firstAidDatabase.filter((item) => {
       if (selectedCategory !== 'all' && item.category !== selectedCategory) {
         return false
       }
+      if (severityFilter !== 'all' && item.severity !== severityFilter) {
+        return false
+      }
       if (!q) return true
 
-      const keywordMatch = item.egyptianKeywords.some((kw) =>
-        kw.toLowerCase().includes(q) || q.includes(kw.toLowerCase())
+      const haystack = normalizeArabic(
+        [item.title, item.summary, item.categoryName, item.redFlags, ...item.egyptianKeywords, ...item.generalSteps, ...item.donts].join(' ')
       )
-      const titleMatch = item.title.toLowerCase().includes(q)
-      const summaryMatch = item.summary.toLowerCase().includes(q)
-      const stepsMatch = item.generalSteps.some((s) => s.toLowerCase().includes(q))
-
-      return keywordMatch || titleMatch || summaryMatch || stepsMatch
+      if (haystack.includes(q)) return true
+      // كل كلمة في البحث لازم تتحقق، عشان البحث بكلمتين يشتغل صح
+      return q.split(' ').filter(Boolean).every((word) => haystack.includes(word))
     })
-  }, [searchQuery, selectedCategory])
+  }, [searchQuery, selectedCategory, severityFilter])
 
   const toggleExpand = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id))
@@ -177,6 +220,24 @@ export default function FirstAidSection() {
         ))}
       </div>
 
+      {/* ── Severity Filters ── */}
+      <div className="flex items-center gap-2 flex-wrap">
+        <span className="text-[11px] font-bold text-medical-muted">درجة الخطورة:</span>
+        {SEVERITY_FILTERS.map((sev) => (
+          <button
+            key={sev.id}
+            onClick={() => setSeverityFilter(sev.id)}
+            className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all ${
+              severityFilter === sev.id
+                ? 'bg-navy-800 text-white shadow-sm'
+                : 'bg-white text-navy-700 border border-medical-border hover:bg-navy-50'
+            }`}
+          >
+            {sev.label}
+          </button>
+        ))}
+      </div>
+
       {/* Counter */}
       <div className="flex items-center justify-between text-xs text-medical-muted px-1">
         <span>
@@ -203,6 +264,7 @@ export default function FirstAidSection() {
             onClick={() => {
               setSearchQuery('')
               setSelectedCategory('all')
+              setSeverityFilter('all')
             }}
             className="btn-secondary text-xs px-5 py-2.5"
           >
@@ -221,7 +283,8 @@ export default function FirstAidSection() {
             return (
               <article
                 key={item.id}
-                className={`nabd-card bg-white border transition-all overflow-hidden ${
+                id={`protocol-${item.id}`}
+                className={`nabd-card scroll-mt-24 bg-white border transition-all overflow-hidden ${
                   item.severity === 'critical'
                     ? 'border-red-200/80 shadow-md hover:border-red-300'
                     : 'border-medical-border shadow-sm hover:border-navy-200'
@@ -273,10 +336,29 @@ export default function FirstAidSection() {
                       <p className="text-xs sm:text-sm text-medical-muted mt-1 line-clamp-2">
                         {item.summary}
                       </p>
+                      {item.severity === 'critical' && item.redFlags && (
+                        <p className="mt-1.5 text-[11px] font-bold text-red-700 bg-red-50 border border-red-100 rounded-lg px-2 py-1 line-clamp-1">
+                          علامة الخطر: {item.redFlags}
+                        </p>
+                      )}
                     </div>
                   </div>
 
-                  <div className="shrink-0 pt-1 text-navy-500">
+                  <div className="shrink-0 pt-1 flex flex-col items-center gap-2 text-navy-500">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        const url = `${window.location.origin}${window.location.pathname}#${item.id}`
+                        window.history.replaceState(null, '', `#${item.id}`)
+                        navigator.clipboard?.writeText(url).catch(() => {})
+                      }}
+                      className="text-[10px] font-bold text-navy-500 hover:text-navy-800 border border-slate-200 rounded-full px-2 py-0.5"
+                      aria-label={`رابط مباشر لبروتوكول ${item.title}`}
+                      title="انسخ رابط البروتوكول"
+                    >
+                      🔗 رابط
+                    </button>
                     {isExpanded ? (
                       <ChevronUpIcon className="w-5 h-5" />
                     ) : (

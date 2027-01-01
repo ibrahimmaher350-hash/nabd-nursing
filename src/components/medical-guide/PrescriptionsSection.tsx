@@ -201,6 +201,24 @@ export default function PrescriptionsSection() {
         </div>
       </div>
 
+      {/* ── تنبيه المرجع التعليمي (إلزامي قبل أي روشتة) ── */}
+      <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 text-amber-950">
+        <div className="flex items-start gap-2.5">
+          <ExclamationTriangleIcon className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <div className="text-xs sm:text-sm leading-relaxed">
+            <p className="font-black mb-1">اقرا ده قبل أي روشتة: المرجع تعليمي، مش وصفة لحالتك.</p>
+            <p>
+              المحتوى مبني على كتاب «الروشتات» للدكتور أحمد عبد الله، والجرعات المكتوبة فيه عامة.
+              الجرعة الصحيحة بتتظبط حسب السن والوزن ووظائف الكلى والكبد والحمل والحساسية،
+              وطبيبك أو الصيدلي هو اللي يأكدها قبل الاستخدام.
+            </p>
+            <p className="mt-1.5 font-bold">
+              ممنوع تستخدم أي دواء عندك حساسية منه، ولو فيه ضيق نفس أو إغماء أو تشنج اتصل بـ 123 فورًا.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* ── Section Title & Search ── */}
       <div className="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm text-center">
         <div className="inline-flex items-center gap-1.5 bg-gold-50 border border-gold-200 text-gold-900 px-3 py-1 rounded-full text-xs font-bold mb-3">
