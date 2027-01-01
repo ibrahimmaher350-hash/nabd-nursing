@@ -15,7 +15,6 @@ import TestimonialsSection from '@/components/sections/TestimonialsSection'
 import FacebookPostSection from '@/components/sections/FacebookPostSection'
 import FAQ from '@/components/sections/FAQ'
 import FinalCTA from '@/components/sections/FinalCTA'
-import OfficialLinksBlock from '@/components/sections/OfficialLinksBlock'
 import AnimatedSection from '@/components/ui/AnimatedSection'
 import { siteConfig } from '@/data/siteConfig'
 import { buildPageMetadata } from '@/lib/seo'
@@ -71,9 +70,6 @@ export default async function HomePage() {
         <AnimatedSection direction="up" amount={0.2}>
           <FinalCTA />
         </AnimatedSection>
-
-        {/* 12. روابط نبض الرسمية */}
-        <OfficialLinksBlock />
       </main>
 
       <Footer />
