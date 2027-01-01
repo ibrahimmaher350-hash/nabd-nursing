@@ -14,6 +14,8 @@ import {
 } from '@heroicons/react/24/solid'
 import { StaggerContainer, StaggerItem, fadeInUp } from '@/components/ui/AnimatedSection'
 import AnimatedSection from '@/components/ui/AnimatedSection'
+import AnimatedNumber from '@/components/ui/AnimatedNumber'
+import { siteConfig } from '@/data/siteConfig'
 
 export default function TestimonialsSection() {
   const featuredReviews = testimonialsData.filter((t) => t.isFeatured).slice(0, 6)
@@ -24,7 +26,7 @@ export default function TestimonialsSection() {
         {/* Header */}
         <AnimatedSection direction="up" className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-1.5 bg-gold-50 border border-gold-200 text-gold-900 rounded-full px-4 py-1 text-xs font-bold mb-3 shadow-sm">
-            <HeartIcon className="w-3.5 h-3.5 text-gold-500" />
+            <HeartIcon className="icon-motion w-3.5 h-3.5 text-gold-500" />
             <span>ثقة نعتز بها من أهالي دمياط الكرام</span>
           </div>
 
@@ -33,7 +35,7 @@ export default function TestimonialsSection() {
           </h2>
 
           <p className="section-subtitle mt-2">
-            آراء وتجارب نعتز بها من أهالينا الكرام في مركز وبندر دمياط، مع 98% رضا و9,853 حالة نجاح.
+            آراء وتجارب نعتز بها من أهالينا الكرام.
           </p>
 
           {/* Aggregate Rating Badge */}
@@ -44,10 +46,10 @@ export default function TestimonialsSection() {
               ))}
             </div>
             <span className="text-xs sm:text-sm font-extrabold text-navy-800">
-              5.0
-            </span>
-            <span className="text-xs text-medical-muted">
-              (5.0 من 48 تقييمًا)
+              <AnimatedNumber value={Number(siteConfig.facts.ratingValue)} decimals={1} />
+              {' من '}
+              <AnimatedNumber value={siteConfig.facts.ratingCount} />
+              {' تقييمًا'}
             </span>
           </div>
         </AnimatedSection>
@@ -86,9 +88,6 @@ export default function TestimonialsSection() {
                     </span>
                   </span>
                 </div>
-                <span className="shrink-0 text-[10px] font-extrabold text-gold-700">
-                  5.0 ★
-                </span>
               </div>
             </article>
           ))}
@@ -105,7 +104,7 @@ export default function TestimonialsSection() {
             className="inline-flex items-center gap-2 bg-gradient-primary hover:opacity-90 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition-all border border-gold-400/50 group"
           >
             <SparklesIcon className="w-4 h-4 text-gold-400" />
-            <span>عرض جميع تقييمات العملاء ({testimonialsData.length})</span>
+            <span>عرض جميع تقييمات العملاء (<AnimatedNumber value={testimonialsData.length} />)</span>
             <ArrowLeftIcon className="w-4 h-4 text-gold-300 transition-transform group-hover:-translate-x-1" />
           </Link>
         </AnimatedSection>

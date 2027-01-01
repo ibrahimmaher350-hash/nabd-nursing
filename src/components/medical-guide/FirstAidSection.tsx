@@ -1,10 +1,10 @@
-﻿'use client'
+'use client'
 /**
  * components/medical-guide/FirstAidSection.tsx — نبض للتمريض المنزلي
  * قسم دليل الإسعافات الأولية التفاعلي الذكي
  */
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import {
   MagnifyingGlassIcon,
   XMarkIcon,
@@ -21,6 +21,7 @@ import {
   FIRST_AID_CATEGORIES,
 } from '@/data/firstAidData'
 import { siteConfig } from '@/data/siteConfig'
+import { GUIDE_REVIEW_DATE, GUIDE_SOURCES, copyGuideLink, matchesGuideSearch, scrollToGuideId } from './guideUtils'
 
 const POPULAR_SEARCHES = [
   { label: 'شرقة واختناق 🫁', query: 'شرقة' },
@@ -44,39 +45,34 @@ const POPULAR_SEARCHES = [
 export default function FirstAidSection() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  const [expandedId, setExpandedId] = useState<string | null>(firstAidDatabase[0]?.id || null)
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set(firstAidDatabase[0] ? [firstAidDatabase[0].id] : []))
+  const [severityFilter, setSeverityFilter] = useState<'all'|'critical'|'urgent'|'moderate'>('all')
+  const [copiedId, setCopiedId] = useState<string | null>(null)
   const [activeAgeGroup, setActiveAgeGroup] = useState<Record<string, string>>({})
 
-  const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
+  const filteredItems = useMemo(() => firstAidDatabase.filter((item) =>
+    (selectedCategory === 'all' || item.category === selectedCategory) &&
+    (severityFilter === 'all' || item.severity === severityFilter) &&
+    matchesGuideSearch(searchQuery, [item.title, item.summary, item.categoryName, item.egyptianKeywords, item.generalSteps, item.donts, item.redFlags, item.whenToCallEmergency, item.whenToCallDoctor, item.precautions, item.ageVariations?.flatMap(v=>[v.label,...v.steps,...(v.warnings||[])])])
+  ), [searchQuery, selectedCategory, severityFilter])
 
-    return firstAidDatabase.filter((item) => {
-      if (selectedCategory !== 'all' && item.category !== selectedCategory) {
-        return false
-      }
-      if (!q) return true
+  useEffect(() => {
+    const id = window.location.hash.replace('#first-aid-', '')
+    if (id && firstAidDatabase.some((item) => item.id === id)) {
+      setExpandedIds((prev) => new Set(prev).add(id))
+      requestAnimationFrame(() => scrollToGuideId(`first-aid-${id}`))
+    }
+  }, [])
 
-      const keywordMatch = item.egyptianKeywords.some((kw) =>
-        kw.toLowerCase().includes(q) || q.includes(kw.toLowerCase())
-      )
-      const titleMatch = item.title.toLowerCase().includes(q)
-      const summaryMatch = item.summary.toLowerCase().includes(q)
-      const stepsMatch = item.generalSteps.some((s) => s.toLowerCase().includes(q))
-
-      return keywordMatch || titleMatch || summaryMatch || stepsMatch
-    })
-  }, [searchQuery, selectedCategory])
-
-  const toggleExpand = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id))
-  }
+  const toggleExpand = (id: string) => setExpandedIds((prev) => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next })
+  const openItem = (id: string) => { setSearchQuery(''); setSelectedCategory('all'); setSeverityFilter('all'); setExpandedIds((prev) => new Set(prev).add(id)); requestAnimationFrame(() => scrollToGuideId(`first-aid-${id}`)) }
 
   const setItemAge = (itemId: string, age: string) => {
     setActiveAgeGroup((prev) => ({ ...prev, [itemId]: age }))
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div id="first-aid-index" className="flex flex-col gap-6 scroll-mt-24">
       {/* ── Emergency Quick Call Ribbon ── */}
       <div className="bg-gradient-to-r from-red-600 via-red-500 to-rose-600 text-white p-3 sm:p-4 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold">
         <div className="flex items-center gap-2">
@@ -177,6 +173,15 @@ export default function FirstAidSection() {
         ))}
       </div>
 
+      <div className="flex flex-wrap items-center gap-2" aria-label="تصفية حسب الخطورة">
+        {([['all','كل الخطورة'],['critical','طوارئ قصوى'],['urgent','عاجل'],['moderate','إسعافات أولية']] as const).map(([id,label]) => (
+          <button key={id} type="button" aria-pressed={severityFilter===id} onClick={() => setSeverityFilter(id)} className={`min-h-11 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border ${severityFilter===id ? 'bg-navy-900 text-white border-navy-900' : 'bg-white text-navy-800 border-slate-200'}`}>{label}</button>
+        ))}
+        <span className="flex-1" />
+        <button type="button" onClick={() => setExpandedIds(new Set(filteredItems.map(i=>i.id)))} className="min-h-11 px-3 text-xs font-bold text-navy-700 underline">فتح كل النتائج</button>
+        <button type="button" onClick={() => setExpandedIds(new Set())} className="min-h-11 px-3 text-xs font-bold text-navy-700 underline">طي الكل</button>
+      </div>
+
       {/* Counter */}
       <div className="flex items-center justify-between text-xs text-slate-700 px-1">
         <span>
@@ -202,7 +207,7 @@ export default function FirstAidSection() {
           <button
             onClick={() => {
               setSearchQuery('')
-              setSelectedCategory('all')
+              setSelectedCategory('all'); setSeverityFilter('all')
             }}
             className="btn-secondary text-xs px-5 py-2.5"
           >
@@ -212,7 +217,7 @@ export default function FirstAidSection() {
       ) : (
         <div className="flex flex-col gap-4">
           {filteredItems.map((item) => {
-            const isExpanded = expandedId === item.id
+            const isExpanded = expandedIds.has(item.id)
             const currentAge = activeAgeGroup[item.id] || 'general'
             const selectedAgeProtocol = item.ageVariations?.find(
               (v) => v.ageGroup === currentAge
@@ -221,16 +226,20 @@ export default function FirstAidSection() {
             return (
               <article
                 key={item.id}
-                className={`nabd-card bg-white border transition-all overflow-hidden ${
+                id={`first-aid-${item.id}`}
+                className={`nabd-card bg-white border transition-all overflow-hidden scroll-mt-24 ${
                   item.severity === 'critical'
                     ? 'border-red-200/80 shadow-md hover:border-red-300'
                     : 'border-medical-border shadow-sm hover:border-navy-200'
                 }`}
               >
                 {/* Header */}
-                <div
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  aria-controls={`first-aid-panel-${item.id}`}
                   onClick={() => toggleExpand(item.id)}
-                  className="p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer select-none hover:bg-slate-50/70 transition-colors"
+                  className="w-full text-start p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer select-none hover:bg-slate-50/70 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <div
@@ -283,11 +292,29 @@ export default function FirstAidSection() {
                       <ChevronDownIcon className="w-5 h-5" />
                     )}
                   </div>
-                </div>
+                </button>
 
                 {/* Expanded Content */}
                 {isExpanded && (
-                  <div className="p-4 sm:p-6 border-t border-medical-border bg-white flex flex-col gap-5">
+                  <div id={`first-aid-panel-${item.id}`} className="p-4 sm:p-6 border-t border-medical-border bg-white flex flex-col gap-5">
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div className="rounded-2xl border border-navy-100 bg-navy-50 p-4">
+                        <h4 className="text-sm font-black text-navy-900 mb-1">الهدف ومتى تستخدمه؟</h4>
+                        <p className="text-sm leading-7 text-slate-800">{item.summary}</p>
+                      </div>
+                      <div className="rounded-2xl border border-red-200 bg-red-50 p-4">
+                        <h4 className="text-sm font-black text-red-900 mb-1">متى تتصل بالإسعاف 123 أو الطبيب؟</h4>
+                        <p className="text-sm leading-7 text-red-950">{item.whenToCallEmergency || item.redFlags}</p>
+                        {item.whenToCallDoctor && <p className="text-sm leading-7 text-slate-800 mt-1">{item.whenToCallDoctor}</p>}
+                      </div>
+                    </div>
+                    {item.precautions && item.precautions.length > 0 && (
+                      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                        <h4 className="text-sm font-black text-amber-950 mb-2">احتياطات خاصة</h4>
+                        <ul className="space-y-1 text-sm leading-7 text-amber-950">{item.precautions.map((x,i)=><li key={i}>• {x}</li>)}</ul>
+                      </div>
+                    )}
+
                     {/* Age Variations */}
                     {item.ageVariations && item.ageVariations.length > 0 && (
                       <div className="bg-navy-50/80 border border-navy-100 rounded-2xl p-3.5">
@@ -352,6 +379,12 @@ export default function FirstAidSection() {
                       </ol>
                     </div>
 
+                    {selectedAgeProtocol?.warnings && selectedAgeProtocol.warnings.length > 0 && (
+                      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950">
+                        <strong>تنبيه لهذه الفئة:</strong> {selectedAgeProtocol.warnings.join(' ')}
+                      </div>
+                    )}
+
                     {/* Mistakes to Avoid */}
                     {item.donts && item.donts.length > 0 && (
                       <div className="bg-red-50/80 border border-red-200 rounded-2xl p-4">
@@ -387,6 +420,14 @@ export default function FirstAidSection() {
                       </div>
                     )}
 
+                    {item.relatedIds && item.relatedIds.length > 0 && (
+                      <nav aria-label="بروتوكولات ذات صلة" className="flex flex-wrap gap-2">
+                        <span className="text-xs font-black text-navy-800 py-2">ذات صلة:</span>
+                        {item.relatedIds.map((rid) => { const rel = firstAidDatabase.find(x=>x.id===rid); return rel ? <button key={rid} type="button" onClick={() => openItem(rid)} className="min-h-11 rounded-xl border border-navy-200 bg-navy-50 px-3 text-xs font-bold text-navy-900">{rel.title}</button> : null })}
+                      </nav>
+                    )}
+                    <p className="text-[11px] leading-6 text-slate-500">المصادر العامة للتحقق: {(item.sources?.length ? item.sources : GUIDE_SOURCES).join('، ')}. آخر مراجعة تحريرية: {item.reviewedAt || GUIDE_REVIEW_DATE}. المحتوى توعوي ولا يغني عن تقييم الطبيب.</p>
+
                     {/* Action Buttons */}
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-medical-border">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -416,6 +457,8 @@ export default function FirstAidSection() {
                       >
                         استشارة تمريض نبض عبر واتساب
                       </a>
+                      <button type="button" onClick={async () => { if (await copyGuideLink(`first-aid-${item.id}`)) { setCopiedId(item.id); setTimeout(()=>setCopiedId(null),2000) } }} className="min-h-11 text-xs font-bold text-navy-700 underline">{copiedId===item.id ? 'تم نسخ الرابط' : 'نسخ رابط البروتوكول'}</button>
+                      <button type="button" onClick={() => scrollToGuideId('first-aid-index')} className="min-h-11 text-xs font-bold text-navy-700 underline">رجوع لفهرس الإسعافات</button>
                     </div>
                   </div>
                 )}

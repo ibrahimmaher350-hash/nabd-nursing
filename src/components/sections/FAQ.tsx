@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: 'إيه مواعيد العمل؟',
-    a: `${siteConfig.facts.hours} ${siteConfig.facts.coverage}`,
+    a: siteConfig.facts.hours,
   },
   {
     q: 'ما هو سعر الخدمة؟',

@@ -428,3 +428,25 @@
 .ai-chat-pulse {
   animation: glowPulse 2s ease-in-out infinite;
 }
+
+/* ─── حركة خفيفة للأيقونات (transform فقط، بلا إبطاء) ─────── */
+@keyframes nabdIconFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2.5px); }
+}
+.icon-motion {
+  animation: nabdIconFloat 3.2s ease-in-out infinite;
+}
+/* تنويع بسيط في التوقيت بين الأيقونات المتجاورة */
+.icon-motion:nth-child(2n) { animation-delay: 0.6s; }
+.icon-motion:nth-child(3n) { animation-delay: 1.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-motion,
+  .animate-float-gentle,
+  .animate-glow-pulse,
+  .animate-shimmer-gold,
+  .ai-chat-pulse {
+    animation: none !important;
+  }
+}

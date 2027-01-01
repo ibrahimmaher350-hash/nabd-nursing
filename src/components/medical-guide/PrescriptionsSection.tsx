@@ -4,7 +4,7 @@
  * قسم دليل الروشتات الطبية والأدوية الشائعة (Roshetatology)
  */
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import {
   MagnifyingGlassIcon,
   XMarkIcon,
@@ -26,6 +26,7 @@ import {
   Prescription,
 } from '@/data/prescriptionsData'
 import { siteConfig } from '@/data/siteConfig'
+import { GUIDE_REVIEW_DATE, GUIDE_SOURCES, copyGuideLink, matchesGuideSearch, scrollToGuideId } from './guideUtils'
 
 const SMART_SYMPTOM_PICKERS = [
   {
@@ -99,40 +100,26 @@ const POPULAR_COMPLAINTS = [
 export default function PrescriptionsSection() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
-  const [expandedId, setExpandedId] = useState<string | null>(prescriptionsDatabase[0]?.id || null)
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set(prescriptionsDatabase[0] ? [prescriptionsDatabase[0].id] : []))
+  const [copiedLinkId, setCopiedLinkId] = useState<string | null>(null)
   const [showAbdominalGuide, setShowAbdominalGuide] = useState<boolean>(false)
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
-  const filteredPrescriptions = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase()
+  const filteredPrescriptions = useMemo(() => prescriptionsDatabase.filter((item) =>
+    (selectedCategory === 'all' || item.category === selectedCategory) &&
+    matchesGuideSearch(searchQuery, [item.titleArabic, item.titleEnglish, item.categoryName, item.commonComplaints, item.diagnosisSummary, item.causes, item.homeCareAndDiet, item.purpose, item.doNot, item.safetyNotes, item.whenToSeekCare, item.examinationAndWarnings.surgicalWarning, item.examinationAndWarnings.dehydrationSigns, item.examinationAndWarnings.redFlags, item.medicines.flatMap(m=>[m.tradeName,m.genericName,m.purpose,m.dosage])])
+  ), [searchQuery, selectedCategory])
 
-    return prescriptionsDatabase.filter((item) => {
-      if (selectedCategory !== 'all' && item.category !== selectedCategory) {
-        return false
-      }
-      if (!q) return true
+  useEffect(() => {
+    const id = window.location.hash.replace('#prescription-', '')
+    if (id && prescriptionsDatabase.some((item) => item.id === id)) {
+      setExpandedIds((prev) => new Set(prev).add(id))
+      requestAnimationFrame(() => scrollToGuideId(`prescription-${id}`))
+    }
+  }, [])
 
-      const complaintMatch = item.commonComplaints.some(
-        (c) => c.toLowerCase().includes(q) || q.includes(c.toLowerCase())
-      )
-      const titleMatch =
-        item.titleArabic.toLowerCase().includes(q) ||
-        item.titleEnglish.toLowerCase().includes(q)
-      const diagnosisMatch = item.diagnosisSummary.toLowerCase().includes(q)
-      const medicineMatch = item.medicines.some(
-        (m) =>
-          m.tradeName.toLowerCase().includes(q) ||
-          m.genericName.toLowerCase().includes(q) ||
-          m.purpose.toLowerCase().includes(q)
-      )
-
-      return complaintMatch || titleMatch || diagnosisMatch || medicineMatch
-    })
-  }, [searchQuery, selectedCategory])
-
-  const toggleExpand = (id: string) => {
-    setExpandedId((prev) => (prev === id ? null : id))
-  }
+  const toggleExpand = (id: string) => setExpandedIds((prev) => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next })
+  const openItem = (id: string) => { setSearchQuery(''); setSelectedCategory('all'); setExpandedIds((prev) => new Set(prev).add(id)); requestAnimationFrame(() => scrollToGuideId(`prescription-${id}`)) }
 
   const getWhatsAppUrl = (text: string) => {
     const cleanPhone = siteConfig.contact.whatsapp.replace(/[^0-9]/g, '')
@@ -145,14 +132,14 @@ export default function PrescriptionsSection() {
     setShowAbdominalGuide(false)
   }
 
-  // الأدوية بس — من غير تشخيص ولا شرح ولا نصائح (زي ما في الصفحة بالحرف)
-  const buildMedicinesOnlyText = (item: Prescription) =>
-    item.medicines
-      .map(
-        (m, idx) =>
-          `${idx + 1}. ${m.tradeName}${m.genericName ? ` (${m.genericName})` : ''}\n   • الجرعة: ${m.dosage}`
-      )
-      .join('\n\n')
+  const buildMedicinesOnlyText = (item: Prescription) => [
+      item.titleArabic,
+      item.purpose || item.diagnosisSummary,
+      ...item.medicines.map((m, idx) => `${idx + 1}. ${m.tradeName}${m.genericName ? ` (${m.genericName})` : ''}\n   • الغرض: ${m.purpose}\n   • الجرعة المرجعية: ${m.dosage}`),
+      item.safetyNotes?.length ? `تنبيهات السلامة:\n${item.safetyNotes.map(x=>`- ${x}`).join('\n')}` : '',
+      item.doNot?.length ? `ما لا يجب فعله:\n${item.doNot.map(x=>`- ${x}`).join('\n')}` : '',
+      `علامات الخطر: ${item.whenToSeekCare || item.examinationAndWarnings.redFlags}`,
+    ].filter(Boolean).join('\n\n')
 
   const copyPrescriptionText = async (item: Prescription) => {
     const textToCopy = 'تنبيه: مرجع تعليمي/مهني عام، لا يغني عن تقييم الطبيب أو وصف فردي. راجع الموانع والتداخلات والحمل والأطفال وكبار السن وقصور الكلى/الكبد قبل أي استخدام.\n\n' + buildMedicinesOnlyText(item)
@@ -169,13 +156,12 @@ export default function PrescriptionsSection() {
   }
 
   const sharePrescriptionWhatsApp = (item: Prescription) => {
-    // الأدوية بس في رسالة واتساب — من غير التشخيص ولا أي نص تاني
     const message = 'تنبيه: مرجع تعليمي/مهني عام، لا يغني عن تقييم الطبيب أو وصف فردي. راجع الموانع والتداخلات والحمل والأطفال وكبار السن وقصور الكلى/الكبد قبل أي استخدام.\n\n' + buildMedicinesOnlyText(item)
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank')
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div id="prescriptions-index" className="flex flex-col gap-6 scroll-mt-24">
       {/* ── Top Floating Notification ── */}
       <div className="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 text-white p-3 sm:p-4 rounded-2xl shadow-md flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold border-b border-gold-500/40">
         <div className="flex items-center gap-2">
@@ -355,7 +341,12 @@ export default function PrescriptionsSection() {
                   )}
                 </div>
                 <p className="text-xs font-bold text-slate-800 mb-1.5">{guide.symptomsAndColic}</p>
+                <p className="text-[11px] text-slate-600 mb-1"><strong>السبب المحتمل:</strong> {guide.suspectedCause}</p>
                 <p className="text-[11px] text-slate-600 mb-1"><strong>الفحص:</strong> {guide.examinationKey}</p>
+                <p className="text-xs leading-6 text-slate-800 mb-1"><strong>ماذا تفعل؟</strong> {guide.whatToDo}</p>
+                {guide.safetyNotes?.length ? <p className="text-[11px] leading-6 text-amber-900"><strong>تنبيه:</strong> {guide.safetyNotes.join(' ')}</p> : null}
+                {guide.doNot?.length ? <p className="text-[11px] leading-6 text-red-800"><strong>لا تفعل:</strong> {guide.doNot.join(' ')}</p> : null}
+                <p className="text-[11px] leading-6 text-red-700"><strong>متى تطلب رعاية عاجلة؟</strong> {guide.whenToSeekCare}</p>
                 <button
                   onClick={() => selectGuideItem(guide.locationName.split(' ')[0])}
                   className="text-xs font-black text-navy-700 hover:underline mt-1 block"
@@ -389,6 +380,14 @@ export default function PrescriptionsSection() {
             </button>
           )
         })}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-bold text-slate-600">تنقل سريع:</span>
+        <button type="button" onClick={() => setExpandedIds(new Set(filteredPrescriptions.map(i=>i.id)))} className="min-h-11 px-3 text-xs font-bold text-navy-700 underline">فتح كل النتائج</button>
+        <button type="button" onClick={() => setExpandedIds(new Set())} className="min-h-11 px-3 text-xs font-bold text-navy-700 underline">طي الكل</button>
+        <a href="/medical-guide/patient-recommendations" className="min-h-11 inline-flex items-center px-3 text-xs font-bold text-navy-700 underline">توصيات المرضى</a>
+        <a href="/services" className="min-h-11 inline-flex items-center px-3 text-xs font-bold text-navy-700 underline">خدمات نبض</a>
       </div>
 
       {/* Counter */}
@@ -434,22 +433,26 @@ export default function PrescriptionsSection() {
       ) : (
         <div className="flex flex-col gap-4">
           {filteredPrescriptions.map((prescription) => {
-            const isExpanded = expandedId === prescription.id
+            const isExpanded = expandedIds.has(prescription.id)
             const isCopied = copiedId === prescription.id
 
             return (
               <article
                 key={prescription.id}
-                className={`bg-white rounded-3xl border transition-all overflow-hidden ${
+                id={`prescription-${prescription.id}`}
+                className={`bg-white rounded-3xl border transition-all overflow-hidden scroll-mt-24 ${
                   isExpanded
                     ? 'border-navy-400 shadow-xl ring-2 ring-navy-100'
                     : 'border-slate-200 shadow-xs hover:border-slate-300 hover:shadow-md'
                 }`}
               >
                 {/* Header */}
-                <div
+                <button
+                  type="button"
+                  aria-expanded={isExpanded}
+                  aria-controls={`prescription-panel-${prescription.id}`}
                   onClick={() => toggleExpand(prescription.id)}
-                  className="p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer select-none transition-colors hover:bg-slate-50/70"
+                  className="w-full text-start p-4 sm:p-5 flex items-start justify-between gap-3 cursor-pointer select-none transition-colors hover:bg-slate-50/70"
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <div className="w-12 h-12 rounded-2xl flex flex-col items-center justify-center shrink-0 shadow-xs bg-navy-50 text-navy-800 border border-navy-100">
@@ -500,9 +503,8 @@ export default function PrescriptionsSection() {
                   </div>
 
                   <div className="shrink-0 pt-1">
-                    <button
-                      type="button"
-                      aria-label={isExpanded ? 'طي الروشتة' : 'عرض الروشتة كاملة'}
+                    <span
+                      aria-hidden="true"
                       className={`w-9 h-9 rounded-2xl flex items-center justify-center transition-colors ${
                         isExpanded ? 'bg-navy-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
@@ -512,13 +514,13 @@ export default function PrescriptionsSection() {
                       ) : (
                         <ChevronDownIcon className="w-5 h-5" />
                       )}
-                    </button>
+                    </span>
                   </div>
-                </div>
+                </button>
 
                 {/* Expanded Rx Body */}
                 {isExpanded && (
-                  <div className="p-4 sm:p-6 border-t border-slate-200 bg-slate-50/50 flex flex-col gap-5">
+                  <div id={`prescription-panel-${prescription.id}`} className="p-4 sm:p-6 border-t border-slate-200 bg-slate-50/50 flex flex-col gap-5">
                     {/* Quick Actions Bar */}
                     <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2">
@@ -562,6 +564,12 @@ export default function PrescriptionsSection() {
                       </a>
                     </div>
 
+                    <div className="rounded-2xl border border-navy-100 bg-navy-50 p-4">
+                      <h4 className="text-sm font-black text-navy-900 mb-1">هدف هذه الروشتة المرجعية ومتى تُستخدم؟</h4>
+                      <p className="text-sm leading-7 text-slate-800">{prescription.purpose || prescription.diagnosisSummary}</p>
+                      <p className="text-xs leading-6 text-slate-600 mt-1">لا تبدأ أو توقف أو تغيّر دواءً اعتمادًا عليها؛ الجرعة المناسبة يحددها الطبيب بعد تقييم الحالة والأدوية المصاحبة ووظائف الكلى والكبد والحمل والرضاعة والسن.</p>
+                    </div>
+
                     {/* Diagnosis */}
                     <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
                       <h4 className="text-xs sm:text-sm font-black text-slate-900 mb-2 flex items-center gap-1.5">
@@ -594,8 +602,9 @@ export default function PrescriptionsSection() {
                           ⚠️ <strong>فحص البطن أو الجراحة:</strong> {prescription.examinationAndWarnings.surgicalWarning}
                         </p>
                       )}
+                      {prescription.examinationAndWarnings.dehydrationSigns && <p className="text-xs text-amber-950 font-semibold mb-1.5 leading-relaxed">💧 {prescription.examinationAndWarnings.dehydrationSigns}</p>}
                       <div className="mt-2 pt-2 border-t border-amber-200/80 text-xs font-bold text-red-700">
-                        🚨 <strong>متى يلزم المستشفى فوراً:</strong> {prescription.examinationAndWarnings.redFlags}
+                        🚨 <strong>متى تتصل بالإسعاف 123 أو تذهب للمستشفى فورًا؟</strong> {prescription.whenToSeekCare || prescription.examinationAndWarnings.redFlags}
                       </div>
                     </div>
 
@@ -636,9 +645,35 @@ export default function PrescriptionsSection() {
                                 <strong className="text-navy-800">الجرعة:</strong> <span className="text-slate-900 font-bold">{med.dosage}</span>
                               </div>
                             </div>
+                            {med.safetyNotes?.length ? <p className="mt-2 text-[11px] leading-6 text-amber-900"><strong>سلامة الدواء:</strong> {med.safetyNotes.join(' ')}</p> : null}
+                            {med.doNot?.length ? <p className="mt-1 text-[11px] leading-6 text-red-800"><strong>لا تفعل:</strong> {med.doNot.join(' ')}</p> : null}
                           </div>
                         ))}
                       </div>
+                    </div>
+
+                    {(prescription.safetyNotes?.length || prescription.doNot?.length) ? (
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        {prescription.safetyNotes?.length ? <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4"><h4 className="text-sm font-black text-amber-950 mb-2">موانع واحتياطات وتداخلات</h4><ul className="space-y-1 text-sm leading-7 text-amber-950">{prescription.safetyNotes.map((x,i)=><li key={i}>• {x}</li>)}</ul></div> : null}
+                        {prescription.doNot?.length ? <div className="rounded-2xl border border-red-200 bg-red-50 p-4"><h4 className="text-sm font-black text-red-900 mb-2">ما لا يجب فعله</h4><ul className="space-y-1 text-sm leading-7 text-red-950">{prescription.doNot.map((x,i)=><li key={i}>• {x}</li>)}</ul></div> : null}
+                      </div>
+                    ) : null}
+
+                    {prescription.homeCareAndDiet.length > 0 && (
+                      <div className="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
+                        <h4 className="text-sm font-black text-slate-900 mb-2">العناية المنزلية والتغذية والمتابعة</h4>
+                        <ol className="space-y-2">{prescription.homeCareAndDiet.map((x,i)=><li key={i} className="flex gap-2 text-sm leading-7 text-slate-800"><span className="mt-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-navy-800 text-[10px] font-black text-white">{i+1}</span><span>{x}</span></li>)}</ol>
+                      </div>
+                    )}
+
+                    {prescription.relatedIds && prescription.relatedIds.length > 0 && (
+                      <nav aria-label="روشتات ذات صلة" className="flex flex-wrap gap-2"><span className="text-xs font-black text-navy-800 py-2">ذات صلة:</span>{prescription.relatedIds.map((rid)=>{const rel=prescriptionsDatabase.find(x=>x.id===rid); return rel ? <button key={rid} type="button" onClick={()=>openItem(rid)} className="min-h-11 rounded-xl border border-navy-200 bg-white px-3 text-xs font-bold text-navy-900">{rel.titleArabic}</button> : null})}</nav>
+                    )}
+                    <p className="text-[11px] leading-6 text-slate-500">المصادر العامة للتحقق: {(prescription.sources?.length ? prescription.sources : GUIDE_SOURCES).join('، ')}. آخر مراجعة تحريرية: {prescription.reviewedAt || GUIDE_REVIEW_DATE}. المحتوى مرجع تعليمي ولا يغني عن تقييم الطبيب أو وصف فردي.</p>
+                    <div className="flex flex-wrap gap-3">
+                      <button type="button" onClick={async()=>{if(await copyGuideLink(`prescription-${prescription.id}`)){setCopiedLinkId(prescription.id);setTimeout(()=>setCopiedLinkId(null),2000)}}} className="min-h-11 text-xs font-bold text-navy-700 underline">{copiedLinkId===prescription.id?'تم نسخ الرابط':'نسخ رابط الروشتة'}</button>
+                      <button type="button" onClick={()=>scrollToGuideId('prescriptions-index')} className="min-h-11 text-xs font-bold text-navy-700 underline">رجوع لفهرس الروشتات</button>
+                      <a href="tel:123" className="min-h-11 inline-flex items-center text-xs font-black text-red-700 underline">طوارئ؟ الإسعاف 123</a>
                     </div>
 
                     {/* Nursing Service Card */}

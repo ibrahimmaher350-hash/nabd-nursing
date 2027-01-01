@@ -40,7 +40,7 @@ export default function HowItWorks() {
                 </div>
               </div>
               {/* Emoji */}
-              <span className="text-2xl" aria-hidden="true">{step.emoji}</span>
+              <span className="icon-motion inline-block text-2xl" aria-hidden="true">{step.emoji}</span>
               {/* Title */}
               <p className="text-xs sm:text-sm font-bold text-navy-700 leading-tight">{step.title}</p>
             </div>

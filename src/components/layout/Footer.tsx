@@ -132,12 +132,8 @@ export default function Footer() {
               </div>
               <div>
                 <p className="font-extrabold text-lg leading-tight group-hover:text-gold-300 transition-colors">{settings.businessName || 'نبض للتمريض المنزلي'}</p>
-                <p className="text-white/80 text-sm">{siteConfig.location.addressDisplay}</p>
               </div>
             </Link>
-            <p className="text-white/70 text-sm leading-relaxed mb-5">
-              {siteConfig.descriptions.short}
-            </p>
             <p className="text-gold-300 text-sm font-semibold italic">
               {settings.tagline || siteConfig.brand.tagline}
             </p>
@@ -197,7 +193,6 @@ export default function Footer() {
 
             <ul className="mb-4 space-y-1 text-[12px] leading-relaxed text-white/75">
               <li>{siteConfig.facts.hours}</li>
-              <li>{siteConfig.facts.serviceAreaDisplay}</li>
               <li>{siteConfig.facts.coverage}</li>
             </ul>
 
@@ -221,7 +216,7 @@ export default function Footer() {
                 onClick={() => analytics.clickWhatsApp('footer')}
               >
                 <WhatsAppIcon />
-                <span>مراسلة إبراهيم عبر واتساب</span>
+                <span>مراسلة نبض عبر واتساب</span>
               </a>
 
               {/* Telegram */}
@@ -232,7 +227,7 @@ export default function Footer() {
                 className="flex items-center gap-2 text-gold-400 hover:text-gold-300 text-xs sm:text-sm font-semibold transition-colors"
               >
                 <TelegramIcon />
-                <span>تليجرام: t.me/Ibrahim5k</span>
+                <span>Telegram</span>
               </a>
             </div>
 

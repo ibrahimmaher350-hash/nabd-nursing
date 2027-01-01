@@ -4,15 +4,16 @@
  * إحصائيات ومميزات خدمة التمريض المنزلي
  */
 
-import { useEffect, useRef, useState } from 'react'
 import { StaggerContainer, StaggerItem, fadeInUp } from '@/components/ui/AnimatedSection'
 import AnimatedSection from '@/components/ui/AnimatedSection'
+import AnimatedNumber from '@/components/ui/AnimatedNumber'
+import { siteConfig } from '@/data/siteConfig'
 
 const stats = [
-  { value: 9853, suffix: '', label: 'حالة نجاح' },
-  { value: 98, suffix: '%', label: 'رضا العملاء' },
+  { value: siteConfig.facts.successfulCases, suffix: '', label: 'حالة نجاح' },
+  { value: siteConfig.facts.satisfactionPercent, suffix: '%', label: 'رضا العملاء' },
   { value: 24, suffix: ' ساعة', label: 'خدمة طوارئ' },
-  { value: 12, suffix: '+ عامًا', label: 'من الخبرة' },
+  { value: siteConfig.facts.experienceYears, suffix: '+ عامًا', label: 'من الخبرة' },
 ]
 
 const features = [
@@ -33,7 +34,7 @@ const features = [
   {
     emoji: '⚡',
     title: 'استجابة طوارئ سريعة',
-    description: 'نخدم مركز وبندر دمياط، وتصل خدمة الطوارئ خلال 5 دقائق داخل منطقة الخدمة.',
+    description: 'تصل خدمة الطوارئ خلال 5 دقائق في حالات الطوارئ فقط داخل نطاق الخدمة.',
     color: 'from-gold-50 to-gold-50 border-gold-100',
     iconBg: 'bg-gold-100',
   },
@@ -60,72 +61,9 @@ const features = [
   },
 ]
 
-function useCounter(target: number, duration = 1600, start = false) {
-  const [count, setCount] = useState(target)
-  useEffect(() => {
-    if (!start) return
-    const reduce =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      setCount(target)
-      return
-    }
-    let raf = 0
-    let startTime: number | null = null
-    const step = (timestamp: number) => {
-      if (startTime === null) startTime = timestamp
-      const progress = Math.min((timestamp - startTime) / duration, 1)
-      const eased = 1 - Math.pow(1 - progress, 3) // easeOutCubic
-      setCount(Math.round(eased * target))
-      if (progress < 1) raf = requestAnimationFrame(step)
-    }
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
-  }, [start, target, duration])
-  return count
-}
-
-function StatCounter({ value, suffix, label, delay = 0, active }: {
-  value: number
-  suffix: string
-  label: string
-  delay?: number
-  active: boolean
-}) {
-  const [started, setStarted] = useState(false)
-  const count = useCounter(value, 1000, started)
-  useEffect(() => {
-    if (active) {
-      const t = setTimeout(() => setStarted(true), delay)
-      return () => clearTimeout(t)
-    }
-  }, [active, delay])
-  return (
-    <div className="text-center group">
-      <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-gold-300 leading-none tabular-nums">
-        {count.toLocaleString('en-US')}{suffix}
-      </p>
-      <p className="text-white/80 text-xs sm:text-sm mt-1.5 font-medium">{label}</p>
-    </div>
-  )
-}
-
 export default function WhyNabd() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const [statsVisible, setStatsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setStatsVisible(true) },
-      { threshold: 0.2 }
-    )
-    if (sectionRef.current) observer.observe(sectionRef.current)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <section id="why-nabd" ref={sectionRef} className="bg-slate-50 py-10 sm:py-16" aria-labelledby="why-heading">
+    <section id="why-nabd" className="bg-slate-50 py-10 sm:py-16" aria-labelledby="why-heading">
       <div className="section-container">
         {/* Header */}
         <AnimatedSection direction="up" className="text-center mb-8 sm:mb-10">
@@ -133,7 +71,7 @@ export default function WhyNabd() {
             لماذا تختار نبض؟
           </h2>
           <p className="section-subtitle">
-            خبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي، وسجل يضم 9,853 حالة نجاح و98% رضا وتقييم 5.0 من 48 تقييمًا
+            رعاية تمريضية داخل البيت بإجراءات أمان وتعقيم دقيقة، وتعامل راقٍ مع كبار السن والمرضى.
           </p>
         </AnimatedSection>
 
@@ -148,7 +86,7 @@ export default function WhyNabd() {
                 className={`rounded-2xl bg-white border border-slate-200/90 p-5 flex items-start gap-3.5 hover:shadow-card-lg transition-all duration-300 hover:-translate-y-1 hover:border-gold-200 h-full`}
               >
                 <div
-                  className={`w-11 h-11 rounded-2xl ${feature.iconBg} flex items-center justify-center text-xl shrink-0 shadow-xs`}
+                  className={`icon-motion w-11 h-11 rounded-2xl ${feature.iconBg} flex items-center justify-center text-xl shrink-0 shadow-xs`}
                   aria-hidden="true"
                 >
                   {feature.emoji}
@@ -166,14 +104,12 @@ export default function WhyNabd() {
         <AnimatedSection className="rounded-3xl bg-gradient-primary p-6 sm:p-8 text-white shadow-xl" amount={0.3}>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
             {stats.map((stat, i) => (
-              <StatCounter
-                key={stat.label}
-                value={stat.value}
-                suffix={stat.suffix}
-                label={stat.label}
-                delay={i * 120}
-                active={statsVisible}
-              />
+              <div key={stat.label} className="text-center">
+                <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-gold-300 leading-none">
+                  <AnimatedNumber value={stat.value} suffix={stat.suffix} delay={i * 120} />
+                </p>
+                <p className="text-white/80 text-xs sm:text-sm mt-1.5 font-medium">{stat.label}</p>
+              </div>
             ))}
           </div>
         </AnimatedSection>

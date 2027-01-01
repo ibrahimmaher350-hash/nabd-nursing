@@ -234,8 +234,7 @@ export default function NursingDamiettaPage() {
                 <h2 className="text-base sm:text-lg font-black text-navy-900">مواعيد الزيارات</h2>
               </div>
               <ul className="space-y-2 text-sm text-slate-700 leading-relaxed">
-                <li>المواعيد الرسمية: من 8:00 صباحًا حتى 12:00 منتصف الليل.</li>
-                <li>وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة.</li>
+                <li>{siteConfig.facts.hours}</li>
                 <li>زيارات منتظمة ممكنة حسب احتياج الحالة.</li>
               </ul>
             </AnimatedSection>
@@ -246,9 +245,6 @@ export default function NursingDamiettaPage() {
                 <h2 className="text-base sm:text-lg font-black text-navy-900">مناطق التغطية</h2>
               </div>
               <p className="text-sm text-slate-700 leading-relaxed">
-                {siteConfig.location.serviceAreas.join(' · ')}
-              </p>
-              <p className="mt-2 text-[11px] text-slate-500 leading-relaxed">
                 {siteConfig.facts.coverage}
               </p>
             </AnimatedSection>

@@ -67,9 +67,6 @@ export default function AboutPage() {
                 <p>
                   {siteConfig.descriptions.long}
                 </p>
-                <p className="mt-4">
-                  {siteConfig.facts.experienceDetail}.
-                </p>
               </div>
 
               <div className="nabd-card p-6">

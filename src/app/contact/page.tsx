@@ -160,7 +160,7 @@ export default function ContactPage() {
 
                 {[
                   { href: siteConfig.officialLinks.instagram, icon: '◎', title: 'إنستجرام نبض', text: '@nabd.nursing' },
-                  { href: siteConfig.officialLinks.telegram, icon: '✈️', title: 'تليجرام نبض', text: '@Ibrahim5k' },
+                  { href: siteConfig.officialLinks.telegram, icon: '✈️', title: 'Telegram', text: 'راسلنا مباشرة' },
                   { href: siteConfig.officialLinks.googleReview, icon: '⭐', title: 'تقييم نبض على Google', text: 'شاركنا رأيك وتقييمك' },
                   { href: siteConfig.officialLinks.cezmaStore, icon: '🛒', title: 'متجر نبض على Cezma', text: 'المستلزمات والأجهزة الطبية' },
                   { href: siteConfig.officialLinks.reviews, icon: '💬', title: 'آراء عملاء نبض', text: 'تقييمات وتجارب منشورة' },

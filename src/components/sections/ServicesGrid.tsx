@@ -49,7 +49,7 @@ function ServiceCard({ service }: { service: NabdService }) {
           </span>
         )}
         <span className="text-[9.5px] sm:text-[10px] text-slate-500 font-bold group-hover:text-gold-700 transition-colors">
-          مركز وبندر دمياط • تفاصيل
+          التفاصيل والحجز
         </span>
       </div>
     </Link>

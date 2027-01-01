@@ -121,9 +121,8 @@ export default function BookingPage({ searchParams }: BookingPageProps) {
               <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-6 text-start">
                 <h2 className="text-base sm:text-lg font-black text-navy-900 mb-3">ساعات الزيارات والطوارئ</h2>
                 <ul className="text-sm text-slate-700 leading-relaxed space-y-1">
-                  <li>الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل</li>
-                  <li>الزيارات الرسمية من 8 صباحًا حتى 12 منتصف الليل، وخدمة الطوارئ متاحة 24 ساعة؛ خارج مواعيد الزيارات الرسمية يتم تنسيق زيارات الطوارئ حسب الحالة والمنطقة</li>
-                  <li>نخدم مركز وبندر دمياط، وتصل خدمة الطوارئ خلال 5 دقائق داخل منطقة الخدمة</li>
+                  <li>{siteConfig.facts.hours}</li>
+                  <li>{siteConfig.facts.coverage}</li>
                 </ul>
               </div>
 

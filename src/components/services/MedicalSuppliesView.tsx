@@ -122,7 +122,7 @@ export default function MedicalSuppliesView() {
                 <div className="p-3 rounded-2xl bg-white border border-emerald-200/80 shadow-sm">
                   <TruckIcon className="w-5 h-5 text-emerald-600 mx-auto mb-1" />
                   <p className="font-bold text-navy-800">توصيل لحد باب بيتك</p>
-                  <p className="text-[10px] text-medical-muted">داخل مركز وبندر دمياط</p>
+                  <p className="text-[10px] text-medical-muted">داخل نطاق الخدمة</p>
                 </div>
                 <div className="p-3 rounded-2xl bg-white border border-emerald-200/80 shadow-sm">
                   <ShieldCheckIcon className="w-5 h-5 text-gold-500 mx-auto mb-1" />

@@ -5,6 +5,7 @@ import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import { testimonialsData } from '@/data/testimonialsData'
 import { siteConfig } from '@/data/siteConfig'
+import AnimatedNumber from '@/components/ui/AnimatedNumber'
 import {
   StarIcon,
   ShieldCheckIcon,
@@ -57,39 +58,39 @@ export default function ReviewsPage() {
             </h1>
 
             <p className="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">
-              شهادات وتجارب حقيقية بنعتز بيها من أهالينا الكرام، ودايماً حريصين نوفرلكم رعاية تمريضية منزلية في مركز وبندر دمياط.
+              شهادات وتجارب حقيقية بنعتز بيها من أهالينا الكرام.
             </p>
 
             {/* Trust Stats Bar */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
                 <div className="text-xl sm:text-2xl font-black text-gold-400 flex items-center justify-center gap-1">
-                  <span>5.0 من 48</span>
-                  <StarIcon className="w-5 h-5 text-amber-400" />
+                  <span><AnimatedNumber value={Number(siteConfig.facts.ratingValue)} decimals={1} /> من <AnimatedNumber value={siteConfig.facts.ratingCount} /></span>
+                  <StarIcon className="icon-motion w-5 h-5 text-amber-400" />
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">تقييم العملاء</div>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
                 <div className="text-xl sm:text-2xl font-black text-emerald-400 flex items-center justify-center gap-1">
-                  <span>98%</span>
-                  <ShieldCheckIcon className="w-5 h-5 text-emerald-400" />
+                  <span><AnimatedNumber value={siteConfig.facts.satisfactionPercent} suffix="%" /></span>
+                  <ShieldCheckIcon className="icon-motion w-5 h-5 text-emerald-400" />
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">رضا العملاء</div>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
                 <div className="text-xl sm:text-2xl font-black text-sky-400 flex items-center justify-center gap-1">
-                  <span>9,853</span>
-                  <HeartIcon className="w-5 h-5 text-sky-400" />
+                  <span><AnimatedNumber value={siteConfig.facts.successfulCases} /></span>
+                  <HeartIcon className="icon-motion w-5 h-5 text-sky-400" />
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">حالة نجاح</div>
               </div>
 
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-white/15 text-center">
                 <div className="text-xl sm:text-2xl font-black text-rose-400 flex items-center justify-center gap-1">
-                  <span>12+ عامًا</span>
-                  <MapPinIcon className="w-5 h-5 text-rose-400" />
+                  <span><AnimatedNumber value={siteConfig.facts.experienceYears} suffix="+ عامًا" /></span>
+                  <MapPinIcon className="icon-motion w-5 h-5 text-rose-400" />
                 </div>
                 <div className="text-[11px] sm:text-xs text-slate-200 font-bold mt-1">من الخبرة</div>
               </div>
@@ -105,9 +106,6 @@ export default function ReviewsPage() {
                 <h2 className="text-xl sm:text-2xl font-extrabold text-navy-800">
                   آراء العملاء المنشورة
                 </h2>
-                <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-black px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                  <span>5.0 من 48 تقييمًا · 98% رضا</span>
-                </span>
               </div>
               <p className="text-xs sm:text-sm text-medical-muted">
                 آراء منشورة على Google وآراء عملائنا عبر منصات السوشيال ميديا
@@ -194,7 +192,7 @@ export default function ReviewsPage() {
               محتاج رعاية تمريضية في بيتك بمركز وبندر دمياط؟
             </h3>
             <p className="text-slate-200 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto mb-6">
-              انضم إلى 9,853 حالة نجاح مع نبض للتمريض المنزلي. فريقنا جاهز لزيارة مريضك وتقديم الرعاية بإجراءات نظافة وتعقيم دقيقة.
+              فريقنا جاهز لزيارة مريضك وتقديم الرعاية بإجراءات نظافة وتعقيم دقيقة.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
@@ -204,14 +202,6 @@ export default function ReviewsPage() {
                 className="btn-whatsapp text-xs sm:text-sm px-6 py-3 font-bold shadow-md"
               >
                 💬 احجز عبر واتساب الآن
-              </a>
-              <a
-                href={siteConfig.contact.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-whatsapp text-xs sm:text-sm px-6 py-3 font-bold"
-              >
-                <span>تواصل عبر واتساب</span>
               </a>
               <a
                 href={siteConfig.contact.callUrl}

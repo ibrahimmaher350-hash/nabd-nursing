@@ -101,7 +101,7 @@ export default function ConditionsGrid() {
               <article className="group flex h-full flex-col rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_2px_12px_rgba(11,27,61,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-200 hover:shadow-[0_14px_34px_rgba(11,27,61,0.14)]">
                 <div className="flex items-start gap-3">
                   <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-navy-100 bg-navy-50 text-xl"
+                    className="icon-motion flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-navy-100 bg-navy-50 text-xl"
                     aria-hidden="true"
                   >
                     {condition.emoji}
@@ -204,7 +204,7 @@ export function HomeCareBlock() {
                   key={feature.title}
                   className="rounded-2xl border border-white/12 bg-white/[0.07] p-4 backdrop-blur-sm"
                 >
-                  <span className="text-xl" aria-hidden="true">{feature.emoji}</span>
+                  <span className="icon-motion inline-block text-xl" aria-hidden="true">{feature.emoji}</span>
                   <h3 className="mt-2 text-sm font-bold text-white">{feature.title}</h3>
                   <p className="mt-1 text-[11.5px] leading-relaxed text-white/70">{feature.text}</p>
                 </div>

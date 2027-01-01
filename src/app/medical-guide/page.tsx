@@ -25,8 +25,16 @@ function MedicalGuideContent() {
   // Read ?tab= on the client only, so the page still renders (with its h1) on the server.
   useEffect(() => {
     const tabParam = new URLSearchParams(window.location.search).get('tab')
-    if (tabParam === 'prescriptions') setActiveTab('prescriptions')
+    if (tabParam === 'prescriptions' || window.location.hash.startsWith('#prescription-')) setActiveTab('prescriptions')
   }, [])
+
+  const chooseTab = (tab: 'first-aid' | 'prescriptions') => {
+    setActiveTab(tab)
+    const url = new URL(window.location.href)
+    url.searchParams.set('tab', tab)
+    url.hash = ''
+    window.history.replaceState(null, '', url)
+  }
 
   return (
     <>
@@ -71,7 +79,7 @@ function MedicalGuideContent() {
               <div className="bg-navy-950/80 p-1.5 rounded-2xl border-2 border-white/15 shadow-2xl flex flex-col sm:flex-row items-stretch gap-1.5 sm:gap-2 max-w-lg w-full">
                 <button
                   type="button"
-                  onClick={() => setActiveTab('first-aid')} aria-pressed={activeTab === 'first-aid'}
+                  onClick={() => chooseTab('first-aid')} aria-pressed={activeTab === 'first-aid'}
                   className={`flex-1 py-3 px-3 sm:px-4 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
                     activeTab === 'first-aid'
                       ? 'bg-red-600 text-white shadow-lg scale-100'
@@ -82,7 +90,7 @@ function MedicalGuideContent() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('prescriptions')} aria-pressed={activeTab === 'prescriptions'}
+                  onClick={() => chooseTab('prescriptions')} aria-pressed={activeTab === 'prescriptions'}
                   className={`flex-1 py-3 px-3 sm:px-4 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
                     activeTab === 'prescriptions'
                       ? 'bg-gradient-to-r from-gold-500 to-gold-600 text-navy-950 shadow-lg scale-100 font-extrabold'
@@ -102,8 +110,27 @@ function MedicalGuideContent() {
           </div>
         </section>
 
+        <div className="sticky top-0 z-40 bg-red-700 text-white px-4 py-2 text-center text-xs sm:text-sm font-black shadow">
+          علامات خطر أو حالة تهدد الحياة؟ <a href="tel:123" className="underline underline-offset-2">اتصل بالإسعاف 123 فورًا</a> ولا تؤخر النقل بسبب قراءة الدليل.
+        </div>
+
+        <section className="section-container max-w-5xl px-4 pt-6" aria-label="خريطة الدليل الطبي">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <button type="button" onClick={() => chooseTab('first-aid')} className="min-h-11 rounded-2xl border border-red-200 bg-white p-4 text-start shadow-sm hover:border-red-400">
+              <strong className="block text-navy-900">🚑 إسعافات أولية</strong><span className="text-xs leading-6 text-slate-600">خطوات فورية، ما لا يجب فعله، وعلامات الخطر حسب السن.</span>
+            </button>
+            <button type="button" onClick={() => chooseTab('prescriptions')} className="min-h-11 rounded-2xl border border-gold-200 bg-white p-4 text-start shadow-sm hover:border-gold-400">
+              <strong className="block text-navy-900">💊 روشتات مرجعية</strong><span className="text-xs leading-6 text-slate-600">هدف الدواء وتنبيهات السلامة والعناية المنزلية، لا وصف فردي.</span>
+            </button>
+            <Link href="/medical-guide/patient-recommendations" className="min-h-11 rounded-2xl border border-navy-100 bg-white p-4 shadow-sm hover:border-navy-300">
+              <strong className="block text-navy-900">📋 توصيات المرضى</strong><span className="text-xs leading-6 text-slate-600">رعاية يومية منظمة للمريض والأسرة في 31 قسمًا قابلًا للبحث.</span>
+            </Link>
+          </div>
+          <p className="mt-3 rounded-2xl bg-navy-50 border border-navy-100 p-3 text-center text-xs leading-6 text-navy-900">طريقة الاستخدام: اختر القسم، ابحث بكلمة بسيطة بالعامية، افتح البطاقة، وابدأ بعلامات الخطر. للحجز أو تنفيذ خدمة منزلية استخدم زر واتساب فقط؛ لا توجد نماذج حجز أو بيانات مرضى على الموقع.</p>
+        </section>
+
         {/* ── Active Tab Content ── */}
-        <section className="section-container max-w-5xl -mt-6 sm:-mt-8 px-4">
+        <section className="section-container max-w-5xl mt-6 px-4">
           {activeTab === 'first-aid' ? (
             <FirstAidSection />
           ) : (

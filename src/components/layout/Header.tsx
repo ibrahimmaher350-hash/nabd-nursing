@@ -93,9 +93,6 @@ export default function Header() {
               <span className="flex items-center h-10 sm:h-11 text-[15px] sm:text-lg font-black text-navy-900 leading-none whitespace-nowrap group-hover:text-gold-600 transition-colors">
                 نبض للتمريض المنزلي
               </span>
-              <span className="hidden sm:inline-flex badge-navy text-[10px] py-0 px-2 font-bold whitespace-nowrap">
-                8 صباحًا–12 منتصف الليل
-              </span>
             </Link>
 
             {/* ── Desktop Navigation Links ── */}

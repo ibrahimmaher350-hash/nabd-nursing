@@ -56,7 +56,7 @@ export default function ExploreNabd() {
               href={href}
               className="group flex items-start gap-3 rounded-2xl border border-medical-border bg-white p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold-400/70 hover:shadow-card-lg sm:flex-col sm:items-start sm:gap-3.5 sm:p-5"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400 shadow-sm">
+              <span className="icon-motion flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400 shadow-sm">
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">

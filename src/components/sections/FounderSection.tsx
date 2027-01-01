@@ -8,6 +8,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { AcademicCapIcon, CheckBadgeIcon } from '@heroicons/react/24/solid'
 import { founderCertificates, founderCertificateGroups } from '@/data/founderCertificates'
+import AnimatedNumber from '@/components/ui/AnimatedNumber'
+import { siteConfig } from '@/data/siteConfig'
 
 export default function FounderSection() {
   return (
@@ -42,11 +44,11 @@ export default function FounderSection() {
               <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-700">
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-500">✓</span>
-                  <span>خبرة في تمريض الحالات الحرجة والطوارئ، و12 عامًا من الخبرة في التمريض المنزلي</span>
+                  <span>خبرة في تمريض الحالات الحرجة والطوارئ، و<AnimatedNumber value={siteConfig.facts.experienceYears} /> عامًا من الخبرة في التمريض المنزلي</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="mt-0.5 text-gold-500">✓</span>
-                  <span>9,853 حالة نجاح</span>
+                  <span><AnimatedNumber value={siteConfig.facts.successfulCases} /> حالة نجاح</span>
                 </li>
               </ul>
 
@@ -68,7 +70,7 @@ export default function FounderSection() {
             <AcademicCapIcon className="h-5 w-5 text-gold-500" />
             <h3 className="text-lg font-black text-navy-900 sm:text-xl">الشهادات والدورات</h3>
             <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">
-              {founderCertificates.length} شهادة
+              <AnimatedNumber value={founderCertificates.length} /> شهادة
             </span>
           </div>
           <p className="mb-5 text-xs leading-relaxed text-slate-600">
@@ -83,7 +85,7 @@ export default function FounderSection() {
                 <div key={group} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
                   <h4 className="mb-3 flex items-center justify-between text-sm font-black text-navy-900">
                     {group}
-                    <span className="text-[11px] font-bold text-slate-600">{items.length}</span>
+                    <span className="text-[11px] font-bold text-slate-600"><AnimatedNumber value={items.length} /></span>
                   </h4>
                   <ul className="space-y-2.5">
                     {items.map((cert) => (
