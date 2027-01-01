@@ -1,13 +1,11 @@
 /**
  * components/sections/FounderSection.tsx — نبض للتمريض المنزلي
- * سكشن «مؤسس نبض»: صورة + الاسم واللقب + سطري الخبرة + قائمة الشهادات.
- * النص مكتوب بالحرف اللي حدده إبراهيم.
+ * سكشن «مؤسس نبض»: صورة + الاسم واللقب + سطري الخبرة.
  */
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { AcademicCapIcon, CheckBadgeIcon } from '@heroicons/react/24/solid'
-import { founderCertificates, founderCertificateGroups } from '@/data/founderCertificates'
+import { CheckBadgeIcon } from '@heroicons/react/24/solid'
 import AnimatedNumber from '@/components/ui/AnimatedNumber'
 import { siteConfig } from '@/data/siteConfig'
 
@@ -22,7 +20,7 @@ export default function FounderSection() {
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-slate-200 bg-navy-900">
                 <Image
                   src="/nabd-hero.jpg"
-                  alt="م/إبراهيم ماهر — مؤسس نبض للتمريض المنزلي"
+                  alt="أ. أ. إبراهيم ماهر — مؤسس نبض للتمريض المنزلي"
                   fill
                   sizes="(max-width: 640px) 220px, 220px"
                   className="object-cover object-top"
@@ -37,7 +35,7 @@ export default function FounderSection() {
               </span>
 
               <h2 id="founder-heading" className="mt-3 text-xl font-black text-navy-900 sm:text-2xl">
-                م/إبراهيم ماهر — مؤسس نبض للتمريض المنزلي
+                أ. أ. إبراهيم ماهر — مؤسس نبض للتمريض المنزلي
               </h2>
               <p className="mt-1 text-sm font-bold text-gold-600">أخصائي تمريض</p>
 
@@ -64,49 +62,6 @@ export default function FounderSection() {
           </div>
         </div>
 
-        {/* ── الشهادات ── */}
-        <div className="mt-8">
-          <div className="mb-4 flex items-center gap-2">
-            <AcademicCapIcon className="h-5 w-5 text-gold-500" />
-            <h3 className="text-lg font-black text-navy-900 sm:text-xl">الشهادات والدورات</h3>
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-600">
-              <AnimatedNumber value={founderCertificates.length} /> شهادة
-            </span>
-          </div>
-          <p className="mb-5 text-xs leading-relaxed text-slate-600">
-            سجل الشهادات والدورات — وتواريخ الإصدار لا تعني أن الشهادة سارية حاليًا.
-          </p>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {founderCertificateGroups.map((group) => {
-              const items = founderCertificates.filter((c) => c.group === group)
-              if (!items.length) return null
-              return (
-                <div key={group} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-                  <h4 className="mb-3 flex items-center justify-between text-sm font-black text-navy-900">
-                    {group}
-                    <span className="text-[11px] font-bold text-slate-600"><AnimatedNumber value={items.length} /></span>
-                  </h4>
-                  <ul className="space-y-2.5">
-                    {items.map((cert) => (
-                      <li key={`${cert.group}-${cert.name}`} className="flex gap-3">
-                        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold-50 text-gold-600">
-                          <AcademicCapIcon className="h-4 w-4" />
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold leading-snug text-navy-900">{cert.name}</p>
-                          <p className="mt-0.5 text-[11px] text-slate-600">
-                            {cert.issuer} · {cert.hours ?? cert.date}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )
-            })}
-          </div>
-        </div>
       </div>
     </section>
   )

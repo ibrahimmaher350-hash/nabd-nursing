@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { services } from '@/data/services'
 import { absoluteUrl } from '@/lib/seo'
+import { getBlogProvider } from '@/lib/providers/BloggerProvider'
 
 /**
  * Canonical, indexable, 200-OK routes only (no redirects, no /offline,
@@ -34,7 +35,9 @@ const MAIN_ROUTES: Array<{
   { path: '/privacy-policy', changeFrequency: 'yearly', priority: 0.4 },
 ]
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const mainRoutes: MetadataRoute.Sitemap = MAIN_ROUTES.map((route) => ({
     url: absoluteUrl(route.path),
     changeFrequency: route.changeFrequency,
@@ -61,5 +64,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     }))
 
-  return [...mainRoutes, ...serviceRoutes]
+  const posts = await getBlogProvider().getPosts(50)
+  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: absoluteUrl(`/blog/${post.slug}`),
+    ...(post.publishedAt ? { lastModified: new Date(post.publishedAt) } : {}),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+    alternates: {
+      languages: {
+        'ar-EG': absoluteUrl(`/blog/${post.slug}`),
+        'x-default': absoluteUrl(`/blog/${post.slug}`),
+      },
+    },
+  }))
+
+  return [...mainRoutes, ...serviceRoutes, ...blogRoutes]
 }

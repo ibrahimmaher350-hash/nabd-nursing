@@ -48,7 +48,7 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    const onResize = () => { if (window.innerWidth >= 1024) setIsMenuOpen(false) }
+    const onResize = () => { if (window.innerWidth >= 1280) setIsMenuOpen(false) }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
   }, [])
@@ -98,7 +98,7 @@ export default function Header() {
             </Link>
 
             {/* ── Desktop Navigation Links ── */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5" aria-label="القائمة الرئيسية">
+            <nav className="hidden min-w-0 xl:flex items-center gap-0.5" aria-label="القائمة الرئيسية">
               {navLinks.map((link) =>
                 link.isExternal ? (
                   <a
@@ -131,7 +131,7 @@ export default function Header() {
             {/* ── الأزرار على الشمال: الإشعارات + اتصل + واتساب + القائمة ── */}
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {/* ── Desktop Action Buttons ── */}
-            <div className="hidden lg:flex items-center gap-2.5">
+            <div className="hidden xl:flex items-center gap-2.5">
               <PwaInstallButton variant="header-pill" />
               <a
                 href={getCallUrl()}
@@ -158,7 +158,7 @@ export default function Header() {
             <NotificationButton />
 
             {/* ── Mobile Action Icons ── */}
-            <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
+            <div className="flex xl:hidden items-center gap-1.5 sm:gap-2">
               <PwaInstallButton variant="header-icon" />
               <a
                 href={getCallUrl()}
@@ -200,7 +200,7 @@ export default function Header() {
       {/* ── Mobile Menu — شيت كامل الشاشة فوق الهيدر (مفيش تداخل ولا تكرار فتح/قفل) ── */}
       {isMenuOpen && (
         <div
-          className="fixed inset-0 z-[70] flex flex-col bg-white lg:hidden animate-[fadeIn_0.18s_ease-out_both]"
+          className="fixed inset-0 z-[70] flex flex-col bg-white xl:hidden animate-[fadeIn_0.18s_ease-out_both]"
           role="dialog"
           aria-modal="true"
           aria-label="قائمة الموقع"

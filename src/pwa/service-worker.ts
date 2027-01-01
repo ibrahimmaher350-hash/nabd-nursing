@@ -109,13 +109,10 @@ function networkFirst(request) {
       return caches.match(request, { ignoreSearch: true }).then(function (cached) {
         if (cached) return cached
         if (request.mode === 'navigate') {
-          // e.g. start_url /?source=pwa was never cached under that exact URL:
-          // serve the cached home page before giving up to the offline page.
-          return caches.match('/').then(function (home) {
-            if (home) return home
-            return caches.match(OFFLINE_URL).then(function (offline) {
-              return offline || new Response('Offline', { status: 503 })
-            })
+          // Never substitute the home page for another route (e.g. /services
+          // or /contact): show the offline page instead of the wrong page.
+          return caches.match(OFFLINE_URL).then(function (offline) {
+            return offline || new Response('Offline', { status: 503 })
           })
         }
         return new Response('Offline', { status: 503 })

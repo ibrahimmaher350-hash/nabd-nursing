@@ -162,12 +162,12 @@ export default function ContactPage() {
                 </a>
 
                 {[
-                  { href: siteConfig.officialLinks.instagram, icon: '◎', title: 'إنستجرام نبض', text: '@nabd.nursing' },
+                  { href: siteConfig.officialLinks.instagram, icon: '◎', title: 'إنستجرام نبض', text: 'تابعنا على إنستجرام' },
                   { href: siteConfig.officialLinks.telegram, icon: '✈️', title: 'Telegram', text: 'راسلنا مباشرة' },
                   { href: siteConfig.officialLinks.googleReview, icon: '⭐', title: 'تقييم نبض على Google', text: 'شاركنا رأيك وتقييمك' },
                   { href: siteConfig.officialLinks.cezmaStore, icon: '🛒', title: 'متجر نبض على Cezma', text: 'المستلزمات والأجهزة الطبية' },
-                  { href: siteConfig.officialLinks.reviews, icon: '💬', title: 'آراء عملاء نبض', text: 'تقييمات وتجارب منشورة' },
-                  { href: siteConfig.officialLinks.joinUs, icon: '🤝', title: 'انضم لفريق نبض', text: 'فرص الانضمام لفريق التمريض' },
+                  { href: '/reviews', icon: '💬', title: 'آراء عملاء نبض', text: 'تقييمات وتجارب منشورة' },
+                  { href: '/join-us', icon: '🤝', title: 'انضم لفريق نبض', text: 'فرص الانضمام لفريق التمريض' },
                 ].map((item) => (
                   <a key={item.href} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel="me noopener noreferrer" className="flex items-center gap-3.5 p-4 rounded-2xl border border-navy-100 hover:border-navy-300 hover:bg-navy-50/50 transition-all group">
                     <div className="w-12 h-12 rounded-xl bg-navy-700 text-white flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition-transform text-xl">{item.icon}</div>
@@ -175,7 +175,7 @@ export default function ContactPage() {
                     <span className="ms-auto text-xs text-navy-600 font-bold">زيارة ↗</span>
                   </a>
                 ))}
-                <div className="sm:col-span-2 pt-2"><h3 className="font-black text-navy-800">روابط المؤسس الشخصية</h3><p className="text-xs text-medical-muted">روابط إبراهيم ماهر الشخصية، منفصلة عن منصات نبض الرسمية.</p></div>
+                <div className="sm:col-span-2 pt-2"><h3 className="font-black text-navy-800">روابط المؤسس الشخصية</h3><p className="text-xs text-medical-muted">روابط أ. إبراهيم ماهر الشخصية، منفصلة عن منصات نبض الرسمية.</p></div>
 
                 {/* Ibrahim profile */}
                 <a
@@ -189,7 +189,7 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
-                      إبراهيم ماهر — مؤسس نبض (رابط شخصي)
+                      أ. إبراهيم ماهر — مؤسس نبض (رابط شخصي)
                     </h3>
                     <p className="text-xs text-medical-muted mt-0.5">الملف الشخصي على فيسبوك</p>
                   </div>
@@ -210,16 +210,16 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-bold text-sm text-navy-800 group-hover:text-navy-950">
-                      لينكدإن إبراهيم ماهر (رابط شخصي)
+                      لينكدإن أ. إبراهيم ماهر (رابط شخصي)
                     </h3>
-                    <p className="text-xs text-medical-muted mt-0.5">الخبرة والشهادات المهنية</p>
+                    <p className="text-xs text-medical-muted mt-0.5">الخبرة المهنية</p>
                   </div>
                   <span className="ms-auto text-xs text-sky-600 font-bold">زيارة ↗</span>
                 </a>
 
                 <a href={siteConfig.founderLinks.portfolio} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3.5 p-4 rounded-2xl border border-slate-200 hover:bg-slate-50 transition-all group">
                   <div className="w-12 h-12 rounded-xl bg-slate-700 text-white flex items-center justify-center shrink-0 shadow text-xl">🌐</div>
-                  <div className="min-w-0"><h3 className="font-bold text-sm text-navy-800">الموقع الشخصي لإبراهيم ماهر</h3><p className="text-xs text-medical-muted mt-0.5">رابط شخصي للمؤسس</p></div>
+                  <div className="min-w-0"><h3 className="font-bold text-sm text-navy-800">الموقع الشخصي لأ. إبراهيم ماهر</h3><p className="text-xs text-medical-muted mt-0.5">رابط شخصي للمؤسس</p></div>
                   <span className="ms-auto text-xs text-slate-600 font-bold">زيارة ↗</span>
                 </a>
 

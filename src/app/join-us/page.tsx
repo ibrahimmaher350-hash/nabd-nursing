@@ -12,21 +12,27 @@ const FORM_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdyT3OVdZzQlmh79HGhGx3XcSXTv8tsPFcvVWVEla_VRlcYEA/viewform'
 
 const jobPoints = [
-  '• المحافظات: كل محافظات مصر.',
-  '• المواعيد: بالاتفاق حسب المتاح ليك.',
-  '• المرتب: بالزيارة.',
+  'نطاق التقديم: جميع محافظات مصر.',
+  'المواعيد: بالاتفاق وفقًا لتوافرك.',
+  'المقابل: يُحتسب عن كل زيارة.',
 ]
 
 const benefits = [
-  '• إنت اللي تختار مواعيدك والحالات اللي تناسبك.',
-  '• شغل في محافظتك والمنطقة الأقرب ليك — مفيش سفر.',
-  '• بنجهزلك تفاصيل الحالة قبل الزيارة (التشخيص، المطلوب، عنوان المريض).',
-  '• متابعة وتوجيه من الفريق في أي حالة صعبة.',
-  '• الحجز والتواصل مع المريض علينا — إنت بتروح تعمل شغلك بس.',
+  'تختار المواعيد والحالات المناسبة لك.',
+  'تعمل في محافظتك والمنطقة الأقرب إليك دون سفر بعيد.',
+  'تصلك تفاصيل المهمة اللازمة قبل الزيارة، مع الحفاظ على خصوصية المريض وعدم تداول بياناته الحساسة.',
+  'تحصل على متابعة وتوجيه من الفريق عند الحالات الصعبة.',
+  'نتولى الحجز والتنسيق، وتركز أنت على تقديم الرعاية التمريضية.',
+]
+
+const steps = [
+  'املأ نموذج التقديم الإلكتروني.',
+  'أبلغنا عبر واتساب بعد إتمام النموذج.',
+  'نراجع الطلب ونتواصل معك عند الحاجة لاستكمال البيانات أو ترتيب مقابلة.',
 ]
 
 const WHATSAPP_CONFIRM_URL = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
-  'السلام عليكم أستاذ إبراهيم، تم تعبئة نموذج التقديم الإلكتروني للانضمام إلى فريق نبض للتمريض المنزلي بنجاح.'
+  'السلام عليكم أ. إبراهيم، تم تعبئة نموذج التقديم الإلكتروني للانضمام إلى فريق نبض للتمريض المنزلي بنجاح.'
 )}`
 
 const WHATSAPP_INQUIRY_URL = `https://wa.me/${siteConfig.contact.whatsapp}?text=${encodeURIComponent(
@@ -78,7 +84,7 @@ export default function JoinUsPage() {
                 انضم لفريقنا
               </h1>
               <p className="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
-                فرصة للعمل ضمن نخبة فريق نبض للتمريض المنزلي في محافظتك وجنب بيتك «جميع محافظات مصر»
+                فرصة للعمل ضمن فريق نبض للتمريض المنزلي في محافظتك وقرب محل إقامتك، والتقديم متاح من جميع محافظات مصر.
               </p>
             </div>
           </div>
@@ -92,7 +98,7 @@ export default function JoinUsPage() {
               aria-label="وظيفة التمريض — زيارات منزلية"
             >
               <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-4">
-                لو إنت خريج معهد أو مدرسة أو كلية تمريض حكومي، وبتحب تشتغل مع المريض في بيته — سجّل بياناتك من هنا:
+                إذا كنت خريج كلية أو معهد أو مدرسة تمريض حكومية، وترغب في تقديم الرعاية التمريضية داخل منزل المريض، يمكنك التقديم من هنا:
               </p>
 
               <a
@@ -102,37 +108,37 @@ export default function JoinUsPage() {
                 dir="ltr"
                 className="block w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm sm:text-base px-4 py-3.5 rounded-xl shadow-md transition-all mb-6"
               >
-                املا الفورم
+                املأ نموذج التقديم
               </a>
 
               <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-3">
-                شغل الزيارة بيتضمن: حقن، غيار جروح، قسطرة، أنابيب تغذية، ورعاية مسنين.
+                تشمل مهام الزيارات المنزلية: الحقن، والعناية بالجروح وتغيير الضمادات، والقسطرة، وأنابيب التغذية، ورعاية كبار السن، وفقًا لتعليمات الطبيب المعالج.
               </p>
 
               <ul className="space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed list-none mb-6">
                 {jobPoints.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point} className="flex gap-2"><span className="text-gold-600" aria-hidden="true">•</span><span>{point}</span></li>
                 ))}
               </ul>
 
               <h3 className="text-base sm:text-lg font-black text-navy-900 mb-3">
-                ✅ مميزات العمل معانا:
+                مميزات العمل مع نبض
               </h3>
 
               <ul className="space-y-2 text-sm sm:text-base text-slate-800 leading-relaxed list-none mb-6">
                 {benefits.map((benefit) => (
-                  <li key={benefit}>{benefit}</li>
+                  <li key={benefit} className="flex gap-2"><span className="text-gold-600" aria-hidden="true">✓</span><span>{benefit}</span></li>
                 ))}
               </ul>
 
               <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-6">
                 🔹 المطلوب: كارنيه النقابة وصورة المؤهل.
                 <br />
-                📩 املا الفورم وهنكلمك.
+                📩 املأ نموذج التقديم وهنكلمك.
               </p>
 
               <p className="text-sm text-slate-600 leading-relaxed pt-4 border-t border-slate-100">
-                📤 ولو تعرف حد تمريض حكومي مؤهل بيدور على فرصة زي دي، ابعتله{' '}
+                إذا كنت تعرف ممرضًا أو ممرضة من خريجي التمريض الحكومي يبحث عن فرصة مماثلة، شارك معه{' '}
                 <a
                   href={FORM_URL}
                   target="_blank"
@@ -156,7 +162,7 @@ export default function JoinUsPage() {
 
           </div>
         </div>
-      <p className="section-container pb-10 text-center text-sm text-slate-700">بإرسال نموذج التقديم فأنت توافق على استخدام بياناتك لمراجعة طلب الانضمام والتواصل معك، وفق <a className="font-bold text-navy-800 underline" href="/privacy-policy">سياسة الخصوصية</a>. لا ترسل بيانات مرضى أو معلومات طبية حساسة في النموذج.</p></main>
+      <p className="section-container max-w-4xl pb-10 pt-6 text-center text-sm leading-relaxed text-slate-700">بإرسال نموذج التقديم فأنت توافق على استخدام بياناتك لمراجعة طلب الانضمام والتواصل معك، وفق <a className="font-bold text-navy-800 underline" href="/privacy-policy">سياسة الخصوصية</a>. لا ترسل بيانات مرضى أو معلومات طبية حساسة في النموذج.</p></main>
 
       <Footer />
       <FloatingActions />

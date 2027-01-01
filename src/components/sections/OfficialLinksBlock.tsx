@@ -3,11 +3,13 @@ import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline'
 import { nabdFounderLinks, nabdOfficialLinks } from '@/data/siteConfig'
 
 const officialLinks = [
-  { href: nabdOfficialLinks.website, label: 'الموقع الرسمي', external: false },
+  { href: '/', label: 'الموقع الرسمي', external: false },
   { href: '/services', label: 'خدماتنا', external: false },
   { href: '/medical-guide', label: 'الدليل الطبي', external: false },
   { href: '/reviews', label: 'التقييمات', external: false },
+  { href: '/blog', label: 'المدونة', external: false },
   { href: '/join-us', label: 'انضم إلينا', external: false },
+  { href: '/contact', label: 'تواصل معنا', external: false },
   { href: nabdOfficialLinks.googleMaps, label: 'Google Maps', external: true },
   { href: nabdOfficialLinks.googleReview, label: 'تقييم Google', external: true },
   { href: nabdOfficialLinks.blogger, label: 'Blogger', external: true },

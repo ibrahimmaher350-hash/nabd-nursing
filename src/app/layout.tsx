@@ -60,7 +60,7 @@ export const metadata: Metadata = {
   },
 
   applicationName: siteConfig.brand.name,
-  authors: [{ name: 'إبراهيم ماهر — نبض للتمريض المنزلي', url: nabdFounderLinks.portfolio }],
+  authors: [{ name: 'أ. إبراهيم ماهر — نبض للتمريض المنزلي', url: nabdFounderLinks.portfolio }],
   creator: siteConfig.brand.name,
   publisher: siteConfig.brand.name,
   category: 'health',
@@ -255,7 +255,7 @@ const organizationSchema = {
   ],
   founder: {
     '@type': 'Person',
-    name: 'إبراهيم ماهر',
+    name: 'أ. إبراهيم ماهر',
     jobTitle: 'مؤسس نبض للتمريض المنزلي وأخصائي التمريض والرعاية الصحية المنزلية',
     description: 'خبرة مهنية منذ عام 2014 في تمريض الحالات الحرجة والطوارئ والتمريض المنزلي. خبرة في تمريض الحالات الحرجة والطوارئ، و12 عامًا من الخبرة في التمريض المنزلي.',
     knowsAbout: ['تمريض الحالات الحرجة', 'تمريض الطوارئ', 'التمريض المنزلي'],

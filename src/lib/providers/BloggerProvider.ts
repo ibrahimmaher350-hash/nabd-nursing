@@ -1,14 +1,18 @@
 /**
  * lib/providers/BloggerProvider.ts — نبض للتمريض المنزلي
- * Blogger API adapter — abstraction layer for blog content.
- * Public blog content only; no patient or appointment data.
+ * يجلب مقالات مدونة نبض الرسمية من خلاصة Blogger العامة تلقائيًا،
+ * مع كاش ساعة واحدة، لعرضها وقراءتها داخل موقع نبض نفسه.
+ * محتوى عام فقط؛ لا بيانات مرضى أو مواعيد.
  */
 
 export interface BlogPost {
   id: string
+  slug: string
   title: string
+  /** رابط المقال الأصلي على Blogger (للمصدر فقط) */
   url: string
   summary: string
+  contentHtml?: string
   thumbnail?: string
   publishedAt: string
   labels?: string[]
@@ -17,103 +21,119 @@ export interface BlogPost {
 
 export interface BlogProvider {
   getPosts(count?: number): Promise<BlogPost[]>
-  getPostById(id: string): Promise<BlogPost | null>
+  getPostBySlug(slug: string): Promise<BlogPost | null>
 }
 
-// ── Blogger Provider ──────────────────────────────────────────
+interface BloggerFeedEntry {
+  id?: { $t?: string }
+  title?: { $t?: string }
+  published?: { $t?: string }
+  content?: { $t?: string }
+  summary?: { $t?: string }
+  author?: Array<{ name?: { $t?: string } }>
+  category?: Array<{ term?: string }>
+  link?: Array<{ rel?: string; href?: string }>
+  media$thumbnail?: { url?: string }
+}
+
+function stripHtml(html: string): string {
+  return html
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/** تنظيف HTML القادم من مدونة نبض الرسمية قبل عرضه داخل الموقع. */
+export function sanitizeBlogHtml(html: string): string {
+  return html
+    .replace(/<(script|style|iframe|object|embed|form|link|meta|base)[\s\S]*?(?:<\/\1>|\/?>)/gi, '')
+    .replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[\s\S]*?\2/gi, '$1="#"')
+    .replace(/<a\s/gi, '<a rel="noopener noreferrer" ')
+}
+
+function slugFromUrl(url: string): string {
+  try {
+    const parts = new URL(url).pathname.split('/').filter(Boolean)
+    return decodeURIComponent(parts[parts.length - 1] ?? '').replace(/\.html$/i, '')
+  } catch {
+    return ''
+  }
+}
+
+function firstImage(html: string): string | undefined {
+  const match = html.match(/<img[^>]+src=["']([^"']+)["']/i)
+  return match?.[1]?.replace(/^http:/i, 'https:')
+}
+
 export class BloggerProvider implements BlogProvider {
   private readonly blogUrl: string
-  private readonly apiKey?: string
-  private readonly blogId?: string
 
-  constructor(config: { blogUrl: string; apiKey?: string; blogId?: string }) {
-    this.blogUrl  = config.blogUrl
-    this.apiKey   = config.apiKey
-    this.blogId   = config.blogId
+  constructor(config: { blogUrl: string }) {
+    this.blogUrl = config.blogUrl.replace(/\/$/, '')
   }
 
-  async getPosts(count = 6): Promise<BlogPost[]> {
-    // If no API key/blogId configured, return empty (no crash)
-    if (!this.apiKey || !this.blogId) {
-      return this.getFallbackPosts()
-    }
+  private async fetchFeed(count: number): Promise<BlogPost[]> {
+    const feedUrl = `${this.blogUrl}/feeds/posts/default?alt=json&max-results=${count}`
+    const res = await fetch(feedUrl, {
+      next: { revalidate: 3600 },
+      headers: { accept: 'application/json' },
+    })
+    if (!res.ok) throw new Error(`Blogger feed error: ${res.status}`)
+    const data = (await res.json()) as { feed?: { entry?: BloggerFeedEntry[] } }
+    return (data.feed?.entry ?? []).map((entry) => this.mapEntry(entry)).filter((p) => p.title && p.slug)
+  }
 
+  async getPosts(count = 12): Promise<BlogPost[]> {
     try {
-      const url = `https://www.googleapis.com/blogger/v3/blogs/${this.blogId}/posts?key=${this.apiKey}&maxResults=${count}&fields=items(id,title,url,summary,published,labels,author,images)`
-      const res = await fetch(url, { next: { revalidate: 3600 } }) // 1 hour cache
-
-      if (!res.ok) throw new Error(`Blogger API error: ${res.status}`)
-      const data = await res.json()
-
-      return (data.items ?? []).map(this.mapBloggerPost)
+      return await this.fetchFeed(count)
     } catch (err) {
-      console.error('[BloggerProvider] Error fetching posts:', err)
-      return this.getFallbackPosts()
+      console.error('[BloggerProvider] Error fetching feed:', err)
+      return []
     }
   }
 
-  async getPostById(id: string): Promise<BlogPost | null> {
-    if (!this.apiKey || !this.blogId) return null
-
+  async getPostBySlug(slug: string): Promise<BlogPost | null> {
     try {
-      const url = `https://www.googleapis.com/blogger/v3/blogs/${this.blogId}/posts/${id}?key=${this.apiKey}`
-      const res = await fetch(url, { next: { revalidate: 3600 } })
-      if (!res.ok) return null
-      const data = await res.json()
-      return this.mapBloggerPost(data)
+      const posts = await this.fetchFeed(50)
+      return posts.find((post) => post.slug === slug) ?? null
     } catch {
       return null
     }
   }
 
-  private mapBloggerPost(post: Record<string, unknown>): BlogPost {
+  private mapEntry(entry: BloggerFeedEntry): BlogPost {
+    const url = entry.link?.find((l) => l.rel === 'alternate')?.href ?? this.blogUrl
+    const contentHtml = entry.content?.$t ?? ''
+    const summarySource = entry.summary?.$t || contentHtml
     return {
-      id:          String(post.id ?? ''),
-      title:       String(post.title ?? ''),
-      url:         String(post.url ?? ''),
-      summary:     String(post.summary ?? '').slice(0, 200),
-      thumbnail:   (post.images as Array<{url: string}>)?.[0]?.url,
-      publishedAt: String(post.published ?? ''),
-      labels:      post.labels as string[] | undefined,
-      author:      (post.author as {displayName?: string})?.displayName,
+      id: entry.id?.$t ?? url,
+      slug: slugFromUrl(url),
+      title: stripHtml(entry.title?.$t ?? ''),
+      url,
+      summary: stripHtml(summarySource).slice(0, 220),
+      contentHtml: sanitizeBlogHtml(contentHtml),
+      thumbnail: entry.media$thumbnail?.url?.replace(/^http:/i, 'https:') ?? firstImage(contentHtml),
+      publishedAt: entry.published?.$t ?? '',
+      labels: entry.category?.map((c) => c.term).filter(Boolean) as string[] | undefined,
+      author: entry.author?.[0]?.name?.$t,
     }
-  }
-
-  // Fallback posts when API is not configured
-  private getFallbackPosts(): BlogPost[] {
-    return [
-      {
-        id: 'placeholder-1',
-        title: 'أهمية الرعاية التمريضية المنزلية لكبار السن',
-        url: 'https://nabdhomenursing.blogspot.com/',
-        summary: 'تعرف على أهمية الرعاية التمريضية المنزلية في دعم صحة كبار السن ومساعدة الأسرة.',
-        publishedAt: new Date().toISOString(),
-        labels: ['رعاية كبار السن', 'تمريض منزلي'],
-      },
-      {
-        id: 'placeholder-2',
-        title: 'كيف تعتني بجرح ما بعد العملية في المنزل؟',
-        url: 'https://nabdhomenursing.blogspot.com/',
-        summary: 'إرشادات للعناية بالجروح الجراحية في المنزل لضمان التعافي السريع.',
-        publishedAt: new Date().toISOString(),
-        labels: ['العناية بالجروح', 'بعد العملية'],
-      },
-    ]
   }
 }
 
-// ── Blog Service Singleton ────────────────────────────────────
 import { siteConfig } from '@/data/siteConfig'
 
 let _blogProvider: BlogProvider | null = null
 
 export function getBlogProvider(): BlogProvider {
   if (!_blogProvider) {
-    _blogProvider = new BloggerProvider({
-      blogUrl: siteConfig.blog.bloggerUrl,
-      apiKey:  process.env.BLOGGER_API_KEY,
-      blogId:  siteConfig.blog.blogId ?? undefined,
-    })
+    _blogProvider = new BloggerProvider({ blogUrl: siteConfig.blog.bloggerUrl })
   }
   return _blogProvider
 }

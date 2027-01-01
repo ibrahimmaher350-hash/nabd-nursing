@@ -20,7 +20,7 @@ export const revalidate = 3600
 
 export default async function BlogPage() {
   const provider = getBlogProvider()
-  const posts = await provider.getPosts(9)
+  const posts = await provider.getPosts(24)
 
   return (
     <>
@@ -57,8 +57,8 @@ export default async function BlogPage() {
           </div>
         </section>
 
-        <BlogSection posts={posts} />
-      <p className="section-container pb-10 text-center text-sm text-slate-700">هذه المدونة الداخلية تعرض مقالات نبض الصحية، والأرشيف الأصلي متاح على <a className="font-bold text-navy-800 underline" href={siteConfig.officialLinks.blogger} target="_blank" rel="noopener noreferrer">أرشيف المدونة على Blogger</a>.</p></main>
+        <BlogSection posts={posts} limit={24} showCta={false} />
+      <p className="section-container pb-10 text-center text-sm text-slate-700">تظهر مقالات مدونة نبض الرسمية هنا تلقائيًا فور نشرها، ويمكنك قراءتها داخل الموقع. الأرشيف الأصلي متاح أيضًا على <a className="font-bold text-navy-800 underline" href={siteConfig.officialLinks.blogger} target="_blank" rel="noopener noreferrer">أرشيف المدونة على Blogger</a>.</p></main>
       <Footer />
       <FloatingActions />
     </>
