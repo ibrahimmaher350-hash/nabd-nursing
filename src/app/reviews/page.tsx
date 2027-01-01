@@ -134,8 +134,17 @@ export default function ReviewsPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {testimonialsData.map((item) => (
+          {[
+            { key: 'google' as const, title: 'تقييمات موثقة على Google', items: testimonialsData.filter((t) => t.source === 'google') },
+            { key: 'social' as const, title: 'آراء من صفحات التواصل', items: testimonialsData.filter((t) => t.source !== 'google') },
+          ].map((group) =>
+            group.items.length === 0 ? null : (
+              <div key={group.key} className="mb-10">
+                <h3 className="text-sm sm:text-base font-black text-navy-800 mb-3">
+                  {group.title} ({group.items.length})
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {group.items.map((item) => (
               <article
                 key={item.id}
                 className="nabd-card p-5 sm:p-6 bg-white border border-medical-border hover:border-gold-400/60 transition-all flex flex-col justify-between shadow-sm hover:shadow-md relative overflow-hidden group"
@@ -160,10 +169,13 @@ export default function ReviewsPage() {
                     </div>
 
                     {/* 5 Stars */}
-                    <div className="flex items-center gap-0.5 text-amber-400 shrink-0">
-                      {[...Array(item.rating)].map((_, i) => (
-                        <StarIcon key={i} className="w-4 h-4 fill-amber-400" />
-                      ))}
+                    <div className="flex items-center gap-1 text-amber-400 shrink-0">
+                      <span className="text-[11px] font-black text-navy-700">{item.rating} من 5</span>
+                      <span className="flex items-center gap-0.5">
+                        {[...Array(item.rating)].map((_, i) => (
+                          <StarIcon key={i} className="w-4 h-4 fill-amber-400" />
+                        ))}
+                      </span>
                     </div>
                   </div>
 
@@ -186,8 +198,11 @@ export default function ReviewsPage() {
                   )}
                 </div>
               </article>
-            ))}
-          </div>
+                  ))}
+                </div>
+              </div>
+            )
+          )}
 
           {/* ── Bottom CTA ── */}
           <div className="mt-14 bg-gradient-primary rounded-3xl p-6 sm:p-10 text-white text-center border-2 border-gold-400 shadow-xl max-w-3xl mx-auto">
@@ -195,7 +210,7 @@ export default function ReviewsPage() {
               محتاج رعاية تمريضية موثوقة في بيتك بدمياط؟
             </h3>
             <p className="text-slate-200 text-xs sm:text-sm leading-relaxed max-w-xl mx-auto mb-6">
-              انضم لمئات العائلات التي وضعت ثقتها في نبض للتمريض المنزلي. فريقنا جاهز لزيارة مريضك وتقديم الرعاية بأعلى معايير النظافة والتعقيم.
+              انضم لمئات العائلات التي وضعت ثقتها في نبض للتمريض المنزلي. فريقنا جاهز لزيارة مريضك، بأدوات معقمة لكل مريض وبإجراءات مكافحة عدوى واضحة.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a
