@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next'
 import { services } from '@/data/services'
+import { siteConfig } from '@/data/siteConfig'
+import { getFeedPosts } from '@/lib/providers/BloggerProvider'
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nabd-nursing.vercel.app'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const currentDate = new Date()
 
   // 1. Static Canonical Main Routes (Only 200 OK indexable pages, no redirects)
@@ -86,5 +88,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     }))
 
-  return [...mainRoutes, ...serviceRoutes]
+
+  // مقالات المدونة تُضاف تلقائياً من الخلاصة
+  const blogPosts = await getFeedPosts(siteConfig.social.blogger, 50)
+  const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
+    url: `${BASE_URL}/blog/${post.id}`,
+    lastModified: new Date(post.publishedAt),
+    changeFrequency: 'monthly' as const,
+    priority: 0.6,
+  }))
+  return [...mainRoutes, ...serviceRoutes, ...blogEntries]
 }

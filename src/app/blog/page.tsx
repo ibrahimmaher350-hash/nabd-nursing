@@ -3,8 +3,8 @@ import Link from 'next/link'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
-import BlogSection from '@/components/sections/BlogSection'
-import { getBlogProvider } from '@/lib/providers/BloggerProvider'
+
+import { getFeedPosts } from '@/lib/providers/BloggerProvider'
 import { ArrowRightIcon } from '@heroicons/react/24/solid'
 import { siteConfig } from '@/data/siteConfig'
 
@@ -17,8 +17,9 @@ export const metadata: Metadata = {
 export const revalidate = 3600
 
 export default async function BlogPage() {
-  const provider = getBlogProvider()
-  const posts = await provider.getPosts(9)
+  // المقالات تُقرأ من خلاصة المدونة العامة (بدون مفتاح) وتُعرض داخل الموقع
+  const posts = await getFeedPosts(siteConfig.social.blogger, 12)
+  const dateFormat = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { dateStyle: 'long' })
 
   return (
     <>
@@ -50,19 +51,50 @@ export default async function BlogPage() {
               <p className="text-white/70 text-base max-w-md mx-auto">
                 نصائح ومعلومات صحية مفيدة من مدونة نبض للتمريض المنزلي
               </p>
-              <a
-                href={siteConfig.social.blogger}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-4 text-gold-300 text-sm font-medium hover:text-gold-200 transition-colors"
-              >
-                زيارة المدونة الأصلية →
-              </a>
+
             </div>
           </div>
         </section>
 
-        <BlogSection posts={posts} />
+        <section className="bg-white">
+          <div className="section-container section-padding">
+            {posts.length === 0 ? (
+              <p className="text-center text-sm text-slate-600">
+                المقالات مش متاحة دلوقتي. جرّب تاني بعد شوية.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                {posts.map((post) => (
+                  <Link
+                    key={post.id}
+                    href={`/blog/${post.id}`}
+                    className="nabd-card bg-white border border-medical-border overflow-hidden flex flex-col hover:shadow-card-lg transition-all"
+                  >
+                    {post.thumbnail && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={post.thumbnail}
+                        alt=""
+                        loading="lazy"
+                        className="w-full h-40 object-cover"
+                      />
+                    )}
+                    <div className="p-4 flex flex-col gap-2 flex-1">
+                      <p className="text-[11px] font-bold text-medical-muted">
+                        {dateFormat.format(new Date(post.publishedAt))}
+                      </p>
+                      <h2 className="text-sm sm:text-base font-black text-navy-800 leading-snug line-clamp-2">
+                        {post.title}
+                      </h2>
+                      <p className="text-xs text-medical-muted line-clamp-3 leading-relaxed">{post.summary}</p>
+                      <span className="mt-auto text-xs font-black text-gold-600">اقرا المقال كامل →</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
       </main>
       <Footer />
       <FloatingActions />

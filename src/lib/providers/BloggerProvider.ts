@@ -117,3 +117,73 @@ export function getBlogProvider(): BlogProvider {
   }
   return _blogProvider
 }
+
+// ── Public feed reader (no API key needed) ────────────────────
+export interface BlogPostFull extends BlogPost {
+  content?: string
+}
+
+function stripTags(html: string): string {
+  return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+/** ينضّف HTML المدونة قبل عرضه داخل الموقع */
+export function sanitizeBlogHtml(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/<style[\s\S]*?<\/style>/gi, '')
+    .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
+    .replace(/\son\w+\s*=\s*"[^"]*"/gi, '')
+    .replace(/\son\w+\s*=\s*'[^']*'/gi, '')
+    .replace(/javascript:/gi, '')
+}
+
+interface FeedEntry {
+  id: { $t: string }
+  title: { $t: string }
+  content?: { $t: string }
+  summary?: { $t: string }
+  published: { $t: string }
+  author?: { name: { $t: string } }[]
+  category?: { term: string }[]
+  media$thumbnail?: { url: string }
+  link?: { rel: string; href: string }[]
+}
+
+function mapEntry(entry: FeedEntry): BlogPostFull {
+  const rawId = entry.id.$t
+  const id = rawId.includes('post-') ? rawId.split('post-').pop()! : rawId
+  const html = entry.content?.$t ?? entry.summary?.$t ?? ''
+  const summary = stripTags(html).slice(0, 220)
+  const alt = entry.link?.find((l) => l.rel === 'alternate')?.href ?? ''
+  return {
+    id,
+    title: entry.title.$t,
+    url: alt,
+    summary,
+    thumbnail: entry.media$thumbnail?.url?.replace('/s72-c/', '/s640/'),
+    publishedAt: entry.published.$t,
+    labels: entry.category?.map((c) => c.term) ?? [],
+    author: entry.author?.[0]?.name.$t,
+    content: sanitizeBlogHtml(html),
+  }
+}
+
+export async function getFeedPosts(blogUrl: string, count = 9): Promise<BlogPostFull[]> {
+  try {
+    const res = await fetch(`${blogUrl.replace(/\/$/, '')}/feeds/posts/default?alt=json&max-results=${count}`, {
+      next: { revalidate: 1800 },
+    })
+    if (!res.ok) return []
+    const data = await res.json()
+    const entries: FeedEntry[] = data?.feed?.entry ?? []
+    return entries.map(mapEntry)
+  } catch {
+    return []
+  }
+}
+
+export async function getFeedPost(blogUrl: string, id: string): Promise<BlogPostFull | null> {
+  const posts = await getFeedPosts(blogUrl, 50)
+  return posts.find((p) => p.id === id) ?? null
+}
