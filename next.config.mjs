@@ -95,18 +95,9 @@ const nextConfig = {
           },
         ],
       },
-      // 2. Override for Private & Internal admin/api/app/login routes: NEVER index
+      // 2. API routes are never indexed
       {
-        source: '/(admin|api|dashboard|settings|patients|appointments|app|login)/:path*',
-        headers: [
-          {
-            key: 'X-Robots-Tag',
-            value: 'noindex, nofollow, noarchive',
-          },
-        ],
-      },
-      {
-        source: '/login',
+        source: '/api/:path*',
         headers: [
           {
             key: 'X-Robots-Tag',

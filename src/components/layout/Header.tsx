@@ -15,7 +15,6 @@ import { siteConfig } from '@/data/siteConfig'
 import { analytics } from '@/lib/analytics'
 import { useSettings } from '@/context/SettingsContext'
 import TickerBar from '@/components/layout/TickerBar'
-import NotificationButton, { NotificationNote } from '@/components/ui/NotificationPrompt'
 
 interface NavLinkItem {
   href: string
@@ -154,9 +153,6 @@ export default function Header() {
               </a>
             </div>
 
-            {/* ── زر الإشعارات — جوه صف الهيدر، مش عائم ── */}
-            <NotificationButton />
-
             {/* ── Mobile Action Icons ── */}
             <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
               <a
@@ -184,8 +180,6 @@ export default function Header() {
 
           </div>
 
-          {/* سطر توضيح حالة الإشعارات (يظهر فقط لو المتصفح رافض) */}
-          <NotificationNote />
         </div>
 
         {/* ── Ticker Bar — شريط متحرك رفيع تحت الهيدر (النصوص من src/data/ticker.ts) ── */}

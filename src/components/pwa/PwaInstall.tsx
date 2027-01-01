@@ -13,7 +13,7 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice?: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
-const HIDDEN_PREFIXES = ['/app', '/admin', '/login', '/dashboard']
+const HIDDEN_PREFIXES: string[] = []
 
 export default function PwaInstall() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null)

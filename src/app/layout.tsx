@@ -269,7 +269,6 @@ const websiteSchema = {
 import { SettingsProvider } from '@/context/SettingsContext'
 import MetaPixel from '@/components/analytics/MetaPixel'
 import PwaInstall from '@/components/pwa/PwaInstall'
-import { AuthProvider } from '@/lib/auth/useAuthStore'
 
 // ── Root Layout ───────────────────────────────────────────────
 export default function RootLayout({
@@ -364,9 +363,7 @@ export default function RootLayout({
         <MetaPixel />
         <PwaInstall />
         <SettingsProvider>
-          <AuthProvider>
-            {children}
-          </AuthProvider>
+          {children}
         </SettingsProvider>
       </body>
     </html>

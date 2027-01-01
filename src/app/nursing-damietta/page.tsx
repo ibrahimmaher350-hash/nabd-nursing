@@ -285,7 +285,7 @@ export default function NursingDamiettaPage() {
               ابعتلنا على واتساب الاسم والعنوان والخدمة، وبنتأكدلك الموعد والسعر قبل الزيارة.
             </p>
             <Link
-              href="/booking"
+              href="/contact"
               className="mt-5 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-6 py-3 text-sm font-black text-navy-950 transition-all hover:bg-gold-400 active:scale-95"
             >
               احجز خدمة تمريضية

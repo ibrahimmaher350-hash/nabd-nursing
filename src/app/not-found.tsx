@@ -11,7 +11,7 @@ import { siteConfig } from '@/data/siteConfig'
 const quickLinks = [
   { href: '/',               label: 'الرئيسية',         icon: '🏠' },
   { href: '/services',       label: 'خدماتنا',           icon: '🩺' },
-  { href: '/booking',        label: 'احجز ممرض',         icon: '📅' },
+  { href: '/contact',        label: 'احجز ممرض',         icon: '📅' },
   { href: '/medical-guide',  label: 'الدليل الطبي',      icon: '🚑' },
   { href: '/reviews',        label: 'آراء العملاء',      icon: '⭐' },
   { href: '/contact',        label: 'تواصل معنا',        icon: '📞' },

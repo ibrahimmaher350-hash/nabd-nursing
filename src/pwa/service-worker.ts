@@ -33,7 +33,6 @@ var OFFLINE_URL = '/offline'
 var PRECACHE_ASSETS = [
   '/',
   '/services',
-  '/booking',
   '/offline',
   '/manifest.webmanifest',
   '/logo.jpg',
@@ -260,7 +259,7 @@ self.addEventListener('notificationclick', function (event) {
 
   var data = event.notification.data || {}
   var bookingId = data.bookingId
-  var url = bookingId ? '/booking?id=' + bookingId : '/'
+  var url = '/'
 
   event.waitUntil(
     clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {

@@ -8,7 +8,6 @@ export async function GET() {
   const urlList = [
     `${BASE_URL}/`,
     `${BASE_URL}/services`,
-    `${BASE_URL}/booking`,
     `${BASE_URL}/medical-guide`,
     `${BASE_URL}/reviews`,
     `${BASE_URL}/about`,
