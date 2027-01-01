@@ -5,12 +5,17 @@
  */
 
 import { useState, useEffect } from 'react'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import FloatingActions from '@/components/layout/FloatingActions'
 import FirstAidSection from '@/components/medical-guide/FirstAidSection'
-import PrescriptionsSection from '@/components/medical-guide/PrescriptionsSection'
+// الروشتات (نحو 480KB) تُحمَّل فقط عند فتح تبويبها
+const PrescriptionsSection = dynamic(
+  () => import('@/components/medical-guide/PrescriptionsSection'),
+  { ssr: false, loading: () => <p className="py-10 text-center text-sm text-slate-500">بيتم تحميل الروشتات…</p> }
+)
 import {
   SparklesIcon,
   ArrowRightIcon,

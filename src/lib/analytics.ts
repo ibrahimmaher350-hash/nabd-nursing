@@ -134,7 +134,6 @@ export function trackEvent(eventName: AnalyticsEventName, params?: EventParams):
 
   // 3. Console log in development
   if (process.env.NODE_ENV === 'development') {
-    console.log(`[Analytics] ${eventName}`, params)
   }
 }
 

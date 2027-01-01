@@ -82,7 +82,6 @@ export const fbTrack = (
   }
 
   if (process.env.NODE_ENV === 'development') {
-    console.log(`[Meta Pixel] track: ${eventName}`, params)
   }
 }
 
@@ -103,6 +102,5 @@ export const fbTrackCustom = (
   }
 
   if (process.env.NODE_ENV === 'development') {
-    console.log(`[Meta Pixel] trackCustom: ${eventName}`, params)
   }
 }
